@@ -104,6 +104,7 @@ a{color:inherit}
 @keyframes sobe{from{opacity:0;transform:translateY(10px)}}
 .palco{position:relative;aspect-ratio:1/1;perspective:1200px}
 .vega3d{position:absolute;inset:6% 0 8%;transform-style:preserve-3d;will-change:transform}
+.vega3d .halo{position:absolute;left:-14%;right:-14%;top:-10%;bottom:-8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,220,120,.8),rgba(255,196,84,.62) 42%,rgba(255,160,64,.3) 64%,rgba(255,140,60,.1) 82%,transparent);filter:blur(18px);pointer-events:none}
 .vega3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(5,6,28,.6));animation:flutua 6s ease-in-out infinite}
 .vega3d .aura{position:absolute;inset:12% 14% 18%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.38),rgba(123,92,255,.22) 45%,transparent 70%);filter:blur(14px);transform:translateZ(-120px)}
 .palco canvas.modelo{position:absolute;inset:0;width:100%;height:100%;display:none}
@@ -114,6 +115,8 @@ a{color:inherit}
 .bolha.a small{display:block;font-weight:700;font-size:12.5px;color:var(--vi);margin-bottom:2px}
 .bolha.b{right:0;bottom:20%;background:var(--sol);color:var(--tinta);display:flex;align-items:center;gap:8px;border-radius:18px 18px 4px 18px;transform:translateZ(130px)}
 @keyframes flutua{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-20px) rotate(1.5deg)}}
+.transicao{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none;display:none}
+.transicao.on{display:block}
 .cometa{position:fixed;z-index:80;width:180px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(255,231,163,.6),#fff);box-shadow:0 0 18px 4px rgba(255,200,61,.6);pointer-events:none;opacity:0}
 .desce{position:absolute;left:50%;bottom:22px;translate:-50% 0;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
 .desce i{width:22px;height:34px;border:2px solid rgba(255,255,255,.4);border-radius:12px;position:relative}
@@ -568,6 +571,7 @@ html{scroll-behavior:auto}
         <canvas class="modelo" id="modelo" aria-hidden="true"></canvas>
         <div class="vega3d" id="vega3d">
           <div class="aura"></div>
+          <div class="halo" aria-hidden="true"></div>
           <img src="assets/vega-pedido.webp" width="900" height="909" fetchpriority="high" alt="A Vega, uma estrela cadente amarela de capuz, segurando uma pequena estrela brilhante: o seu pedido">
           <div class="bolha a"><small>Pedido do financeiro</small>Lançar as notas de ontem antes das 8h</div>
           <div class="bolha b"><svg width="18" height="18" aria-hidden="true"><use href="#ck"/></svg>Feito às 06:12</div>
@@ -857,6 +861,7 @@ html{scroll-behavior:auto}
   </div>
 </footer>
 <div class="cometa" id="cometa" aria-hidden="true"></div>
+<canvas class="transicao" id="transicao" aria-hidden="true"></canvas>
 </div>
 
 <div id="marca-v" style="background:#fff">
@@ -1150,6 +1155,14 @@ $('pula-8h').addEventListener('click', e => {
   li.focus({preventScroll: true});
 });
 
+/* no desktop, os links para #noite levam ao começo da cena fixa: a Vega já pousou no telhado e o relógio marca 18:30 */
+document.querySelectorAll('a[href="#noite"]').forEach(a => a.addEventListener('click', e => {
+  if (!stNoite) return;
+  e.preventDefault();
+  scrollTo({top: stNoite.start + 2, behavior: reduz ? 'auto' : 'smooth'});
+  history.pushState(null, '', '#noite');
+}));
+
 /* menu no celular e seção atual */
 const menuB = $('menu-b'), links = $('links');
 const menu = abre => { menuB.setAttribute('aria-expanded', abre); menuB.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu'); links.classList.toggle('aberto', abre); };
@@ -1161,19 +1174,204 @@ const navLinks = [...links.querySelectorAll('a')];
 const ioNav = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; navLinks.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin: '-45% 0px -50% 0px'});
 navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) ioNav.observe(s); });
 
+/* transição guiada pela rolagem: o halo da Vega do topo vira a estrelinha das mãos dela,
+   que cruza o céu e pousa no telhado, onde revela a pose do notebook.
+   Só decorativa: canvas fixo, sem foco e sem cliques. Sem GSAP ou com movimento reduzido, nada disto roda. */
+const transicao = (() => {
+  const cv = $('transicao'), ctx = cv.getContext('2d');
+  const heroImg = document.querySelector('#vega3d img'), halo = document.querySelector('#vega3d .halo'), bolhasH = [...document.querySelectorAll('#vega3d .bolha')];
+  const desce = document.querySelector('.desce'), secNoite = $('noite'), npVega = document.querySelector('.np-vega'), npBolha = document.querySelector('.np-bolha'), npImg = npVega.querySelector('img');
+  const MAO = {x: .524, y: .589}, POUSO = {x: .5, y: .5};
+  const lerp = (a, b, t) => a + (b - a) * t, cl = t => Math.max(0, Math.min(1, t));
+  const ease = t => t * t * (3 - 2 * t);
+  /* some antes de passar por baixo do menu fixo */
+  const sobMenu = y => cl((y - 90) / 70);
+  let curva = [], total = 0, W0 = {x: 0, y: 0}, L = {x: 0, y: 0}, v = 200, raioHalo = 160, w = 0, h = 0;
+  /* estrelinha das mãos, em coordenadas da tela (acompanha a flutuação da pose) */
+  const mao = () => { const r = heroImg.getBoundingClientRect(), ch = r.height, cw = ch * 900 / 909; return {x: r.left + r.width / 2 + (MAO.x - .5) * cw, y: r.top + r.height / 2 + (MAO.y - .5) * ch}; };
+  /* posições da seção da noite no documento, mesmo com a seção fixada pelo ScrollTrigger */
+  const noiteDoc = el => {
+    const base = (secNoite.parentElement.classList.contains('pin-spacer') ? secNoite.parentElement : secNoite).getBoundingClientRect().top + scrollY;
+    const n = secNoite.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return {left: r.left + scrollX, right: r.right + scrollX, top: base + r.top - n.top, bottom: base + r.bottom - n.top, w: r.width, h: r.height};
+  };
+  const pouso = () => { const r = noiteDoc(npImg); return {x: r.left + r.w * POUSO.x, y: r.top + r.h * POUSO.y}; };
+  /* curva Catmull-Rom pelos pontos, reamostrada por comprimento */
+  const monta = pts => {
+    const P = [pts[0], ...pts, pts[pts.length - 1]];
+    curva = [];
+    for (let i = 1; i < P.length - 2; i++) for (let k = 0; k < 40; k++) {
+      const t = k / 40, t2 = t * t, t3 = t2 * t, [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+      const f = c => .5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3);
+      curva.push({x: f('x'), y: f('y')});
+    }
+    curva.push(pts[pts.length - 1]);
+    total = 0; curva[0].s = 0;
+    for (let i = 1; i < curva.length; i++) { total += Math.hypot(curva[i].x - curva[i - 1].x, curva[i].y - curva[i - 1].y); curva[i].s = total; }
+  };
+  const ponto = u => {
+    const alvo = cl(u) * total; let a = 0, b = curva.length - 1;
+    while (b - a > 1) { const m = (a + b) >> 1; if (curva[m].s < alvo) a = m; else b = m; }
+    const p = curva[a], q = curva[b], t = (alvo - p.s) / ((q.s - p.s) || 1);
+    return {x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t)};
+  };
+  const tela = () => { const d = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const base = () => {
+    gsap.set(npVega, {scale: 1});
+    const m = mao(); W0 = {x: m.x + scrollX, y: m.y + scrollY}; L = pouso(); v = npImg.offsetWidth; raioHalo = halo.offsetWidth * .32;
+    /* origem do halo na estrelinha: o halo vai de -14% a 114% na largura e de -10% a 108% na altura da pose */
+    gsap.set(halo, {transformOrigin: `${(50 + (MAO.x - .5) * 85 + 14) / 1.28}% ${(MAO.y * 100 + 10) / 1.18}%`});
+  };
+
+  /* camadas reais: pose do topo + halo, e pose do telhado */
+  const poses = (topo, haloE, telhado) => {
+    gsap.set([heroImg, ...bolhasH], {opacity: 1 - topo});
+    gsap.set(halo, {scale: 1 - .82 * haloE, opacity: 1 - haloE});
+    gsap.set(desce, {autoAlpha: 1 - haloE});
+    gsap.set(npVega, {opacity: telhado, scale: .82 + .18 * telhado, transformOrigin: `${POUSO.x * 100}% ${POUSO.y * 100}%`});
+    gsap.set(npBolha, {opacity: cl((telhado - .5) * 2)});
+  };
+  const limpa = () => { ctx.clearRect(0, 0, w, h); cv.classList.remove('on'); };
+  const estrela = (x, y, a, R) => {
+    if (a <= 0) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+    g.addColorStop(0, `rgba(255,246,214,${a})`); g.addColorStop(.18, `rgba(255,214,110,${.8 * a})`); g.addColorStop(.5, `rgba(255,160,60,${.28 * a})`); g.addColorStop(1, 'rgba(255,140,60,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill();
+    const k = 10;
+    ctx.fillStyle = `rgba(255,252,236,${a})`; ctx.beginPath();
+    for (let i = 0; i < 8; i++) { const ang = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? k * .32 : k; ctx.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); }
+    ctx.closePath(); ctx.fill();
+  };
+  /* rastro: trecho da curva atrás da estrela, fino, do roxo ao dourado, com poucas cintilações */
+  const rastro = (u, comp, a, desvio) => {
+    if (a <= 0 || u <= 0) return;
+    const n = 36, pts = [];
+    for (let i = 0; i <= n; i++) { const uu = Math.max(0, u - comp * (1 - i / n)), p = ponto(uu), f = i / n; const fd = 1 - ease(cl(uu * 3)); pts.push({x: p.x - scrollX + desvio.x * fd, y: p.y - scrollY + desvio.y * fd}); }
+    const c = pts[n], t0 = pts[0];
+    for (const [lw, al] of [[7, .18], [2.2, .95]]) {
+      const g = ctx.createLinearGradient(t0.x, t0.y, c.x, c.y);
+      g.addColorStop(0, 'rgba(164,139,255,0)'); g.addColorStop(.55, `rgba(255,155,61,${al * .6 * a})`); g.addColorStop(1, `rgba(255,226,140,${al * a})`);
+      ctx.strokeStyle = g; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
+    }
+    for (const [f, d] of [[.3, 7], [.55, -6], [.72, 9], [.86, -5]]) {
+      const p = pts[Math.round(f * n)], br = (.5 + .5 * Math.sin(u * 40 + f * 13)) * a * f;
+      ctx.fillStyle = `rgba(255,236,170,${br})`; ctx.beginPath(); ctx.arc(p.x + d * .6, p.y + d, 1.6, 0, 6.283); ctx.fill();
+    }
+  };
+  const pulso = (x, y, c) => {
+    if (c <= 0 || c >= 1) return;
+    const R = v * (.25 + .75 * ease(c)), a = (1 - c) * (1 - c);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+    g.addColorStop(0, `rgba(255,240,200,${.75 * a})`); g.addColorStop(.45, `rgba(255,190,90,${.35 * a})`); g.addColorStop(1, 'rgba(255,170,80,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = `rgba(255,226,140,${.6 * a})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, R * .8, 0, 6.283); ctx.stroke();
+  };
+  /* fase 1: o halo se concentra na estrelinha e a pose do topo some */
+  const concentra = k => {
+    const m = mao(), e = ease(cl(k));
+    estrela(m.x, m.y, ease(cl(k * 1.6)) * sobMenu(m.y), lerp(raioHalo, 30, e));
+    return m;
+  };
+
+  /* desktop: um percurso contínuo, do topo até o pouso no início da cena fixa da noite */
+  const largo = () => {
+    const A = .2, B = .9;
+    const calc = () => {
+      tela(); base();
+      const esq = noiteDoc(document.querySelector('.noite-g > div')), dir = noiteDoc(document.querySelector('.noite-dir'));
+      const nTopo = noiteDoc(secNoite).top, vao = (esq.right + dir.left) / 2;
+      /* desce pelo vão entre o texto e a lista de tarefas e entra no céu acima do telhado */
+      monta([W0, {x: lerp(W0.x, vao, .72), y: nTopo - 250}, {x: vao, y: nTopo - 40}, {x: vao, y: esq.bottom - 10}, {x: vao - 45, y: esq.bottom + 55}, L]);
+    };
+    const desenha = p => {
+      ctx.clearRect(0, 0, w, h);
+      if (p <= 0) { poses(0, 0, 0); cv.classList.remove('on'); return; }
+      if (p >= 1) { poses(1, 1, 1); limpa(); return; }
+      cv.classList.add('on');
+      if (p < A) { const k = p / A; poses(ease(cl((k - .15) / .85)), ease(k), 0); concentra(k); return; }
+      poses(1, 1, p < B ? 0 : ease(cl((p - B) / (1 - B) * 1.6 - .25)));
+      const m = mao(), desvio = {x: m.x + scrollX - W0.x, y: m.y + scrollY - W0.y};
+      if (p < B) {
+        const u = ease((p - A) / (B - A)), q = ponto(u);
+        rastro(u, .22, 1, desvio);
+        const fd = 1 - ease(cl(u * 3));
+        estrela(q.x - scrollX + desvio.x * fd, q.y - scrollY + desvio.y * fd, 1, 30);
+      } else {
+        const c = (p - B) / (1 - B);
+        rastro(1, .22 * (1 - c), 1 - ease(c), desvio);
+        estrela(L.x - scrollX, L.y - scrollY, 1 - ease(cl(c * 1.4)), 30 + c * 20);
+        pulso(L.x - scrollX, L.y - scrollY, c);
+      }
+    };
+    let st;
+    const atualiza = () => { if (st) { calc(); desenha(st.progress); } };
+    st = ScrollTrigger.create({trigger: '#topo', start: 'top top', endTrigger: '#noite', end: 'top top', onUpdate: s => desenha(s.progress), onRefresh: s => { calc(); desenha(s.progress); }});
+    calc(); desenha(st.progress);
+    addEventListener('orientationchange', atualiza);
+    return () => { removeEventListener('orientationchange', atualiza); st.kill(); limpa(); gsap.set([heroImg, ...bolhasH, halo, npVega, npBolha, desce], {clearProps: 'opacity,visibility,transform'}); };
+  };
+
+  /* telas estreitas: percurso curto. A estrela nasce nas mãos e some com o topo; no telhado, cai de perto e revela a pose */
+  const estreito = () => {
+    let s1, s2, telhado = 0;
+    const calc = () => { tela(); base(); const pv = noiteDoc(document.querySelector('.noite-palco')); monta([{x: Math.min(pv.right - 28, L.x + v * .9), y: L.y - v * .62}, {x: L.x + v * .38, y: L.y - v * .42}, L]); };
+    const desenha = () => {
+      if (!s1 || !s2) return;
+      ctx.clearRect(0, 0, w, h);
+      const p1 = s1.progress, p2 = s2.progress;
+      gsap.set([heroImg, ...bolhasH], {opacity: 1 - ease(cl((p1 - .05) / .45))});
+      gsap.set(halo, {scale: 1 - .82 * ease(cl(p1 / .5)), opacity: 1 - ease(cl(p1 / .5))});
+      telhado = p2 < .7 ? 0 : ease(cl((p2 - .7) / .3 * 1.5 - .2));
+      gsap.set(npVega, {opacity: p2 >= 1 ? 1 : telhado, scale: .82 + .18 * (p2 >= 1 ? 1 : telhado), transformOrigin: `${POUSO.x * 100}% ${POUSO.y * 100}%`});
+      gsap.set(npBolha, {opacity: p2 >= 1 ? 1 : cl((telhado - .5) * 2)});
+      let algo = false;
+      if (p1 > 0 && p1 < 1) { const k = p1 / .5, m = mao(); estrela(m.x, m.y, ease(cl(k * 1.6)) * (1 - ease(cl((p1 - .6) / .4))) * sobMenu(m.y), lerp(raioHalo, 26, ease(cl(k)))); algo = true; }
+      if (p2 > 0 && p2 < 1) {
+        algo = true;
+        const zero = {x: 0, y: 0};
+        if (p2 < .7) { const u = ease(p2 / .7), q = ponto(u); rastro(u, .6, ease(cl(p2 / .15)), zero); estrela(q.x - scrollX, q.y - scrollY, ease(cl(p2 / .15)), 26); }
+        else { const c = (p2 - .7) / .3; rastro(1, .6 * (1 - c), 1 - ease(c), zero); estrela(L.x - scrollX, L.y - scrollY, 1 - ease(cl(c * 1.4)), 26 + c * 18); pulso(L.x - scrollX, L.y - scrollY, c); }
+      }
+      cv.classList.toggle('on', algo);
+    };
+    s1 = ScrollTrigger.create({trigger: '#topo', start: 'top top', end: 'bottom 35%', onUpdate: desenha});
+    s2 = ScrollTrigger.create({trigger: '.np-vega', start: 'top bottom', end: 'top 72%', onUpdate: desenha, onRefresh: () => { calc(); desenha(); }});
+    calc(); desenha();
+    const atualiza = () => { calc(); desenha(); };
+    addEventListener('orientationchange', atualiza);
+    return () => { removeEventListener('orientationchange', atualiza); s1.kill(); s2.kill(); limpa(); gsap.set([heroImg, ...bolhasH, halo, npVega, npBolha, desce], {clearProps: 'opacity,visibility,transform'}); };
+  };
+  return {largo, estreito};
+})();
+
 /* GSAP: parallax e cenas de rolagem */
 const animar = () => {
   if (!window.gsap || !window.ScrollTrigger || reduz) return;
   gsap.registerPlugin(ScrollTrigger);
   gsap.from('#hero-txt > *', {y: 30, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out'});
   gsap.from('#palco', {y: 60, scale: .9, opacity: 0, duration: 1.3, ease: 'power3.out', delay: .2});
-  gsap.to('#palco', {yPercent: -18, ease: 'none', scrollTrigger: {trigger: '#topo', start: 'top top', end: 'bottom top', scrub: true}});
   gsap.to('#hero-txt', {yPercent: -8, ease: 'none', scrollTrigger: {trigger: '#topo', start: 'top top', end: 'bottom top', scrub: true}});
   noite(0);
   ScrollTrigger.matchMedia({
-    '(min-width: 1061px)': () => { stNoite = ScrollTrigger.create({trigger: '#noite', start: 'top top', end: '+=800', pin: true, scrub: .4, onUpdate: s => noite(s.progress), onLeave: () => noite(1)}); return () => { stNoite = null; }; },
-    '(max-width: 1060px)': () => { ScrollTrigger.create({trigger: '#tarefas', start: 'top 85%', end: 'bottom 45%', scrub: true, onUpdate: s => noite(s.progress)}); }
+    '(min-width: 1061px)': () => {
+      stNoite = ScrollTrigger.create({trigger: '#noite', start: 'top top', end: '+=800', pin: true, scrub: .4, onUpdate: s => noite(s.progress), onLeave: () => noite(1)});
+      const fim = transicao.largo();
+      return () => { stNoite = null; fim(); };
+    },
+    '(max-width: 1060px)': () => {
+      ScrollTrigger.create({trigger: '#tarefas', start: 'top 85%', end: 'bottom 45%', scrub: true, onUpdate: s => noite(s.progress)});
+      return transicao.estreito();
+    }
   });
+  /* quem abre a página com uma âncora (ex.: #noite) cai no lugar certo mesmo depois de a cena fixa da noite reservar espaço */
+  const alvo = location.hash.length > 1 && location.hash !== '#marca' && document.querySelector(location.hash);
+  if (alvo) {
+    const vai = () => alvo === $('noite') && stNoite ? scrollTo(0, stNoite.start + 2) : alvo.scrollIntoView({behavior: 'instant'});
+    /* depois do refresh do ScrollTrigger, que devolve a rolagem anterior, e do salto do próprio navegador no fim do carregamento */
+    const depois = () => setTimeout(vai, 60);
+    if (document.readyState !== 'complete') addEventListener('load', depois, {once: true}); else depois();
+  }
   gsap.utils.toArray('.rot, .grande, .passo').forEach((el, i) => gsap.from(el, {y: 40, duration: .8, ease: 'power3.out', delay: (i % 3) * .08, scrollTrigger: {trigger: el, start: 'top 92%'}}));
   gsap.from('.fone', {y: 80, rotate: 4, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '#app', start: 'top 75%'}});
 };
