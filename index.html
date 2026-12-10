@@ -3,13 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vega</title>
-<meta name="claude:search" content="Site da Vega, colaboradora digital que assume rotinas repetitivas de empresas. Céu noturno azul e roxo em 3D com estrelas cadentes, uma personagem estrela que flutua e reage ao cursor, caixa para fazer um pedido, noite de trabalho animada pela rolagem, constelação interativa e um aplicativo desenhado em telas navegáveis. Landing page com guia de marca.">
-<meta name="description" content="A Vega assume o trabalho repetitivo da sua operação, 24 horas por dia. Faça um pedido.">
+<title>Vega · colaboradora digital para a rotina do back-office</title>
+<meta name="claude:search" content="Site da Vega, colaboradora digital que assume rotinas repetitivas de empresas. Céu noturno azul e roxo com estrelas cadentes, uma personagem estrela que flutua e reage ao cursor, simulação de rotina que leva ao pedido de diagnóstico, noite de trabalho animada pela rolagem, constelação interativa e um aplicativo desenhado em telas navegáveis. Landing page com guia de marca.">
+<meta name="description" content="A Vega confere notas fiscais, concilia extratos e leva pedidos do e-mail para o ERP. Seu time define as regras e aprova o que foge delas.">
+<link rel="canonical" href="https://arppen.github.io/vega-site/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vega">
+<meta property="og:url" content="https://arppen.github.io/vega-site/">
+<meta property="og:title" content="Vega · Faça um pedido. A Vega realiza.">
+<meta property="og:description" content="A Vega confere notas fiscais, concilia extratos e leva pedidos do e-mail para o ERP. Seu time define as regras e aprova o que foge delas.">
+<meta property="og:image" content="https://arppen.github.io/vega-site/assets/vega-compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Vega, uma estrela cadente amarela de capuz, segurando uma pequena estrela brilhante no céu noturno">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vega · Faça um pedido. A Vega realiza.">
+<meta name="twitter:description" content="A Vega confere notas fiscais, concilia extratos e leva pedidos do e-mail para o ERP. Seu time define as regras e aprova o que foge delas.">
+<meta name="twitter:image" content="https://arppen.github.io/vega-site/assets/vega-compartilhar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/vega-pedido.webp">
+<link rel="preload" as="image" href="assets/vega-pedido.webp" fetchpriority="high">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="theme-color" content="#0A0B2E">
 <style>
@@ -24,7 +39,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--n1)}
 body{margin:0;background:#fff;color:var(--tinta);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.03em;line-height:1.06;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,5.6vw,78px);font-weight:700}
+h1{font-size:clamp(38px,4.7vw,66px);font-weight:700}
 h2{font-size:clamp(30px,3.8vw,50px);font-weight:700}
 h3{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
 p{margin:0}
@@ -65,22 +80,27 @@ a{color:inherit}
 .ceu{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(70% 60% at 72% 38%,rgba(123,92,255,.42),transparent 70%),radial-gradient(60% 50% at 15% 80%,rgba(62,123,255,.3),transparent 70%),linear-gradient(180deg,var(--n0),var(--n1) 55%,var(--n2))}
 .ceu::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 64%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 82% 72%,#fff,transparent),radial-gradient(1.2px 1.2px at 92% 12%,#fff,transparent),radial-gradient(1px 1px at 44% 88%,#fff,transparent),radial-gradient(1px 1px at 70% 46%,#fff,transparent);background-size:420px 420px;opacity:.7}
 .ceu canvas.gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);min-height:min(100svh,940px);padding-top:120px;padding-bottom:clamp(56px,6vw,96px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(16px,3vw,48px);min-height:min(100svh,940px);padding-top:120px;padding-bottom:clamp(56px,6vw,96px)}
 .hero h1 .s{display:block;background:linear-gradient(90deg,var(--sol),#FFE7A3 60%,var(--sol));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{margin-top:22px}
-.pedir{margin-top:32px;max-width:560px;padding:10px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.pedir form{display:flex;gap:8px}
-.pedir label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .lead{margin-top:20px}
+.hero .txt{align-self:start;padding-top:clamp(0px,6vh,64px)}
+.pedir{margin-top:28px;max-width:560px;padding:10px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pedir form{display:grid;gap:8px}
+.pedir .linha-p{display:flex;gap:8px}
+.sim-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 8px 0}
+.tag-sim{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(255,200,61,.16);border:1px solid rgba(255,200,61,.45);color:#FFE7A3;font:700 12px/1.4 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.sim-dica{font-size:13.5px;color:rgba(232,228,255,.78)}
+.pedir label{display:block;padding:4px 8px 2px;font-weight:700;font-size:16px;color:#fff}
 .pedir input{flex:1;min-height:52px;border:0;border-radius:18px;padding:0 18px;font:500 16px Manrope,sans-serif;background:rgba(5,6,28,.55);color:#fff}
 .pedir input::placeholder{color:rgba(232,228,255,.55)}
 .sugest{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 4px}
 .sugest button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.85);font:600 13.5px Manrope,sans-serif;cursor:pointer}
 .sugest button:hover{background:rgba(255,255,255,.1);color:#fff}
-.resposta{display:none;margin:8px 4px 4px;padding:16px 18px;border-radius:18px;background:#fff;color:var(--tinta)}
+.resposta{display:none;scroll-margin:96px 0 24px;margin:8px 4px 4px;padding:16px 18px;border-radius:18px;background:#fff;color:var(--tinta)}
 .resposta.on{display:block;animation:sobe .5s cubic-bezier(.2,.8,.2,1)}
 .resposta b{display:block;font:600 15px Unbounded,sans-serif;letter-spacing:-.01em;margin-bottom:6px}
 .resposta p{font-size:15.5px;color:var(--cinza)}
-.resposta a{display:inline-block;margin-top:10px;font-weight:700;color:var(--vi);text-decoration:none}
+.resposta .btn{margin-top:14px;min-height:46px;padding:0 20px;font-size:15px}
 @keyframes sobe{from{opacity:0;transform:translateY(10px)}}
 .palco{position:relative;aspect-ratio:1/1;perspective:1200px}
 .vega3d{position:absolute;inset:6% 0 8%;transform-style:preserve-3d;will-change:transform}
@@ -161,6 +181,8 @@ a{color:inherit}
 .tarefas li.on .ck svg{opacity:1}
 .tarefas p{color:rgba(232,228,255,.72);font-size:15px}
 .tarefas time{font:600 15px Unbounded,sans-serif;color:var(--li);white-space:nowrap}
+.pula-8h{margin-top:26px;min-height:46px;font-size:15px;background:rgba(10,11,46,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tarefas li{scroll-margin:170px 0 40px}
 .nota-ex{margin-top:18px;font-size:13.5px;color:rgba(232,228,255,.74)}
 /* claro */
 .claro{background:var(--claro)}
@@ -173,7 +195,8 @@ a{color:inherit}
 .rot{position:relative;padding:26px;border-radius:var(--r);background:#fff;border:1px solid var(--linha);overflow:hidden;transition:transform .3s,box-shadow .3s}
 .rot:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(91,60,230,.55)}
 .rot .ilu{display:grid;place-items:center;height:190px;margin:-26px -26px 0;background:radial-gradient(70% 80% at 50% 60%,#EFE9FF,#F8F6FF 70%);border-bottom:1px solid var(--linha)}
-.rot .ilu img{height:170px;width:auto;margin-top:12px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.rot .ilu{overflow:hidden}
+.rot .ilu img{height:164px;width:auto;margin-top:14px;scale:var(--s,1);translate:var(--x,0) var(--y,0);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .rot:hover .ilu img{transform:translateY(-6px) rotate(-3deg) scale(1.04)}
 .rot h3{margin-top:22px}
 .rot p{color:var(--cinza);font-size:16px;margin-top:8px}
@@ -181,19 +204,32 @@ a{color:inherit}
 /* constelação */
 .const-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
 .alterna{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px;gap:4px}
-.alterna button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;font:700 14.5px Manrope,sans-serif;color:rgba(255,255,255,.75);cursor:pointer}
-.alterna button[aria-pressed=true]{background:#fff;color:var(--tinta)}
+.alterna label{position:relative;display:block;cursor:pointer}
+.alterna input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.alterna span{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:700 14.5px Manrope,sans-serif;color:rgba(255,255,255,.85)}
+.alterna input:checked+span{background:#fff;color:var(--tinta)}
+.alterna input:focus-visible+span{outline:3px solid var(--sol);outline-offset:3px}
 .mapa{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:12px}
 .mapa svg.linhas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .est{position:relative;z-index:1}
 .est .astro{width:88px;height:88px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2A2780,#12114A);border:1px solid rgba(255,255,255,.18);font:600 22px Unbounded,sans-serif;color:var(--li);transition:all .4s}
 .est.on .astro{background:radial-gradient(circle at 35% 30%,#FFE59A,var(--sol));color:var(--tinta);border-color:var(--sol);box-shadow:0 0 0 8px rgba(255,200,61,.14),0 0 40px rgba(255,200,61,.55)}
 .est.alerta .astro{background:radial-gradient(circle at 35% 30%,#FFB3C7,#FF5C8A);color:#fff;border-color:#FF5C8A;box-shadow:0 0 0 8px rgba(255,92,138,.16),0 0 40px rgba(255,92,138,.5)}
-.est.off{opacity:.4}
+.est.espera .astro{background:rgba(10,11,46,.7);border:2px dashed var(--li);color:#fff}
+.est .etq{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,92,138,.18);color:#FFC4D4}
+.est .etq[hidden]{display:none}
 .est h3{margin-top:18px}
-.est p{color:rgba(232,228,255,.72);font-size:15.5px;margin-top:6px;max-width:26ch}
+.est p{color:rgba(232,228,255,.82);font-size:15.5px;margin-top:6px;max-width:26ch}
 .saida{margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:18px 22px;border-radius:20px;background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.35);font-weight:600}
 .saida.alerta{background:rgba(255,92,138,.12);border-color:rgba(255,92,138,.4)}
+.caso{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;padding:22px;border-radius:20px;background:rgba(10,11,46,.6);border:1px solid rgba(255,255,255,.14)}
+.caso[hidden]{display:none}
+.caso small{display:block;font-size:13px;font-weight:700;color:var(--li);letter-spacing:.02em}
+.caso h3{margin-top:4px;font-size:17px}
+.caso dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin:14px 0 0}
+.caso dt{font-size:13px;color:rgba(232,228,255,.75)}
+.caso dd{margin:2px 0 0;font:600 16px Unbounded,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.caso .motivo{margin-top:12px;font-size:15px;color:rgba(232,228,255,.9)}
 .saida .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sol);color:var(--tinta);font:700 18px Unbounded}
 .saida.alerta .ic{background:#FF5C8A;color:#fff}
 /* integrações */
@@ -237,8 +273,8 @@ a{color:inherit}
 .ilha{position:absolute;top:10px;left:50%;translate:-50% 0;width:92px;height:26px;border-radius:20px;background:#000;z-index:3}
 .status{display:flex;justify-content:space-between;padding:14px 26px 0;font-weight:700;font-size:13px}
 .vistas{position:absolute;inset:44px 0 74px;overflow:hidden}
-.vista{position:absolute;inset:0;padding:10px 18px;display:grid;align-content:start;gap:12px;opacity:0;visibility:hidden;transform:translateX(20px);transition:opacity .35s,transform .35s,visibility .35s}
-.vista.on{opacity:1;visibility:visible;transform:none}
+.vista{position:absolute;inset:0;padding:10px 18px;display:grid;align-content:start;gap:12px;opacity:0;visibility:hidden;transform:translateX(20px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.vista.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .v-top{display:flex;justify-content:space-between;align-items:center}
 .v-top small{color:rgba(232,228,255,.6);display:block;font-size:12.5px}
 .v-top b{font:600 19px Unbounded,sans-serif;letter-spacing:-.02em}
@@ -259,11 +295,23 @@ a{color:inherit}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12px;color:rgba(232,228,255,.65)}
 .kv b{display:block;color:#fff;font-size:13px}
 .botoes{display:grid;gap:8px}
+.botoes[hidden]{display:none}
 .botoes button{min-height:44px;border-radius:14px;border:0;font:700 14px Manrope,sans-serif;cursor:pointer}
 .botoes .sim{background:var(--sol);color:var(--tinta)}
 .botoes .nao{background:rgba(255,255,255,.1);color:#fff}
-.aviso{display:none;padding:10px 12px;border-radius:12px;background:rgba(108,240,176,.15);color:#B9FADB;font-weight:600}
+.aviso{display:none;padding:10px 12px;border-radius:12px;background:rgba(108,240,176,.15);color:#B9FADB;font-weight:600;line-height:1.4}
 .aviso.on{display:block}
+.aviso.dev{background:rgba(255,92,138,.16);color:#FFC4D4}
+.aviso b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+#v1{overflow-y:auto;scrollbar-width:thin;padding-bottom:16px}
+.motivo-app{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.45;color:rgba(232,228,255,.9)}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:12px}
+.hist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.08);color:rgba(232,228,255,.85)}
+.hist time{font-weight:700;color:var(--li)}
+.hist li.dec{color:#fff;font-weight:700}
+.hist-t{font-size:12px;font-weight:700;color:rgba(232,228,255,.7)}
+.demo-n{font-size:11.5px;line-height:1.4;color:rgba(232,228,255,.75);text-align:center}
+.refaz{justify-self:center;border:0;background:none;color:var(--li);font:700 12.5px Manrope,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
 .grandao{font:600 46px/1 Unbounded,sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,#FFE7A3,var(--sol));-webkit-background-clip:text;background-clip:text;color:transparent}
 .barras{display:grid;gap:9px}
 .barras div{display:grid;grid-template-columns:86px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:12px}
@@ -303,10 +351,10 @@ details p{color:var(--cinza);padding:0 0 22px;max-width:62ch}
 .com-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(40px,5vw,72px)}
 .com-top .sec-h{margin-bottom:0}
 .com-vega{width:clamp(130px,14vw,210px);height:auto;flex:none;margin-bottom:-24px;animation:flutua 6s ease-in-out infinite}
-@media (max-width:780px){.com-top{flex-direction:column-reverse;align-items:start}.com-vega{width:120px;margin:0}.perg-vega{width:150px}}
+@media (max-width:780px){.com-top{flex-direction:column;align-items:start;gap:16px}.com-vega{width:112px;margin:0}}
 .perg-vega{width:clamp(180px,20vw,280px);height:auto;margin-top:28px;animation:flutua 7s ease-in-out infinite}
 .tchau{display:flex;align-items:center;gap:10px}
-.tchau img{width:54px;height:auto;transform-origin:50% 90%;animation:tchau 2.8s ease-in-out infinite}
+.tchau img{width:44px;height:auto;transform-origin:50% 90%;animation:tchau 2.8s ease-in-out 1s 3}
 @keyframes tchau{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-10deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-6deg)}}
 .form-w{position:relative;padding-top:clamp(120px,11vw,160px)}
 .form-w .form{position:relative;z-index:1}
@@ -321,12 +369,28 @@ details p{color:var(--cinza);padding:0 0 22px;max-width:62ch}
 .form h3{font-size:22px}
 .campo{display:grid;gap:6px}
 .campo label{font-weight:700;font-size:14.5px}
+.campo label .opc{font-weight:500;color:var(--cinza)}
+.campo [aria-invalid=true]{border-color:#C0275A;background:#FFF7F9}
+.erro-c{font-size:14px;font-weight:600;color:#9A1B45}
+.erro-c[hidden]{display:none}
+.modo-aviso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:14px;background:#FFF6DA;border:1px solid #F0D27A;color:#5A4300;font-size:14.5px;line-height:1.45}
+.modo-aviso b{display:block;color:#3D2E00}
+.modo-aviso[hidden]{display:none}
+.modo-aviso .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sol);color:var(--tinta);font:700 14px Unbounded,sans-serif}
+.obrig{font-size:13.5px;color:var(--cinza);margin-top:-6px}
+.origem{font-size:14px;padding:10px 12px;border-radius:12px;background:#EEEAFF;color:var(--n2);font-weight:600}
+.origem[hidden]{display:none}
+.form{scroll-margin-top:100px}
+.form button[aria-busy=true]{opacity:.75;cursor:progress}
+.ok.wa{background:#E7F8EF;color:#0F5132}
+.ok .previa{display:block;margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff;color:var(--tinta);white-space:pre-wrap;font-size:14px}
 .campo input,.campo select,.campo textarea{font:16px Manrope,sans-serif;min-height:50px;padding:12px 14px;border:1.5px solid #D3CDEA;border-radius:14px;background:#fff;color:var(--tinta);width:100%}
 .campo textarea{min-height:90px;resize:vertical}
 .dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .ok{display:none;border-radius:14px;padding:14px 16px;font-size:15px;background:#EEEAFF;color:var(--n2)}
 .ok.on{display:block}
 .ok.erro{background:#FFE8EE;color:#9A1B45}
+.ok.feito{background:#E7F8EF;color:#0F5132}
 .rodape{background:var(--n0);color:rgba(232,228,255,.7);font-size:15px}
 .rodape .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 .rodape .marca{color:#fff;font-size:22px}
@@ -388,18 +452,21 @@ body.ver-marca #marca-v{display:block}
 .nav .btn{margin-left:auto}
 .rotinas,.passos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .integ,.app-g,.perg,.final-g,.noite-g{grid-template-columns:minmax(0,1fr)}
+.perg>div:first-child{display:flex;align-items:center;gap:20px}
+.perg-vega{width:clamp(88px,20vw,150px);margin:0;flex:none;order:-1}
 .noite-g{min-height:0}
 .noite-palco{--v:min(230px,52vw);position:relative;width:100%;margin-bottom:calc(-1 * clamp(72px,9vw,136px));margin-top:24px}
 .np-bolha{width:auto;right:0;max-width:240px}
 .relogio-box{position:sticky;top:86px;z-index:3;padding:12px 16px;gap:16px}
 }
 @media (max-width:780px){
-.hero{grid-template-columns:minmax(0,1fr);padding-top:104px;min-height:0}
+.hero{grid-template-columns:minmax(0,1fr) clamp(112px,34vw,210px);column-gap:8px;row-gap:16px;padding-top:100px;min-height:0;align-items:center}
 .hero .txt{display:contents}
-.hero h1{order:1}
-.hero .lead{order:2}
-.palco{order:3;max-width:360px;width:100%;margin:0 auto}
-.pedir{order:4;margin-top:0}
+.hero h1{grid-column:1;grid-row:1}
+.palco{grid-column:2;grid-row:1;width:100%;margin:0}
+.hero .lead{grid-column:1/-1;grid-row:2;margin-top:0}
+.pedir{grid-column:1/-1;grid-row:3;margin-top:4px}
+.palco .bolha{display:none}
 .tres,.logos,.tipos,.regras,.poses,.voz,.anatomia{grid-template-columns:minmax(0,1fr)}
 .mapa{grid-template-columns:minmax(0,1fr);gap:26px}
 .mapa svg.linhas{display:none}
@@ -410,13 +477,13 @@ body.ver-marca #marca-v{display:block}
 .chips{display:flex}
 .integ-vega{display:block}
 .cena .nuv{opacity:.55}
-.bolha{font-size:13px}
-.bolha.a{max-width:180px}
 .desce{display:none}
 }
 @media (max-width:560px){
 .rotinas,.passos,.dois{grid-template-columns:minmax(0,1fr)}
-.pedir form{flex-direction:column}
+.pedir .linha-p{flex-direction:column}
+.caso{grid-template-columns:minmax(0,1fr)}
+.caso dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 .btn{width:100%}
 .nav .btn{width:auto;padding:0 16px}
 .cta-l{display:none}
@@ -438,7 +505,6 @@ body.ver-marca #marca-v{display:block}
 .app-bolha button:hover{background:#FFD866}
 @media (min-width:1281px){.fone-wrap{justify-items:end}.amostra{width:min(340px,100%)}}
 @media (max-width:1280px){.app-vega-w{position:relative;left:auto;bottom:auto;width:100%;max-width:520px;display:flex;align-items:center;gap:14px;margin:0 auto 22px}.app-vega{order:-1;width:clamp(120px,30vw,170px);flex:none}.app-bolha{position:relative;bottom:auto;left:auto;width:auto;flex:1}}
-@media (max-width:780px){.bolha.a{top:-4%;left:-4%}}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important}
 html{scroll-behavior:auto}
@@ -468,7 +534,7 @@ html{scroll-behavior:auto}
       <a href="#app">Aplicativo</a>
       <a href="#comecar">Como começar</a>
     </nav>
-    <a class="btn btn-sol" href="#contato"><span class="cta-l">Agendar diagnóstico</span><span class="cta-c">Agendar</span></a>
+    <a class="btn btn-sol" href="#contato"><span class="cta-l">Solicitar diagnóstico</span><span class="cta-c">Solicitar</span></a>
     <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="links" aria-label="Abrir menu"><i></i><i></i></button>
   </div>
 </header>
@@ -480,26 +546,29 @@ html{scroll-behavior:auto}
     <div class="wrap hero">
       <div class="txt" id="hero-txt">
         <h1>Faça um pedido. <span class="s">A Vega realiza.</span></h1>
-        <p class="lead">A Vega é a colaboradora digital da sua empresa. Ela assume o trabalho repetitivo da operação, dia e noite, e o seu time ganha tempo para fazer a empresa crescer.</p>
+        <p class="lead">A Vega confere notas fiscais, concilia extratos e leva pedidos do e-mail para o ERP. Seu time define as regras e aprova o que foge delas.</p>
         <div class="pedir">
+          <div class="sim-top"><span class="tag-sim">Simulação</span><span class="sim-dica" id="sim-dica">Nada é enviado: é só para ver como a Vega trabalharia.</span></div>
           <form id="f-pedido">
-            <label for="pedido">Qual é o seu pedido para a operação?</label>
-            <input id="pedido" name="pedido" placeholder="Qual é o seu pedido para a operação?" autocomplete="off">
-            <button class="btn btn-sol" type="submit">Fazer o pedido</button>
+            <label for="pedido">Simule uma rotina da sua empresa</label>
+            <div class="linha-p">
+              <input id="pedido" name="pedido" placeholder="Ex.: conciliar o extrato do banco todo dia" autocomplete="off" aria-describedby="sim-dica">
+              <button class="btn btn-sol" type="submit">Ver como a Vega faria</button>
+            </div>
           </form>
-          <div class="sugest" aria-label="Pedidos de exemplo">
+          <div class="sugest" role="group" aria-label="Exemplos para simular">
             <button type="button">Notas lançadas antes das 8h</button>
             <button type="button">Banco conciliado todo dia</button>
             <button type="button">Pedidos do e-mail direto no ERP</button>
           </div>
-          <div class="resposta" id="resposta" role="status" aria-live="polite"></div>
+          <div class="resposta" id="resposta" aria-live="polite"></div>
         </div>
       </div>
       <div class="palco" id="palco">
         <canvas class="modelo" id="modelo" aria-hidden="true"></canvas>
         <div class="vega3d" id="vega3d">
           <div class="aura"></div>
-          <img src="assets/vega-pedido.webp" width="900" height="909" alt="A Vega, uma estrela cadente amarela de capuz, segurando uma pequena estrela brilhante: o seu pedido">
+          <img src="assets/vega-pedido.webp" width="900" height="909" fetchpriority="high" alt="A Vega, uma estrela cadente amarela de capuz, segurando uma pequena estrela brilhante: o seu pedido">
           <div class="bolha a"><small>Pedido do financeiro</small>Lançar as notas de ontem antes das 8h</div>
           <div class="bolha b"><svg width="18" height="18" aria-hidden="true"><use href="#ck"/></svg>Feito às 06:12</div>
         </div>
@@ -530,6 +599,7 @@ html{scroll-behavior:auto}
     <div>
       <h2>Você foi para casa. Ela continuou.</h2>
       <p class="lead" style="margin-top:18px">Enquanto o escritório está vazio, a Vega lança as notas, concilia o banco e atualiza os cadastros. De manhã, está tudo pronto para o seu time.</p>
+      <a class="btn btn-vidro pula-8h" id="pula-8h" href="#resumo-8h">Ver o resumo das 8h</a>
     </div>
     <div class="noite-dir">
       <div class="relogio-box" aria-hidden="true">
@@ -541,13 +611,13 @@ html{scroll-behavior:auto}
         <li class="on" data-t="1330"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>Notas fiscais</h3><p>Lê as notas do e-mail, confere e prepara os lançamentos.</p></div><time>22:10</time></li>
         <li class="on" data-t="1540"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>Conciliação bancária</h3><p>Cruza o extrato com o financeiro e marca o que não bate.</p></div><time>01:40</time></li>
         <li class="on" data-t="1705"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>Cadastros</h3><p>Atualiza clientes, produtos e fornecedores.</p></div><time>04:25</time></li>
-        <li class="on" data-t="1920"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>Tudo pronto</h3><p>O resumo da noite espera o time, com o que precisa de atenção.</p></div><time>08:00</time></li>
+        <li class="on" data-t="1920" id="resumo-8h" tabindex="-1"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>Tudo pronto</h3><p>O resumo da noite espera o time, com o que precisa de atenção.</p></div><time>08:00</time></li>
       </ol>
       <p class="nota-ex">Horários ilustrativos de uma noite de trabalho.</p>
     </div>
     <div class="noite-palco">
       <div class="np-bolha" aria-hidden="true"><small><i></i>Vega · agora</small><span id="np-fala">Tudo pronto. Bom dia, time!</span></div>
-      <div class="np-vega"><img src="assets/vega-noite.webp" width="900" height="904" alt="A Vega sentada no telhado do escritório, trabalhando no notebook durante a noite"></div>
+      <div class="np-vega"><img src="assets/vega-noite.webp" width="900" height="904" loading="lazy" decoding="async" alt="A Vega sentada no telhado do escritório, trabalhando no notebook durante a noite"></div>
       <div class="predio" aria-hidden="true"><div class="janelas"><i></i><i></i><i class="acesa"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     </div>
   </div>
@@ -574,12 +644,12 @@ html{scroll-behavior:auto}
       <p class="lead">Seis rotinas por onde a Vega costuma começar.</p>
     </div>
     <div class="rotinas">
-      <article class="rot"><div class="ilu"><img src="assets/vega-notas.webp" width="600" height="600" alt="A Vega conferindo um documento com uma lupa"></div><h3>Notas fiscais</h3><p>Extrai, confere e prepara os lançamentos no sistema.</p></article>
-      <article class="rot"><div class="ilu"><img src="assets/vega-conciliacao.webp" width="600" height="600" alt="A Vega segurando documentos com um selo de conferido"></div><h3>Conciliação bancária</h3><p>Cruza extratos e registros financeiros e sinaliza divergências.</p></article>
-      <article class="rot"><div class="ilu"><img src="assets/vega-pedidos.webp" width="600" height="600" alt="A Vega carregando uma caixa e um envelope"></div><h3>Pedidos de clientes</h3><p>Leva os dados recebidos por e-mail para o sistema de gestão.</p></article>
-      <article class="rot"><div class="ilu"><img src="assets/vega-cadastros.webp" width="600" height="600" alt="A Vega segurando um cartão de cadastro"></div><h3>Cadastros</h3><p>Atualiza informações de clientes, produtos e fornecedores.</p></article>
-      <article class="rot"><div class="ilu"><img src="assets/vega-relatorios.webp" width="600" height="600" alt="A Vega apontando para um gráfico de barras"></div><h3>Relatórios</h3><p>Consolida dados e prepara indicadores para o time.</p></article>
-      <article class="rot"><div class="ilu"><img src="assets/vega-prazos.webp" width="600" height="600" alt="A Vega segurando um relógio e um calendário"></div><h3>Prazos e pendências</h3><p>Acompanha rotinas, vencimentos e tarefas em aberto.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-notas.webp" width="600" height="600" loading="lazy" decoding="async" alt=""></div><h3>Notas fiscais</h3><p>Extrai, confere e prepara os lançamentos no sistema.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-conciliacao.webp" width="600" height="600" loading="lazy" decoding="async" alt="" style="--s:.97"></div><h3>Conciliação bancária</h3><p>Cruza extratos e registros financeiros e sinaliza divergências.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-pedidos.webp" width="600" height="600" loading="lazy" decoding="async" alt=""></div><h3>Pedidos de clientes</h3><p>Leva os dados recebidos por e-mail para o sistema de gestão.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-cadastros.webp" width="600" height="600" loading="lazy" decoding="async" alt="" style="--s:1.06"></div><h3>Cadastros</h3><p>Atualiza informações de clientes, produtos e fornecedores.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-relatorios.webp" width="600" height="600" loading="lazy" decoding="async" alt="" style="--s:1.14;--y:2px"></div><h3>Relatórios</h3><p>Consolida dados e prepara indicadores para o time.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-prazos.webp" width="600" height="600" loading="lazy" decoding="async" alt="" style="--s:.95"></div><h3>Prazos e pendências</h3><p>Acompanha rotinas, vencimentos e tarefas em aberto.</p></article>
     </div>
   </div>
 </section>
@@ -589,21 +659,34 @@ html{scroll-behavior:auto}
     <div class="const-top">
       <div class="sec-h" style="margin:0">
         <h2>Da nota fiscal ao lançamento.</h2>
-        <p class="lead">A Vega cuida do caminho inteiro e só chama uma pessoa quando algo foge da regra. Escolha uma nota e veja a rota.</p>
+        <p class="lead">A Vega cuida do caminho inteiro e só chama uma pessoa quando algo foge da regra. Escolha uma nota de exemplo e veja a rota.</p>
       </div>
-      <div class="alterna" role="group" aria-label="Tipo de nota">
-        <button type="button" id="b-ok" aria-pressed="true">Nota dentro da regra</button>
-        <button type="button" id="b-div" aria-pressed="false">Nota com divergência</button>
+      <div class="alterna" role="radiogroup" aria-label="Nota de exemplo">
+        <label><input type="radio" name="nota" value="ok" id="b-ok" checked><span>Nota dentro da regra</span></label>
+        <label><input type="radio" name="nota" value="div" id="b-div"><span>Nota com divergência</span></label>
       </div>
     </div>
     <div class="mapa" id="mapa">
       <svg class="linhas" id="linhas" aria-hidden="true"></svg>
-      <div class="est"><div class="astro">1</div><div><h3>Recebe</h3><p>Identifica a nota que chegou no e-mail.</p></div></div>
+      <div class="est"><div class="astro">1</div><div><h3>Recebe</h3><p id="p-rec">Identifica a nota que chegou no e-mail.</p></div></div>
       <div class="est"><div class="astro">2</div><div><h3>Confere</h3><p id="p-conf">Compara com o pedido de compra e com o estoque.</p></div></div>
-      <div class="est"><div class="astro">3</div><div><h3>Prepara</h3><p id="p-prep">Organiza os dados no formato do ERP.</p></div></div>
-      <div class="est"><div class="astro">4</div><div><h3 id="h-fim">Lança</h3><p id="p-fim">Deixa o lançamento pronto e registra cada passo.</p></div></div>
+      <div class="est"><div class="astro">3</div><div><h3 id="h-prep">Prepara</h3><p id="p-prep">Organiza os dados no formato do ERP.</p></div></div>
+      <div class="est"><div class="astro">4</div><div><h3 id="h-fim">Lança no ERP</h3><p id="p-fim">Lança a nota no ERP e registra cada passo.</p><span class="etq" id="etq-fim" hidden>Aguardando decisão</span></div></div>
     </div>
-    <div class="saida" id="saida" aria-live="polite"><span class="ic" id="saida-ic">✓</span><span id="saida-t">Tudo dentro da regra: ninguém precisou parar o que estava fazendo.</span></div>
+    <div class="saida" id="saida" role="status"><span class="ic" id="saida-ic" aria-hidden="true">✓</span><span id="saida-t">Tudo dentro da regra: a nota foi lançada no ERP e ninguém precisou parar o que estava fazendo.</span></div>
+    <div class="caso" id="caso" hidden>
+      <div>
+        <small>Nota de exemplo · dados ilustrativos</small>
+        <h3 data-caso="titulo"></h3>
+        <dl>
+          <div><dt>Valor esperado (pedido)</dt><dd data-caso="esperado"></dd></div>
+          <div><dt>Valor recebido (nota)</dt><dd data-caso="recebido"></dd></div>
+          <div><dt>Diferença</dt><dd data-caso="diferenca"></dd></div>
+        </dl>
+        <p class="motivo"><b>Motivo da pausa:</b> <span data-caso="motivo"></span></p>
+      </div>
+      <button class="btn btn-sol" type="button" id="ver-caso">Ver esta aprovação no app</button>
+    </div>
   </div>
 </section>
 
@@ -618,7 +701,7 @@ html{scroll-behavior:auto}
         <div class="modo" style="--c:#FFB400"><h3>Arquivos</h3><p>Planilhas, CSV, XML e outros formatos.</p></div>
         <div class="modo" style="--c:#7B5CFF"><h3>Operação de telas</h3><p>Usa o sistema pela tela quando não há outro caminho.</p></div>
       </div>
-      <img class="integ-vega" src="assets/vega-conectando.webp" width="900" height="901" alt="A Vega conectando dois cabos, um roxo e um azul">
+      <img class="integ-vega" src="assets/vega-conectando.webp" width="900" height="901" loading="lazy" decoding="async" alt="">
       <div class="chips" id="chips" style="margin-top:28px"></div>
       <p class="miuda">As integrações são avaliadas no diagnóstico, conforme as permissões, os recursos técnicos e as regras de segurança de cada sistema.</p>
     </div>
@@ -626,7 +709,7 @@ html{scroll-behavior:auto}
       <div class="plano">
         <div class="anel a"></div><div class="anel b"></div>
         <div class="giro" id="giro-a"></div><div class="giro b" id="giro-b"></div>
-        <div class="nucleo"><img src="assets/vega-conectando.webp" width="900" height="901" alt=""></div>
+        <div class="nucleo"><img src="assets/vega-conectando.webp" width="900" height="901" loading="lazy" decoding="async" alt=""></div>
       </div>
     </div>
   </div>
@@ -647,7 +730,7 @@ html{scroll-behavior:auto}
     <div class="fone-wrap">
       <div class="app-vega-w">
         <div class="app-bolha" id="app-bolha"><b id="app-bolha-t">Tem 1 pagamento esperando a sua aprovação.</b><button type="button" id="ver-aprov">Ver no app</button></div>
-        <img class="app-vega" src="assets/vega-aprovacao.webp" width="900" height="893" alt="A Vega segurando o celular, avisando que há algo para aprovar">
+        <img class="app-vega" src="assets/vega-aprovacao.webp" width="900" height="893" loading="lazy" decoding="async" alt="">
       </div>
       <div class="fone">
         <div class="tela">
@@ -661,11 +744,14 @@ html{scroll-behavior:auto}
               <div><div class="feito"><time>06:12</time><div>Lançou 18 notas fiscais<span>Conferidas com os pedidos</span></div></div><div class="feito"><time>04:25</time><div>Atualizou 52 cadastros<span>Clientes e fornecedores</span></div></div><div class="feito"><time>01:40</time><div>Conciliou a conta principal<span>2 divergências marcadas</span></div></div></div>
             </div>
             <div class="vista" id="v1" role="tabpanel">
-              <div class="v-top"><div><small>Aprovação 1 de 1</small><b>Aprovar</b></div><span class="av" role="img" aria-label="Vega"></span></div>
-              <div class="fala">Separei tudo, mas esse valor passa do limite que vocês definiram. Posso pagar hoje?</div>
-              <div class="cartao"><small>Pagamento acima do limite</small><div class="valor">R$ 12.480</div><div class="kv"><div>Vencimento<b>Hoje</b></div><div>Pedido no ERP<b>Conferido</b></div><div>Conta<b>Principal</b></div><div>Regra<b>Acima de R$ 10 mil</b></div></div></div>
-              <div class="botoes"><button class="sim" type="button" id="aprovar">Aprovar pagamento</button><button class="nao" type="button" id="recusar">Recusar</button></div>
-              <div class="aviso" id="aviso" role="status"></div>
+              <div class="v-top"><div><small id="ap-sub">Aprovação 1 de 1</small><b>Aprovar</b></div><span class="av" role="img" aria-label="Vega"></span></div>
+              <div class="fala" id="ap-fala"></div>
+              <div class="cartao"><small id="ap-tit"></small><div class="valor" id="ap-valor"></div><div class="kv" id="ap-kv"></div><p class="motivo-app" id="ap-motivo" hidden></p></div>
+              <div class="botoes" id="ap-botoes"><button class="sim" type="button" id="aprovar"></button><button class="nao" type="button" id="recusar"></button></div>
+              <div class="aviso" id="aviso" role="status" tabindex="-1"></div>
+              <p class="demo-n">Demonstração: a decisão fica só nesta tela.</p>
+              <button class="refaz" type="button" id="refaz" hidden>Refazer a demonstração</button>
+              <div id="ap-hist-w" hidden><p class="hist-t">Histórico</p><ol class="hist" id="ap-hist"></ol></div>
             </div>
             <div class="vista" id="v2" role="tabpanel">
               <div class="v-top"><div><small>Hoje</small><b>Resumo</b></div><span class="av" role="img" aria-label="Vega"></span></div>
@@ -701,7 +787,7 @@ html{scroll-behavior:auto}
       <h2>Em poucos passos, a Vega começa a trabalhar.</h2>
       <p class="lead">A gente entende a sua operação, conecta aos seus sistemas e coloca as primeiras rotinas para funcionar.</p>
     </div>
-    <img class="com-vega" src="assets/vega-joinha.webp" width="700" height="730" alt="A Vega piscando e fazendo joinha">
+    <img class="com-vega" src="assets/vega-joinha.webp" width="700" height="730" loading="lazy" decoding="async" alt="">
     </div>
     <div class="passos">
       <article class="passo"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><small>Passo 1</small><h3>Diagnóstico</h3><p>Entendemos a operação e escolhemos as rotinas que mais devolvem tempo.</p></article>
@@ -714,7 +800,7 @@ html{scroll-behavior:auto}
 
 <section class="band" id="perguntas" style="background:#fff">
   <div class="wrap perg">
-    <div><h2>Perguntas de quem está conhecendo a Vega.</h2><img class="perg-vega" src="assets/vega-pensando.webp" width="900" height="878" alt="A Vega pensando, com a mão no queixo"></div>
+    <div><h2>Perguntas de quem está conhecendo a Vega.</h2><img class="perg-vega" src="assets/vega-pensando.webp" width="900" height="878" loading="lazy" decoding="async" alt=""></div>
     <div>
       <details open><summary>Preciso trocar de sistema?</summary><p>Não. A Vega trabalha com os sistemas que a sua empresa já usa. Quando não há integração pronta, ela troca arquivos, consulta o banco de dados ou opera as telas, como uma pessoa faria.</p></details>
       <details><summary>E se aparecer algo fora do normal?</summary><p>A Vega para, explica o que encontrou e pede a decisão de uma pessoa do seu time.</p></details>
@@ -738,21 +824,24 @@ html{scroll-behavior:auto}
       </ul>
     </div>
     <div class="form-w">
-    <img class="final-vega" src="assets/vega-comemorando.webp" alt="A Vega pulando de alegria atrás do formulário" width="900" height="901">
+    <img class="final-vega" src="assets/vega-comemorando.webp" alt="" width="900" height="901" loading="lazy" decoding="async">
     <form class="form" id="form" novalidate>
-      <h3>Agende um diagnóstico</h3>
+      <h3>Solicite um diagnóstico</h3>
+      <div class="modo-aviso" id="modo-aviso"><span class="ic" aria-hidden="true">!</span><p id="modo-aviso-t"><b>Formulário em demonstração.</b> Ele ainda não está ligado a um canal de atendimento: o que você preencher não será enviado a ninguém.</p></div>
+      <p class="obrig">Campos sem a marcação “opcional” são obrigatórios.</p>
+      <p class="origem" id="origem" role="status" hidden></p>
       <div class="dois">
-        <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
-        <div class="campo"><label for="f-emp">Empresa</label><input id="f-emp" name="empresa" autocomplete="organization" required></div>
+        <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><p class="erro-c" id="e-nome" hidden></p></div>
+        <div class="campo"><label for="f-emp">Empresa</label><input id="f-emp" name="empresa" autocomplete="organization" required aria-describedby="e-emp"><p class="erro-c" id="e-emp" hidden></p></div>
       </div>
       <div class="dois">
-        <div class="campo"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-        <div class="campo"><label for="f-tel">WhatsApp</label><input id="f-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="campo"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><p class="erro-c" id="e-mail" hidden></p></div>
+        <div class="campo"><label for="f-tel">WhatsApp <span class="opc">(opcional)</span></label><input id="f-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel"></div>
       </div>
-      <div class="campo"><label for="f-rot">Rotina que mais toma tempo</label>
-        <select id="f-rot" name="rotina"><option>Notas fiscais</option><option>Conciliação bancária</option><option>Pedidos de clientes</option><option>Cadastros</option><option>Relatórios</option><option>Prazos e pendências</option><option>Outra</option></select></div>
-      <div class="campo"><label for="f-msg">Conte mais (opcional)</label><textarea id="f-msg" name="mensagem"></textarea></div>
-      <button class="btn btn-tinta" type="submit">Quero conhecer a Vega</button>
+      <div class="campo"><label for="f-rot">Rotina que mais toma tempo <span class="opc">(opcional)</span></label>
+        <select id="f-rot" name="rotina"><option value="" selected>Selecione uma rotina</option><option>Notas fiscais</option><option>Conciliação bancária</option><option>Pedidos de clientes</option><option>Cadastros</option><option>Relatórios</option><option>Prazos e pendências</option><option>Outra</option></select></div>
+      <div class="campo"><label for="f-msg">Conte mais <span class="opc">(opcional)</span></label><textarea id="f-msg" name="mensagem"></textarea></div>
+      <button class="btn btn-tinta" type="submit" id="f-enviar">Testar envio (demonstração)</button>
       <p class="ok" id="ok" role="status"></p>
     </form>
     </div>
@@ -763,7 +852,7 @@ html{scroll-behavior:auto}
 <footer class="band rodape" style="padding-block:36px">
   <div class="wrap">
     <a class="marca" href="#topo"><svg aria-hidden="true"><use href="#simbolo"/></svg>vega</a>
-    <span class="tchau"><img src="assets/vega-acenando.webp" width="600" height="603" alt="">Sua colaboradora digital</span>
+    <span class="tchau"><img src="assets/vega-acenando.webp" width="600" height="603" loading="lazy" decoding="async" alt="">Sua colaboradora digital</span>
     <a href="#marca">Guia de marca</a>
   </div>
 </footer>
@@ -803,22 +892,22 @@ html{scroll-behavior:auto}
 
   <section class="g-sec"><h2>A personagem</h2><p class="lead">A Vega é uma estrela cadente de capuz com zíper, sempre com um objeto de trabalho nas mãos. Ela sempre está fazendo algo útil.</p>
     <div class="poses">
-      <div class="pose"><img src="assets/vega-padrao.webp" alt="Vega em pé, sorrindo"><h3>Padrão</h3><p>Apresentações, perfis e materiais institucionais.</p></div>
-      <div class="pose"><img src="assets/vega-pedido.webp" alt="Vega segurando uma estrela"><h3>O pedido</h3><p>Abertura, chamadas e o primeiro contato.</p></div>
-      <div class="pose"><img src="assets/vega-noite.webp" alt="Vega no notebook à noite"><h3>Trabalhando</h3><p>Rotinas, automações e o turno da noite.</p></div>
-      <div class="pose"><img src="assets/vega-aprovacao.webp" alt="Vega com o celular"><h3>Avisando</h3><p>Aplicativo, aprovações e notificações.</p></div>
-      <div class="pose"><img src="assets/vega-conectando.webp" alt="Vega conectando dois cabos"><h3>Conectando</h3><p>Integrações e sistemas.</p></div>
-      <div class="pose"><img src="assets/vega-comemorando.webp" alt="Vega pulando de alegria"><h3>Comemorando</h3><p>Resultados, conclusões e convites.</p></div>
-      <div class="pose"><img src="assets/vega-acenando.webp" alt="Vega acenando"><h3>Acenando</h3><p>Boas-vindas, despedidas e rodapés.</p></div>
-      <div class="pose"><img src="assets/vega-pensando.webp" alt="Vega pensando"><h3>Pensando</h3><p>Perguntas frequentes e dúvidas.</p></div>
-      <div class="pose"><img src="assets/vega-joinha.webp" alt="Vega piscando e fazendo joinha"><h3>Combinado</h3><p>Confirmações, próximos passos e tudo certo.</p></div>
-      <div class="pose"><img src="assets/vega-notas.webp" alt="Vega com lupa e documento"><h3>Conferindo</h3><p>Notas fiscais, revisão e auditoria.</p></div>
-      <div class="pose"><img src="assets/vega-conciliacao.webp" alt="Vega com documentos aprovados"><h3>Conferido</h3><p>Conciliação e documentos validados.</p></div>
-      <div class="pose"><img src="assets/vega-pedidos.webp" alt="Vega carregando caixa e envelope"><h3>Entregando</h3><p>Pedidos, envios e e-mails.</p></div>
-      <div class="pose"><img src="assets/vega-cadastros.webp" alt="Vega com um cartão de cadastro"><h3>Cadastrando</h3><p>Clientes, produtos e fornecedores.</p></div>
-      <div class="pose"><img src="assets/vega-relatorios.webp" alt="Vega apontando para um gráfico"><h3>Analisando</h3><p>Relatórios e indicadores.</p></div>
-      <div class="pose"><img src="assets/vega-prazos.webp" alt="Vega com relógio e calendário"><h3>No prazo</h3><p>Vencimentos, agenda e pendências.</p></div>
-      <div class="pose"><img src="assets/vega-avatar.webp" alt="Rosto da Vega"><h3>Avatar</h3><p>Aplicativo, perfis e mensagens.</p></div>
+      <div class="pose"><img src="assets/vega-padrao.webp" width="900" height="876" loading="lazy" decoding="async" alt="Vega em pé, sorrindo"><h3>Padrão</h3><p>Apresentações, perfis e materiais institucionais.</p></div>
+      <div class="pose"><img src="assets/vega-pedido.webp" width="900" height="909" loading="lazy" decoding="async" alt="Vega segurando uma estrela"><h3>O pedido</h3><p>Abertura, chamadas e o primeiro contato.</p></div>
+      <div class="pose"><img src="assets/vega-noite.webp" width="900" height="904" loading="lazy" decoding="async" alt="Vega no notebook à noite"><h3>Trabalhando</h3><p>Rotinas, automações e o turno da noite.</p></div>
+      <div class="pose"><img src="assets/vega-aprovacao.webp" width="900" height="893" loading="lazy" decoding="async" alt="Vega com o celular"><h3>Avisando</h3><p>Aplicativo, aprovações e notificações.</p></div>
+      <div class="pose"><img src="assets/vega-conectando.webp" width="900" height="901" loading="lazy" decoding="async" alt="Vega conectando dois cabos"><h3>Conectando</h3><p>Integrações e sistemas.</p></div>
+      <div class="pose"><img src="assets/vega-comemorando.webp" width="900" height="901" loading="lazy" decoding="async" alt="Vega pulando de alegria"><h3>Comemorando</h3><p>Resultados, conclusões e convites.</p></div>
+      <div class="pose"><img src="assets/vega-acenando.webp" width="600" height="603" loading="lazy" decoding="async" alt="Vega acenando"><h3>Acenando</h3><p>Boas-vindas, despedidas e rodapés.</p></div>
+      <div class="pose"><img src="assets/vega-pensando.webp" width="900" height="878" loading="lazy" decoding="async" alt="Vega pensando"><h3>Pensando</h3><p>Perguntas frequentes e dúvidas.</p></div>
+      <div class="pose"><img src="assets/vega-joinha.webp" width="700" height="730" loading="lazy" decoding="async" alt="Vega piscando e fazendo joinha"><h3>Combinado</h3><p>Confirmações, próximos passos e tudo certo.</p></div>
+      <div class="pose"><img src="assets/vega-notas.webp" width="600" height="598" loading="lazy" decoding="async" alt="Vega com lupa e documento"><h3>Conferindo</h3><p>Notas fiscais, revisão e auditoria.</p></div>
+      <div class="pose"><img src="assets/vega-conciliacao.webp" width="600" height="601" loading="lazy" decoding="async" alt="Vega com documentos aprovados"><h3>Conferido</h3><p>Conciliação e documentos validados.</p></div>
+      <div class="pose"><img src="assets/vega-pedidos.webp" width="600" height="590" loading="lazy" decoding="async" alt="Vega carregando caixa e envelope"><h3>Entregando</h3><p>Pedidos, envios e e-mails.</p></div>
+      <div class="pose"><img src="assets/vega-cadastros.webp" width="600" height="598" loading="lazy" decoding="async" alt="Vega com um cartão de cadastro"><h3>Cadastrando</h3><p>Clientes, produtos e fornecedores.</p></div>
+      <div class="pose"><img src="assets/vega-relatorios.webp" width="600" height="592" loading="lazy" decoding="async" alt="Vega apontando para um gráfico"><h3>Analisando</h3><p>Relatórios e indicadores.</p></div>
+      <div class="pose"><img src="assets/vega-prazos.webp" width="600" height="595" loading="lazy" decoding="async" alt="Vega com relógio e calendário"><h3>No prazo</h3><p>Vencimentos, agenda e pendências.</p></div>
+      <div class="pose"><img src="assets/vega-avatar.webp" width="320" height="320" loading="lazy" decoding="async" alt="Rosto da Vega"><h3>Avatar</h3><p>Aplicativo, perfis e mensagens.</p></div>
     </div>
     <div class="regras">
       <div class="regra sim"><h3>Sim</h3><ul><li>Sobre a noite, com brilho suave em volta</li><li>Flutuando, como se tivesse acabado de chegar</li><li>Segurando objetos do trabalho: notebook, celular, cabos, a estrela do pedido</li></ul></div>
@@ -837,8 +926,12 @@ html{scroll-behavior:auto}
 </div>
 
 <script>
-/* modelo 3D da Vega (arquivo GLB gerado no Tripo3D). Vazio = usa a imagem com profundidade. */
+/* modelo 3D da Vega (arquivo GLB). Vazio = usa a imagem com profundidade e não carrega o three.js. */
 window.VEGA_MODELO = '';
+/* destino do formulário de diagnóstico. Os dois vazios = modo demonstração.
+   whatsapp: número oficial só com dígitos, com DDI e DDD (ex.: '5519999999999').
+   endpoint: URL que recebe um POST em JSON (CRM, automação ou API própria). Se os dois forem preenchidos, vale o endpoint. */
+window.VEGA_CONTATO = {whatsapp: '', endpoint: ''};
 </script>
 <script>
 {
@@ -849,13 +942,13 @@ const $ = id => document.getElementById(id);
 const rota = () => { const m = location.hash === '#marca'; document.body.classList.toggle('ver-marca', m); if (m) scrollTo(0, 0); };
 addEventListener('hashchange', rota); rota();
 
-/* pedido à estrela */
+/* simulação: como a Vega faria o pedido */
 const rotinas = [
-  {k: ['nota', 'nf', 'fiscal', 'xml', 'lanç', 'lanc'], n: 'Notas fiscais', d: 'Ela lê as notas que chegam, confere com o pedido e o estoque e deixa os lançamentos prontos no ERP.'},
-  {k: ['banco', 'concil', 'extrato', 'pagamento', 'boleto'], n: 'Conciliação bancária', d: 'Ela cruza o extrato com o financeiro todos os dias e marca só o que não bate.'},
-  {k: ['pedido', 'e-mail', 'email', 'venda', 'cliente', 'erp'], n: 'Pedidos de clientes', d: 'Ela leva os pedidos recebidos por e-mail direto para o sistema de gestão.'},
-  {k: ['cadastr', 'fornecedor', 'produto'], n: 'Cadastros', d: 'Ela mantém clientes, produtos e fornecedores atualizados no sistema.'},
-  {k: ['relat', 'indicador', 'dashboard', 'número', 'numero'], n: 'Relatórios', d: 'Ela consolida os dados e entrega os indicadores prontos para o time.'},
+  {k: ['nota', 'nf', 'fiscal', 'xml', 'lanç', 'lanc'], n: 'Notas fiscais', d: 'Ela lê as notas que chegam, confere com o pedido de compra e o estoque e prepara os lançamentos no ERP. O que não bate, ela pausa e leva para o seu time aprovar.'},
+  {k: ['banco', 'concil', 'extrato', 'pagamento', 'boleto'], n: 'Conciliação bancária', d: 'Ela cruza o extrato com o financeiro todos os dias e marca só o que não bate, com o motivo, para alguém do time decidir.'},
+  {k: ['pedido', 'e-mail', 'email', 'venda', 'cliente', 'erp'], n: 'Pedidos de clientes', d: 'Ela lê os pedidos recebidos por e-mail, confere os dados e leva tudo para o sistema de gestão. Pedido incompleto vira pergunta, não erro.'},
+  {k: ['cadastr', 'fornecedor', 'produto'], n: 'Cadastros', d: 'Ela mantém clientes, produtos e fornecedores atualizados no sistema, seguindo as regras que o seu time definir.'},
+  {k: ['relat', 'indicador', 'dashboard', 'número', 'numero'], n: 'Relatórios', d: 'Ela consolida os dados e entrega os indicadores prontos para o time, no horário combinado.'},
   {k: ['prazo', 'venc', 'pendên', 'penden', 'lembr', 'agenda'], n: 'Prazos e pendências', d: 'Ela acompanha vencimentos e tarefas em aberto e avisa antes de virar problema.'}
 ];
 const resp = $('resposta'), campo = $('pedido');
@@ -864,78 +957,88 @@ const cometa = () => {
   if (reduz || !window.gsap) return;
   gsap.fromTo(c, {x: -200, y: innerHeight * .15, rotate: 18, opacity: 0}, {x: innerWidth + 200, y: innerHeight * .6, opacity: 1, duration: 1.1, ease: 'power2.in', onComplete: () => gsap.set(c, {opacity: 0})});
 };
+let simulado = null;
 const pedir = texto => {
-  const t = texto.trim().toLowerCase();
+  const original = texto.trim(), t = original.toLowerCase();
   if (!t) { campo.focus(); return; }
   const r = rotinas.find(x => x.k.some(k => t.includes(k)));
+  simulado = {texto: original, rotina: r ? r.n : ''};
   resp.replaceChildren();
-  const b = document.createElement('b'), p = document.createElement('p'), a = document.createElement('a');
-  if (r) { b.textContent = 'Pedido anotado: ' + r.n; p.textContent = r.d; }
-  else { b.textContent = 'Pedido anotado'; p.textContent = 'Esse pedido a gente analisa com você no diagnóstico: a Vega começa pelas rotinas que mais devolvem tempo.'; }
-  a.href = '#contato'; a.textContent = 'Agendar um diagnóstico →';
+  const b = document.createElement('b'), p = document.createElement('p'), a = document.createElement('button');
+  if (r) { b.textContent = 'Como a Vega faria: ' + r.n; p.textContent = r.d; }
+  else { b.textContent = 'Esse pedido pode ser avaliado no diagnóstico'; p.textContent = 'Ainda não há uma simulação pronta para ele. No diagnóstico, a gente analisa essa rotina com você e diz se a Vega pode assumir.'; }
+  a.type = 'button'; a.className = 'btn btn-sol'; a.textContent = 'Solicitar diagnóstico';
+  a.addEventListener('click', levaAoDiagnostico);
   resp.append(b, p, a);
   resp.classList.remove('on'); void resp.offsetWidth; resp.classList.add('on');
+  const fim = resp.getBoundingClientRect().bottom;
+  if (fim > innerHeight) resp.scrollIntoView({block: 'nearest', behavior: reduz ? 'auto' : 'smooth'});
   cometa();
 };
 $('f-pedido').addEventListener('submit', e => { e.preventDefault(); pedir(campo.value); });
 document.querySelectorAll('.sugest button').forEach(b => b.addEventListener('click', () => { campo.value = b.textContent; pedir(b.textContent); }));
 
-/* céu em three.js */
-const ceu3d = () => {
-  const cv = $('gl');
-  if (!window.THREE || !cv) return;
-  let r;
-  try { r = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch (e) { return; }
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .1, 2000);
-  cam.position.z = 400;
+/* leva a simulação para o formulário sem apagar o que a pessoa já escreveu */
+let rotManual = false, msgAuto = '';
+const levaAoDiagnostico = () => {
+  if (!simulado) return;
+  const sel = $('f-rot'), msg = $('f-msg'), linha = 'Pedido simulado no site: ' + simulado.texto;
+  if (!rotManual) sel.value = simulado.rotina;
+  if (!msg.value.trim() || msg.value === msgAuto) { msg.value = linha; msgAuto = linha; }
+  else if (!msg.value.includes(simulado.texto)) msg.value = msg.value.replace(/\s+$/, '') + '\n\n' + linha;
+  const og = $('origem');
+  og.textContent = simulado.rotina && !rotManual
+    ? `Trouxemos a sua simulação: a rotina “${simulado.rotina}” já está escolhida e o seu pedido está em “Conte mais”. Você pode editar os dois.`
+    : 'Trouxemos o seu pedido para “Conte mais”. Escolha a rotina que mais se parece com ele, se quiser.';
+  og.hidden = false;
+  $('form').scrollIntoView({block: 'start', behavior: reduz ? 'auto' : 'smooth'});
+  const alvo = [$('f-nome'), $('f-emp'), $('f-mail')].find(c => !c.value.trim()) || msg;
+  alvo.focus({preventScroll: true});
+};
+$('f-rot').addEventListener('change', () => { rotManual = true; });
+
+/* céu do topo: estrelas em canvas 2D, sem bibliotecas */
+const ceu2d = () => {
+  const cv = $('gl'), ctx = cv && cv.getContext('2d');
+  if (!ctx) return;
   let s = 7;
   const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  const n = 2600, pos = new Float32Array(n * 3), cor = new Float32Array(n * 3);
-  const paleta = [[1, 1, 1], [.8, .73, 1], [.6, .72, 1], [1, .85, .5]];
-  for (let i = 0; i < n; i++) {
-    pos[i * 3] = (rnd() - .5) * 1600; pos[i * 3 + 1] = (rnd() - .5) * 1000; pos[i * 3 + 2] = (rnd() - .5) * 900;
-    const c = paleta[Math.floor(rnd() * (rnd() < .85 ? 2 : 4))]; cor.set(c, i * 3);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(cor, 3));
-  const tx = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-  const estrelas = new THREE.Points(g, new THREE.PointsMaterial({size: 5, map: tx, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}));
-  cena.add(estrelas);
-  const nevoa = (cor1, x, y, esc) => { const c = document.createElement('canvas'); c.width = c.height = 256; const k = c.getContext('2d'); const gr = k.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, cor1); gr.addColorStop(1, 'rgba(0,0,0,0)'); k.fillStyle = gr; k.fillRect(0, 0, 256, 256); const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); sp.position.set(x, y, -300); sp.scale.set(esc, esc, 1); cena.add(sp); return sp; };
-  const n1 = nevoa('rgba(123,92,255,.55)', 260, 60, 900), n2 = nevoa('rgba(62,123,255,.45)', -380, -200, 800), n3 = nevoa('rgba(255,155,61,.18)', 120, -260, 600);
+  const cores = ['255,255,255', '255,255,255', '203,185,255', '160,185,255', '255,217,128'];
+  const estrelas = Array.from({length: 240}, () => ({x: rnd(), y: rnd(), z: .25 + rnd() * .75, r: .5 + rnd() * 1.3, f: rnd() * 6.28, v: .6 + rnd() * 1.6, c: cores[Math.floor(rnd() * cores.length)]}));
+  let w = 0, h = 0, dpr = 1, mx = 0, my = 0, px = 0, py = 0, visivel = true, ult = 0, prox = 900;
   const cadentes = [];
-  const nova = () => {
-    const gg = new THREE.BufferGeometry(), p = new Float32Array(6), c = new Float32Array([1, .95, .8, .48, .36, 1]);
-    gg.setAttribute('position', new THREE.BufferAttribute(p, 3)); gg.setAttribute('color', new THREE.BufferAttribute(c, 3));
-    const l = new THREE.Line(gg, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, opacity: 1, blending: THREE.AdditiveBlending}));
-    cena.add(l);
-    cadentes.push({l, x: (Math.random() - .7) * 900, y: 380 + Math.random() * 120, z: -100 + Math.random() * 200, vx: 10 + Math.random() * 6, vy: -(5 + Math.random() * 3), vida: 0});
+  const tam = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (reduz) desenha(0); };
+  const desenha = t => {
+    ctx.clearRect(0, 0, w, h);
+    const sy = Math.min(scrollY, h) * .12;
+    for (const e of estrelas) {
+      const x = ((e.x * w + px * 40 * e.z) % w + w) % w, y = ((e.y * h - py * 28 * e.z - sy * e.z) % h + h) % h;
+      const a = reduz ? .75 : .45 + .55 * Math.abs(Math.sin(t / 1000 * e.v * .6 + e.f));
+      ctx.fillStyle = `rgba(${e.c},${(a * (.5 + e.z * .5)).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x, y, e.r * (.6 + e.z * .6), 0, 6.283); ctx.fill();
+    }
+    for (const c of cadentes) {
+      const vida = 1 - c.t / 70, x2 = c.x - c.vx * 16, y2 = c.y - c.vy * 16;
+      const g = ctx.createLinearGradient(c.x, c.y, x2, y2);
+      g.addColorStop(0, `rgba(255,244,214,${vida})`); g.addColorStop(1, 'rgba(164,139,255,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(x2, y2); ctx.stroke();
+    }
   };
-  let mx = 0, my = 0, tx2 = 0, ty2 = 0, visivel = true, ult = 0, prox = 800;
-  const tam = () => { const w = cv.clientWidth, h = cv.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-  const roGl = new ResizeObserver(tam); roGl.observe(cv);
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
-  const ioGl = new IntersectionObserver(e => { visivel = e[0].isIntersecting; }); ioGl.observe(cv);
   const quadro = t => {
     requestAnimationFrame(quadro);
     if (!visivel || document.hidden) return;
-    tx2 += (mx - tx2) * .04; ty2 += (my - ty2) * .04;
-    cam.position.x = tx2 * 60; cam.position.y = -ty2 * 40 - scrollY * .08; cam.lookAt(0, -scrollY * .08, 0);
-    estrelas.rotation.y = t * .00002; estrelas.rotation.x = t * .00001;
-    n1.material.opacity = .85 + Math.sin(t / 2400) * .15;
-    if (!reduz && t - ult > prox) { nova(); ult = t; prox = 1800 + Math.random() * 2600; }
-    for (const c of cadentes) {
-      c.x += c.vx; c.y += c.vy; c.vida++;
-      const p = c.l.geometry.attributes.position.array;
-      p[0] = c.x; p[1] = c.y; p[2] = c.z; p[3] = c.x - c.vx * 14; p[4] = c.y - c.vy * 14; p[5] = c.z;
-      c.l.geometry.attributes.position.needsUpdate = true;
-      c.l.material.opacity = Math.max(0, 1 - c.vida / 90);
-    }
-    for (let i = cadentes.length - 1; i >= 0; i--) if (cadentes[i].vida > 90) { cena.remove(cadentes[i].l); cadentes[i].l.geometry.dispose(); cadentes.splice(i, 1); }
-    r.render(cena, cam);
+    px += (mx - px) * .05; py += (my - py) * .05;
+    if (t - ult > prox) { cadentes.push({x: w * (.05 + Math.random() * .6), y: h * Math.random() * .35, vx: 9 + Math.random() * 5, vy: 4 + Math.random() * 3, t: 0}); ult = t; prox = 2200 + Math.random() * 3000; }
+    for (const c of cadentes) { c.x += c.vx; c.y += c.vy; c.t++; }
+    for (let i = cadentes.length - 1; i >= 0; i--) if (cadentes[i].t > 70) cadentes.splice(i, 1);
+    desenha(t);
   };
-  if (reduz) { tam(); r.render(cena, cam); } else requestAnimationFrame(quadro);
+  new ResizeObserver(tam).observe(cv);
+  new IntersectionObserver(e => { visivel = e[0].isIntersecting; }).observe(cv);
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
+  tam();
+  if (!reduz) requestAnimationFrame(quadro);
 };
 
 /* Vega: modelo 3D (se houver) ou imagem com profundidade */
@@ -1036,10 +1139,21 @@ const noite = p => {
 
 noite(1);
 
+/* atalho para o fim da noite: leva ao estado das 8h sem precisar rolar a cena inteira */
+let stNoite = null;
+$('pula-8h').addEventListener('click', e => {
+  e.preventDefault();
+  const li = $('resumo-8h'), modo = reduz ? 'auto' : 'smooth';
+  if (stNoite) scrollTo({top: stNoite.end + 2, behavior: modo});
+  else if (window.ScrollTrigger && !reduz) { const tf = $('tarefas').getBoundingClientRect(); scrollTo({top: scrollY + tf.bottom - innerHeight * .45 + 4, behavior: modo}); }
+  else { noite(1); li.scrollIntoView({block: 'nearest', behavior: modo}); }
+  li.focus({preventScroll: true});
+});
+
 /* menu no celular e seção atual */
 const menuB = $('menu-b'), links = $('links');
 const menu = abre => { menuB.setAttribute('aria-expanded', abre); menuB.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu'); links.classList.toggle('aberto', abre); };
-menuB.addEventListener('click', () => menu(menuB.getAttribute('aria-expanded') !== 'true'));
+menuB.addEventListener('click', () => { const abrir = menuB.getAttribute('aria-expanded') !== 'true'; menu(abrir); if (abrir) links.querySelector('a').focus(); });
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('aberto')) { menu(false); menuB.focus(); } });
 document.addEventListener('click', e => { if (!e.target.closest('.nav')) menu(false); });
@@ -1057,18 +1171,29 @@ const animar = () => {
   gsap.to('#hero-txt', {yPercent: -8, ease: 'none', scrollTrigger: {trigger: '#topo', start: 'top top', end: 'bottom top', scrub: true}});
   noite(0);
   ScrollTrigger.matchMedia({
-    '(min-width: 1061px)': () => { ScrollTrigger.create({trigger: '#noite', start: 'top top', end: '+=1400', pin: true, scrub: true, onUpdate: s => noite(s.progress), onLeave: () => noite(1)}); },
+    '(min-width: 1061px)': () => { stNoite = ScrollTrigger.create({trigger: '#noite', start: 'top top', end: '+=800', pin: true, scrub: .4, onUpdate: s => noite(s.progress), onLeave: () => noite(1)}); return () => { stNoite = null; }; },
     '(max-width: 1060px)': () => { ScrollTrigger.create({trigger: '#tarefas', start: 'top 85%', end: 'bottom 45%', scrub: true, onUpdate: s => noite(s.progress)}); }
   });
   gsap.utils.toArray('.rot, .grande, .passo').forEach((el, i) => gsap.from(el, {y: 40, duration: .8, ease: 'power3.out', delay: (i % 3) * .08, scrollTrigger: {trigger: el, start: 'top 92%'}}));
   gsap.from('.fone', {y: 80, rotate: 4, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '#app', start: 'top 75%'}});
 };
 
+/* caso de exemplo compartilhado entre "Na prática" e o aplicativo */
+const CASO_NOTA = {
+  numero: 'NF 4.821', fornecedor: 'Fornecedor Exemplo Ltda.', pedido: 'pedido de compra 1.093',
+  esperado: 'R$ 8.420,00', recebido: 'R$ 8.960,00', diferenca: '+ R$ 540,00',
+  motivo: 'a nota veio R$ 540,00 acima do pedido de compra 1.093, e a regra pede aprovação quando os valores não batem.'
+};
+document.querySelectorAll('[data-caso]').forEach(el => {
+  const k = el.dataset.caso;
+  el.textContent = k === 'titulo' ? `${CASO_NOTA.numero} · ${CASO_NOTA.fornecedor}` : k === 'motivo' ? CASO_NOTA.motivo.charAt(0).toUpperCase() + CASO_NOTA.motivo.slice(1) : CASO_NOTA[k];
+});
+
 /* constelação da nota fiscal */
 const ests = [...document.querySelectorAll('.est')], linhas = $('linhas'), bOk = $('b-ok'), bDiv = $('b-div');
 const textos = {
-  ok: {conf: 'Compara com o pedido de compra e com o estoque.', prep: 'Organiza os dados no formato do ERP.', h: 'Lança', fim: 'Deixa o lançamento pronto e registra cada passo.', ic: '✓', s: 'Tudo dentro da regra: ninguém precisou parar o que estava fazendo.'},
-  div: {conf: 'O valor da nota é diferente do pedido de compra.', prep: 'Fica em espera até alguém decidir.', h: 'Sinaliza', fim: 'Envia a exceção para uma pessoa revisar, com o motivo.', ic: '!', s: 'Divergência encontrada: a Vega pausou e pediu a sua aprovação no aplicativo.'}
+  ok: {rec: 'Identifica a nota que chegou no e-mail.', conf: 'Compara com o pedido de compra e com o estoque: tudo bate.', hp: 'Prepara', prep: 'Organiza os dados no formato do ERP.', h: 'Lança no ERP', fim: 'Lança a nota no ERP e registra cada passo.', ic: '✓', s: 'Tudo dentro da regra: a nota foi lançada no ERP e ninguém precisou parar o que estava fazendo.'},
+  div: {rec: `Identifica a ${CASO_NOTA.numero} que chegou no e-mail.`, conf: `Encontra ${CASO_NOTA.diferenca.replace('+ ', '')} de diferença entre a nota e o pedido.`, hp: 'Pausa', prep: 'Para o processo e explica o motivo para uma pessoa do time.', h: 'Prepara para lançamento', fim: 'Deixa tudo pronto e só lança depois da decisão no app.', ic: '!', s: 'Divergência encontrada: a Vega pausou o lançamento e pediu a sua aprovação no aplicativo.'}
 };
 let modo = 'ok', passo = 3, timer = 0;
 const desenhaLinhas = () => {
@@ -1076,9 +1201,9 @@ const desenhaLinhas = () => {
   const pts = ests.map(e => { const a = e.querySelector('.astro').getBoundingClientRect(); return [a.left - b.left + a.width / 2, a.top - b.top + a.height / 2]; });
   let svg = '';
   for (let i = 0; i < 3; i++) {
-    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], aceso = i < passo && (modo === 'ok' || i === 0 || (i === 2 && passo === 3));
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], aceso = i < passo && (modo === 'ok' || i < 2);
     const c = modo === 'div' && i > 0 ? '#FF5C8A' : '#FFC83D';
-    svg += `<line x1="${x1 + 48}" y1="${y1}" x2="${x2 - 48}" y2="${y2}" stroke="${aceso ? c : 'rgba(203,185,255,.3)'}" stroke-width="2" stroke-dasharray="${aceso ? '0' : '4 6'}" stroke-linecap="round"/>`;
+    svg += `<line x1="${x1 + 48}" y1="${y1}" x2="${x2 - 48}" y2="${y2}" stroke="${aceso ? c : 'rgba(203,185,255,.45)'}" stroke-width="2" stroke-dasharray="${aceso ? '0' : '4 6'}" stroke-linecap="round"/>`;
   }
   linhas.innerHTML = svg;
 };
@@ -1086,22 +1211,24 @@ const mostra = () => {
   ests.forEach((e, i) => {
     const chegou = i <= passo;
     e.classList.toggle('on', chegou && (modo === 'ok' || i === 0));
-    e.classList.toggle('alerta', chegou && modo === 'div' && (i === 1 || i === 3));
-    e.classList.toggle('off', modo === 'div' && i === 2 && chegou);
+    e.classList.toggle('alerta', chegou && modo === 'div' && (i === 1 || i === 2));
+    e.classList.toggle('espera', chegou && modo === 'div' && i === 3);
   });
+  $('etq-fim').hidden = !(modo === 'div' && passo >= 3);
   desenhaLinhas();
 };
 const roda = m => {
-  modo = m; bOk.setAttribute('aria-pressed', m === 'ok'); bDiv.setAttribute('aria-pressed', m === 'div');
+  modo = m; bOk.checked = m === 'ok'; bDiv.checked = m === 'div';
   const t = textos[m];
-  $('p-conf').textContent = t.conf; $('p-prep').textContent = t.prep; $('h-fim').textContent = t.h; $('p-fim').textContent = t.fim;
+  $('p-rec').textContent = t.rec; $('p-conf').textContent = t.conf; $('h-prep').textContent = t.hp; $('p-prep').textContent = t.prep; $('h-fim').textContent = t.h; $('p-fim').textContent = t.fim;
   $('saida').classList.toggle('alerta', m === 'div'); $('saida-ic').textContent = t.ic; $('saida-t').textContent = t.s;
+  $('caso').hidden = m !== 'div';
   clearInterval(timer);
   if (reduz) { passo = 3; mostra(); return; }
   passo = 0; mostra();
-  timer = setInterval(() => { passo++; mostra(); if (passo >= 3) clearInterval(timer); }, 800);
+  timer = setInterval(() => { passo++; mostra(); if (passo >= 3) clearInterval(timer); }, 700);
 };
-bOk.addEventListener('click', () => roda('ok')); bDiv.addEventListener('click', () => roda('div'));
+[bOk, bDiv].forEach(r => r.addEventListener('change', () => { if (r.checked) roda(r.value); }));
 const roMapa = new ResizeObserver(desenhaLinhas); roMapa.observe($('mapa'));
 const ioMapa = new IntersectionObserver(e => { if (e[0].isIntersecting) { roda(modo); ioMapa.disconnect(); } }, {threshold: .5});
 ioMapa.observe($('mapa'));
@@ -1127,35 +1254,145 @@ const abas = [...document.querySelectorAll('#abas .aba')], tabs = [...document.q
 const abre = v => {
   abas.forEach(a => a.setAttribute('aria-selected', a.dataset.v == v));
   tabs.forEach(a => a.setAttribute('aria-selected', a.dataset.v == v));
+  [...abas, ...tabs].forEach(a => a.tabIndex = a.dataset.v == v ? 0 : -1);
   vistas.forEach((x, i) => x.classList.toggle('on', i == v));
 };
 [...abas, ...tabs].forEach(b => b.addEventListener('click', () => abre(b.dataset.v)));
+[abas, tabs].forEach(lista => lista.forEach((b, i) => b.addEventListener('keydown', e => {
+  const passo = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+  const alvo = passo ? lista[(i + passo + lista.length) % lista.length] : e.key === 'Home' ? lista[0] : e.key === 'End' ? lista[lista.length - 1] : null;
+  if (!alvo) return;
+  e.preventDefault(); abre(alvo.dataset.v); alvo.focus();
+})));
+abre(0);
+
+const kv = (k, v) => { const d = document.createElement('div'); d.textContent = k; const b = document.createElement('b'); b.textContent = v; d.append(b); return d; };
+const CASOS = {
+  pagamento: {
+    sub: 'Aprovação 1 de 1', fala: 'Separei tudo, mas esse valor passa do limite que vocês definiram. Posso pagar hoje?',
+    tit: 'Pagamento acima do limite', valor: 'R$ 12.480', kv: [['Vencimento', 'Hoje'], ['Pedido no ERP', 'Conferido'], ['Conta', 'Principal'], ['Regra', 'Acima de R$ 10 mil']],
+    sim: 'Aprovar pagamento', nao: 'Recusar', bolha: 'Tem 1 pagamento esperando a sua aprovação.',
+    ok: ['Pagamento aprovado', 'A Vega seguiu com o pagamento e registrou quem aprovou.', 'Obrigada! Já sigo daqui.'],
+    dev: ['Pagamento recusado', 'A Vega avisou o financeiro e guardou o motivo.', 'Combinado. Já avisei o financeiro.']
+  },
+  nota: {
+    sub: `Nota com divergência · ${CASO_NOTA.numero}`, fala: `O valor da ${CASO_NOTA.numero} não bate com o pedido. Pausei o lançamento até você decidir.`,
+    tit: `${CASO_NOTA.fornecedor} · valor recebido (nota)`, valor: CASO_NOTA.recebido, kv: [['Esperado (pedido)', CASO_NOTA.esperado], ['Diferença', CASO_NOTA.diferenca]],
+    motivo: 'Motivo da pausa: ' + CASO_NOTA.motivo,
+    hist: [['22:10', 'Nota recebida no e-mail'], ['22:11', `Conferida com o ${CASO_NOTA.pedido}`], ['22:11', `Divergência de ${CASO_NOTA.diferenca.replace('+ ', '')} encontrada`], ['22:12', 'Lançamento pausado e aprovação pedida']],
+    sim: 'Aprovar', nao: 'Devolver para revisão', bolha: `A ${CASO_NOTA.numero} está esperando a sua aprovação.`,
+    ok: ['Nota aprovada', `A Vega lançou a ${CASO_NOTA.numero} no ERP com ${CASO_NOTA.recebido} e registrou quem aprovou.`, 'Obrigada! Nota lançada no ERP.', 'Decisão registrada: aprovada e lançada no ERP'],
+    dev: ['Devolvida para revisão', 'O lançamento continua pausado. A Vega avisou o time de compras, com o motivo, para revisar com o fornecedor.', 'Combinado. Já avisei o time de compras.', 'Decisão registrada: devolvida para revisão']
+  }
+};
+let casoAtual = 'pagamento';
+const decisoes = {};
 const aviso = $('aviso');
-$('ver-aprov').addEventListener('click', () => { abre(1); $('aprovar').focus({preventScroll: true}); });
-const bolhaApp = t => { $('app-bolha-t').textContent = t; $('ver-aprov').hidden = true; };
-$('aprovar').addEventListener('click', () => { bolhaApp('Obrigada! Já sigo daqui.'); aviso.textContent = 'Aprovado. A Vega seguiu com o pagamento e registrou quem aprovou.'; aviso.classList.add('on'); });
-$('recusar').addEventListener('click', () => { bolhaApp('Combinado. Já avisei o financeiro.'); aviso.textContent = 'Recusado. A Vega avisou o financeiro e guardou o motivo.'; aviso.classList.add('on'); });
+const bolhaApp = (t, botao) => { $('app-bolha-t').textContent = t; $('ver-aprov').hidden = !botao; };
+const mostraCaso = id => {
+  casoAtual = id;
+  const c = CASOS[id], dec = decisoes[id];
+  $('ap-sub').textContent = c.sub; $('ap-fala').textContent = c.fala; $('ap-tit').textContent = c.tit; $('ap-valor').textContent = c.valor;
+  $('ap-kv').replaceChildren(...c.kv.map(([k, v]) => kv(k, v)));
+  $('ap-motivo').hidden = !c.motivo; $('ap-motivo').textContent = c.motivo || '';
+  $('ap-hist-w').hidden = !c.hist;
+  if (c.hist) {
+    const itens = c.hist.map(([h, t]) => { const li = document.createElement('li'), tm = document.createElement('time'); tm.textContent = h; li.append(tm, t); return li; });
+    if (dec && c[dec][3]) { const li = document.createElement('li'), tm = document.createElement('time'); li.className = 'dec'; tm.textContent = 'agora'; li.append(tm, c[dec][3]); itens.push(li); }
+    $('ap-hist').replaceChildren(...itens);
+  }
+  $('aprovar').textContent = c.sim; $('recusar').textContent = c.nao;
+  $('ap-botoes').hidden = !!dec; $('refaz').hidden = !dec;
+  if (dec) { aviso.replaceChildren(); const b = document.createElement('b'); b.textContent = c[dec][0]; aviso.append(b, c[dec][1]); }
+  else aviso.textContent = '';
+  aviso.classList.toggle('on', !!dec); aviso.classList.toggle('dev', dec === 'dev');
+  if (dec) bolhaApp(c[dec][2], false); else bolhaApp(c.bolha, true);
+};
+const decide = d => { decisoes[casoAtual] = d; mostraCaso(casoAtual); aviso.focus({preventScroll: true}); };
+$('aprovar').addEventListener('click', () => decide('ok'));
+$('recusar').addEventListener('click', () => decide('dev'));
+$('refaz').addEventListener('click', () => { delete decisoes[casoAtual]; mostraCaso(casoAtual); $('aprovar').focus({preventScroll: true}); });
+const focaDepois = el => requestAnimationFrame(() => requestAnimationFrame(() => el.focus({preventScroll: true})));
+$('ver-aprov').addEventListener('click', () => { abre(1); $('v1').scrollTop = 0; focaDepois($('aprovar')); });
+$('ver-caso').addEventListener('click', () => {
+  mostraCaso('nota'); abre(1); $('v1').scrollTop = 0;
+  document.querySelector('.fone').scrollIntoView({block: 'center', behavior: reduz ? 'auto' : 'smooth'});
+  focaDepois($('ap-botoes').hidden ? $('refaz') : $('aprovar'));
+});
+mostraCaso('pagamento');
 
 /* cores do guia */
 const cores = [['Noite', '#0A0B2E', 'Fundo principal da marca.', 34], ['Índigo', '#1A1760', 'Profundidade, cartões e o céu.', 14], ['Violeta', '#7B5CFF', 'O rastro do símbolo e os destaques.', 12], ['Azul', '#3E7BFF', 'Brilho do céu e gráficos.', 6], ['Estrela', '#FFC83D', 'Botões, a personagem e o que foi concluído.', 10], ['Lavanda', '#F4F1FF', 'Fundo das seções claras.', 14], ['Tinta', '#12133A', 'Textos sobre fundo claro.', 10]];
 $('cores').innerHTML = cores.map(([n, h, u]) => `<div class="cor" style="--c:${h}"><div class="am"></div><div><b>${n}</b><code>${h}</code><span>${u}</span></div></div>`).join('');
 $('prop').innerHTML = cores.map(([n, h, , p]) => `<span title="${n}" style="flex:${p};background:${h}"></span>`).join('');
 
-/* formulário: ainda sem destino */
-const form = $('form'), ok = $('ok');
-form.addEventListener('submit', e => {
+/* formulário de diagnóstico: demonstração, WhatsApp ou envio assíncrono, conforme window.VEGA_CONTATO */
+const form = $('form'), ok = $('ok'), enviar = $('f-enviar');
+const destino = window.VEGA_CONTATO || {};
+const canal = destino.endpoint ? 'envio' : /^\d{10,15}$/.test(destino.whatsapp || '') ? 'whatsapp' : 'demo';
+if (canal === 'envio') {
+  $('modo-aviso').hidden = true;
+  enviar.textContent = 'Solicitar diagnóstico';
+} else if (canal === 'whatsapp') {
+  $('modo-aviso-t').replaceChildren(Object.assign(document.createElement('b'), {textContent: 'O pedido segue pelo WhatsApp.'}), ' Ao continuar, você revisa a mensagem e ela abre no WhatsApp. Só é enviada quando você tocar em enviar lá.');
+  enviar.textContent = 'Revisar e abrir no WhatsApp';
+}
+const regras = [
+  ['f-nome', 'e-nome', c => c.value.trim() ? '' : 'Informe o seu nome.'],
+  ['f-emp', 'e-emp', c => c.value.trim() ? '' : 'Informe o nome da empresa.'],
+  ['f-mail', 'e-mail', c => !c.value.trim() ? 'Informe o seu e-mail.' : c.checkValidity() && /\.[a-z]{2,}$/i.test(c.value.trim()) ? '' : 'Confira o e-mail: use o formato nome@empresa.com.br.']
+];
+const valida = (id, eid, f) => { const c = $(id), m = f(c), e = $(eid); e.textContent = m; e.hidden = !m; c.setAttribute('aria-invalid', !!m); return m; };
+regras.forEach(([id, eid, f]) => $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') valida(id, eid, f); }));
+const status = (classe, ...conteudo) => { ok.className = 'ok on ' + classe; ok.replaceChildren(...conteudo); };
+const dados = () => Object.fromEntries(new FormData(form));
+const mensagemWa = d => ['Olá! Quero solicitar um diagnóstico da Vega.', `Nome: ${d.nome}`, `Empresa: ${d.empresa}`, `E-mail: ${d.email}`, d.whatsapp && `WhatsApp: ${d.whatsapp}`, d.rotina && `Rotina: ${d.rotina}`, d.mensagem && `Detalhes: ${d.mensagem}`].filter(Boolean).join('\n');
+let enviando = false;
+form.addEventListener('submit', async e => {
   e.preventDefault();
-  const falta = [...form.querySelectorAll('[required]')].find(c => !c.value.trim() || !c.checkValidity());
-  if (falta) { ok.className = 'ok on erro'; ok.textContent = 'Preencha nome, empresa e um e-mail válido.'; falta.focus(); return; }
-  ok.className = 'ok on';
-  ok.textContent = 'Versão de demonstração: o formulário ainda não envia. Ele será ligado ao WhatsApp ou ao CRM na publicação oficial.';
+  if (enviando) return;
+  const erros = regras.map(r => valida(...r));
+  const n = erros.filter(Boolean).length;
+  if (n) {
+    status('erro', n === 1 ? 'Falta corrigir 1 campo para continuar.' : `Faltam corrigir ${n} campos para continuar.`);
+    $(regras[erros.findIndex(Boolean)][0]).focus();
+    return;
+  }
+  const d = dados();
+  if (canal === 'demo') {
+    status('', Object.assign(document.createElement('b'), {textContent: 'Teste concluído, nada foi enviado. '}), 'Os campos foram validados, mas este formulário ainda não está ligado a um canal de atendimento, então ninguém vai receber esses dados nem entrar em contato. Seus dados continuam aqui no formulário.');
+    return;
+  }
+  if (canal === 'whatsapp') {
+    const texto = mensagemWa(d), pre = document.createElement('span'), a = document.createElement('a');
+    pre.className = 'previa'; pre.textContent = texto;
+    a.className = 'btn btn-tinta'; a.href = `https://wa.me/${destino.whatsapp}?text=${encodeURIComponent(texto)}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Abrir no WhatsApp para enviar';
+    status('wa', Object.assign(document.createElement('b'), {textContent: 'Revise a mensagem. '}), 'Ela abre no WhatsApp e só é enviada quando você tocar em enviar lá. Para mudar algo, edite os campos e toque em revisar de novo.', pre, a);
+    return;
+  }
+  enviando = true; enviar.disabled = true; enviar.setAttribute('aria-busy', 'true'); enviar.textContent = 'Enviando…';
+  status('', 'Enviando a sua solicitação…');
+  try {
+    const r = await fetch(destino.endpoint, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({...d, origem: location.href})});
+    if (!r.ok) throw new Error(r.status);
+    status('feito', Object.assign(document.createElement('b'), {textContent: 'Solicitação enviada. '}), `A gente responde no e-mail ${d.email}${d.whatsapp ? ' ou no WhatsApp informado' : ''}.`);
+    form.querySelectorAll('input, select, textarea, button').forEach(c => c.disabled = true);
+    enviar.textContent = 'Solicitação enviada';
+  } catch (err) {
+    status('erro', Object.assign(document.createElement('b'), {textContent: 'Não conseguimos enviar agora. '}), 'Seus dados continuam no formulário: confira a conexão e tente de novo em instantes.');
+    enviar.disabled = false;
+  } finally {
+    enviando = false; enviar.removeAttribute('aria-busy');
+    if (!enviar.disabled) enviar.textContent = 'Tentar enviar de novo';
+  }
 });
 
-/* as bibliotecas chegam depois do conteúdo */
-const libs = ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js'];
+/* as bibliotecas chegam depois do conteúdo; three.js só quando há modelo 3D configurado */
+try { ceu2d(); } catch (e) { console.warn(e); }
+const libs = ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'];
+if (window.VEGA_MODELO) libs.push('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js');
 const carrega = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.head.append(s); });
 libs.reduce((p, src) => p.then(() => carrega(src)), Promise.resolve()).then(() => {
-  try { ceu3d(); } catch (e) { console.warn(e); }
   try { vega(); } catch (e) { console.warn(e); }
   try { animar(); } catch (e) { console.warn(e); }
 });
