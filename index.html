@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vega</title>
+<meta name="claude:search" content="Site da Vega, colaboradora digital que assume rotinas repetitivas de empresas. Céu noturno azul e roxo em 3D com estrelas cadentes, uma personagem estrela que flutua e reage ao cursor, caixa para fazer um pedido, noite de trabalho animada pela rolagem, constelação interativa e um aplicativo desenhado em telas navegáveis. Landing page com guia de marca.">
+<meta name="description" content="A Vega assume o trabalho repetitivo da sua operação, 24 horas por dia. Faça um pedido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/vega-pedido.webp">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#0A0B2E">
+<style>
+/* VOICE  convite de produto, mágico e confiante: um pedido feito a uma estrela cadente
+   IDEA   o céu de uma noite de trabalho: estrelas, constelações e o amanhecer com tudo pronto
+   PICTURE céu 3D em azul e roxo com estrelas cadentes e a Vega em primeiro plano reagindo ao cursor
+   COLOUR noite #0A0B2E, índigo #1A1760, violeta #7B5CFF, azul #3E7BFF, estrela #FFC83D, lavanda clara #F4F1FF
+   TYPE   Unbounded nos títulos, Manrope no texto
+   LAYOUT céu em tela cheia, título e caixa de pedido à esquerda, Vega à direita; no celular título, Vega, pedido */
+:root{color-scheme:light;--n0:#05061C;--n1:#0A0B2E;--n2:#1A1760;--vi:#7B5CFF;--vi2:#A48BFF;--az:#3E7BFF;--li:#CBB9FF;--sol:#FFC83D;--sol2:#FF9B3D;--tinta:#12133A;--cinza:#55577A;--linha:#E4E0F5;--claro:#F4F1FF;--r:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--n1)}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.03em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,78px);font-weight:700}
+h2{font-size:clamp(30px,3.8vw,50px);font-weight:700}
+h3{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(72px,9vw,136px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{font-size:clamp(18px,1.5vw,20px);color:var(--cinza);max-width:56ch}
+.escuro{background:var(--n1);color:#fff}
+.escuro .lead,.ceu .lead,.noite .lead,.app .lead{color:rgba(232,228,255,.82)}
+#integracoes{overflow:hidden}
+.sec-h{display:grid;gap:18px;margin-bottom:clamp(40px,5vw,72px);max-width:780px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px/1 Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.btn-sol{background:linear-gradient(180deg,#FFD866,var(--sol));color:var(--tinta);box-shadow:0 10px 30px -10px rgba(255,200,61,.7),inset 0 -3px 0 rgba(180,110,0,.25)}
+.btn-sol:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,200,61,.9),inset 0 -3px 0 rgba(180,110,0,.25)}
+.btn-vidro{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.btn-vidro:hover{background:rgba(255,255,255,.16)}
+.btn-tinta{background:var(--tinta);color:#fff}
+.btn-tinta:hover{background:var(--n2)}
+/* navegação */
+.nav{position:fixed;inset:0 0 auto;z-index:60;padding:14px max(4vw,12px) 0}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:62px;padding:0 10px 0 22px;border-radius:999px;background:rgba(10,11,46,.74);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.1);color:#fff}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 25px/1 Unbounded,sans-serif;letter-spacing:-.04em}
+.marca svg{width:36px;height:36px;flex:none}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;color:rgba(255,255,255,.8)}
+.links a:hover,.links a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+.menu-b{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;flex:none;place-items:center;align-content:center;gap:5px}
+.menu-b i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s}
+.menu-b[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-b[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.cta-c{display:none}
+.pular{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:14px;background:var(--sol);color:var(--tinta);font-weight:700;text-decoration:none}
+.pular:focus{top:16px}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+/* céu */
+.ceu{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(70% 60% at 72% 38%,rgba(123,92,255,.42),transparent 70%),radial-gradient(60% 50% at 15% 80%,rgba(62,123,255,.3),transparent 70%),linear-gradient(180deg,var(--n0),var(--n1) 55%,var(--n2))}
+.ceu::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 64%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 82% 72%,#fff,transparent),radial-gradient(1.2px 1.2px at 92% 12%,#fff,transparent),radial-gradient(1px 1px at 44% 88%,#fff,transparent),radial-gradient(1px 1px at 70% 46%,#fff,transparent);background-size:420px 420px;opacity:.7}
+.ceu canvas.gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);min-height:min(100svh,940px);padding-top:120px;padding-bottom:clamp(56px,6vw,96px)}
+.hero h1 .s{display:block;background:linear-gradient(90deg,var(--sol),#FFE7A3 60%,var(--sol));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:22px}
+.pedir{margin-top:32px;max-width:560px;padding:10px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pedir form{display:flex;gap:8px}
+.pedir label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pedir input{flex:1;min-height:52px;border:0;border-radius:18px;padding:0 18px;font:500 16px Manrope,sans-serif;background:rgba(5,6,28,.55);color:#fff}
+.pedir input::placeholder{color:rgba(232,228,255,.55)}
+.sugest{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 4px}
+.sugest button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.85);font:600 13.5px Manrope,sans-serif;cursor:pointer}
+.sugest button:hover{background:rgba(255,255,255,.1);color:#fff}
+.resposta{display:none;margin:8px 4px 4px;padding:16px 18px;border-radius:18px;background:#fff;color:var(--tinta)}
+.resposta.on{display:block;animation:sobe .5s cubic-bezier(.2,.8,.2,1)}
+.resposta b{display:block;font:600 15px Unbounded,sans-serif;letter-spacing:-.01em;margin-bottom:6px}
+.resposta p{font-size:15.5px;color:var(--cinza)}
+.resposta a{display:inline-block;margin-top:10px;font-weight:700;color:var(--vi);text-decoration:none}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}}
+.palco{position:relative;aspect-ratio:1/1;perspective:1200px}
+.vega3d{position:absolute;inset:6% 0 8%;transform-style:preserve-3d;will-change:transform}
+.vega3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(5,6,28,.6));animation:flutua 6s ease-in-out infinite}
+.vega3d .aura{position:absolute;inset:12% 14% 18%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.38),rgba(123,92,255,.22) 45%,transparent 70%);filter:blur(14px);transform:translateZ(-120px)}
+.palco canvas.modelo{position:absolute;inset:0;width:100%;height:100%;display:none}
+.palco.com-modelo canvas.modelo{display:block}
+.palco.com-modelo .vega3d img{display:none}
+.bolha{position:absolute;padding:12px 16px;border-radius:18px;font-size:14.5px;font-weight:600;line-height:1.35;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);transform:translateZ(80px)}
+.bolha.a{left:-2%;top:16%;background:rgba(255,255,255,.95);color:var(--tinta);border-radius:18px 18px 18px 4px;max-width:220px}
+.bolha.a small{display:block;font-weight:700;font-size:12.5px;color:var(--vi);margin-bottom:2px}
+.bolha.b{right:0;bottom:20%;background:var(--sol);color:var(--tinta);display:flex;align-items:center;gap:8px;border-radius:18px 18px 4px 18px;transform:translateZ(130px)}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-20px) rotate(1.5deg)}}
+.cometa{position:fixed;z-index:80;width:180px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(255,231,163,.6),#fff);box-shadow:0 0 18px 4px rgba(255,200,61,.6);pointer-events:none;opacity:0}
+.desce{position:absolute;left:50%;bottom:22px;translate:-50% 0;color:rgba(255,255,255,.6);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.desce i{width:22px;height:34px;border:2px solid rgba(255,255,255,.4);border-radius:12px;position:relative}
+.desce i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:rola 1.8s ease-in-out infinite}
+@keyframes rola{to{transform:translateY(10px);opacity:0}}
+/* fita */
+.fita{background:var(--sol);color:var(--tinta);overflow:hidden;border-block:1px solid #E5A800}
+.fita div{display:flex;gap:40px;width:max-content;padding:16px 0;font:600 18px Unbounded,sans-serif;letter-spacing:-.01em;white-space:nowrap;animation:fita 40s linear infinite}
+.fita span::after{content:"✦";margin-left:40px;color:var(--vi)}
+@keyframes fita{to{transform:translateX(-50%)}}
+/* noite */
+.noite{--c0:#05061C;--c1:#0E0F3A;--c2:#1A1760;--nuvem:#1B1A55;--cidade:#06061E;--brilho:0;--ceu-e:1;position:relative;background:var(--n1);color:#fff;overflow:clip;isolation:isolate}
+.noite>.wrap{position:relative;z-index:1}
+.cena{position:absolute;inset:0;z-index:0;overflow:clip;pointer-events:none;background:var(--cidade)}
+.cena-vp{position:sticky;top:0;height:100svh;max-height:100%;min-height:560px;overflow:clip;background:linear-gradient(180deg,var(--c0),var(--c1) 55%,var(--c2))}
+.cena-vp>*{position:absolute}
+.cena .estr{inset:0;width:100%;height:100%;opacity:var(--ceu-e)}
+.cena .estr circle{fill:#fff;animation:pisca 3.2s ease-in-out infinite alternate}
+@keyframes pisca{from{opacity:.25}to{opacity:1}}
+.cena .cad-w{inset:0;opacity:var(--ceu-e)}
+.cena .cad{position:absolute;left:12%;top:10%;width:160px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 10px 2px rgba(255,231,163,.6);rotate:24deg;opacity:0;animation:cai 7s ease-in 2s infinite}
+@keyframes cai{0%{translate:0 0;opacity:0}3%{opacity:1}12%{translate:340px 150px;opacity:0}100%{translate:340px 150px;opacity:0}}
+.cena .lua{width:clamp(70px,8vw,120px);aspect-ratio:1;translate:-50% -50%;filter:drop-shadow(0 0 24px rgba(255,240,200,.55)) drop-shadow(0 0 70px rgba(203,185,255,.35))}
+.cena .sol{width:clamp(130px,15vw,230px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFF6D8,#FFD45E 45%,#FF9B3D);box-shadow:0 0 60px 20px rgba(255,190,90,.55),0 0 200px 90px rgba(255,140,80,.32)}
+.cena .brilho{left:-10%;right:-10%;bottom:-30%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,100,.75),rgba(255,120,120,.25) 55%,transparent);opacity:var(--brilho)}
+.cena .nuv{height:auto;fill:var(--nuvem);opacity:.9;animation:deriva 26s ease-in-out infinite alternate}
+.cena .nuv.n1{left:3%;top:40%;width:clamp(110px,11vw,190px)}
+.cena .nuv.n2{left:58%;top:27%;width:clamp(170px,21vw,360px);animation-duration:34s}
+.cena .nuv.n3{left:34%;top:82%;width:clamp(190px,25vw,420px);animation-duration:30s;opacity:.8}
+.cena .nuv.n4{left:78%;top:66%;width:clamp(130px,15vw,260px);animation-duration:22s}
+@keyframes deriva{to{translate:3vw 0}}
+.cena .cidade{left:0;right:0;bottom:0;width:100%;height:clamp(90px,15vh,150px);fill:var(--cidade)}
+.cena .cidade .j{fill:#FFD97A;transition:opacity .4s}
+.cena .cidade .vg{fill:var(--sol);animation:vg 2.4s ease-in-out infinite alternate}
+@keyframes vg{to{fill:#FFF1B8}}
+.noite-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:min(100svh,860px)}
+.relogio{font:600 clamp(44px,4.6vw,66px)/1 Unbounded,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,var(--li));-webkit-background-clip:text;background-clip:text;color:transparent}
+.horizonte{height:6px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.relogio-box{display:flex;align-items:center;gap:22px;margin-bottom:14px;padding:16px 22px;border-radius:22px;background:rgba(10,11,46,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rel-info{flex:1;display:grid;gap:9px;font-size:13.5px;font-weight:600;color:rgba(232,228,255,.8)}
+.rel-k{display:flex;justify-content:space-between;font:600 12px Unbounded,sans-serif;color:var(--li)}
+.noite-palco{--v:min(290px,33vh);position:absolute;left:0;bottom:0;z-index:2;width:calc(var(--v) + 250px);pointer-events:none}
+.np-vega{position:relative;width:var(--v);margin-left:calc(var(--v) * .04)}
+.np-vega::before{content:"";position:absolute;inset:25% -6% 0 22%;border-radius:50%;background:radial-gradient(closest-side,rgba(164,139,255,.6),transparent);filter:blur(8px)}
+.np-vega img{position:relative;width:100%;height:auto;margin-bottom:-4%;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45));animation:respira 4.5s ease-in-out infinite}
+@keyframes respira{50%{transform:translateY(-5px)}}
+.predio{position:relative;width:calc(var(--v) * 1.08);height:clamp(90px,15vh,150px);background:var(--cidade);border-radius:4px 4px 0 0}
+.predio::before{content:"";position:absolute;left:-10px;right:-10px;top:-9px;height:11px;border-radius:4px;background:var(--cidade);box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
+.predio::after{content:"";position:absolute;left:10%;top:-36px;width:3px;height:28px;background:var(--cidade)}
+.janelas{position:absolute;inset:24px 20px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px;align-content:start}
+.janelas i{height:18px;border-radius:2px;background:rgba(255,255,255,.07)}
+.janelas i.acesa{background:#FFD97A;box-shadow:0 0 16px rgba(255,200,61,.75);animation:acesa 2.6s ease-in-out infinite alternate}
+@keyframes acesa{to{background:#FFF1B8}}
+.np-bolha{position:absolute;left:calc(var(--v) * .9);top:2%;width:230px;padding:12px 16px;border-radius:18px 18px 18px 4px;background:rgba(255,255,255,.97);color:var(--tinta);font-weight:700;font-size:15px;line-height:1.35;box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
+.np-bolha small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--vi);margin-bottom:3px}
+.np-bolha small i{width:7px;height:7px;border-radius:50%;background:#20C997;box-shadow:0 0 0 3px rgba(32,201,151,.2)}
+.np-bolha.troca{animation:sobe .45s cubic-bezier(.2,.8,.2,1)}
+.horizonte i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--vi),var(--az),var(--sol))}
+.tarefas{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.tarefas li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;border-radius:20px;background:rgba(10,11,46,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s,border-color .4s}
+.tarefas .ck{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.25);transition:all .4s}
+.tarefas .ck svg{width:20px;height:20px;opacity:.25;transition:opacity .4s}
+.tarefas li.on{background:linear-gradient(rgba(255,200,61,.12),rgba(255,200,61,.12)),rgba(10,11,46,.6);border-color:rgba(255,200,61,.45)}
+.tarefas li.on .ck{background:var(--sol);border-color:var(--sol);color:var(--tinta)}
+.tarefas li.on .ck svg{opacity:1}
+.tarefas p{color:rgba(232,228,255,.72);font-size:15px}
+.tarefas time{font:600 15px Unbounded,sans-serif;color:var(--li);white-space:nowrap}
+.nota-ex{margin-top:18px;font-size:13.5px;color:rgba(232,228,255,.74)}
+/* claro */
+.claro{background:var(--claro)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grande{padding:30px;border-radius:var(--r);background:#fff;border:1px solid var(--linha)}
+.grande .num{font:700 clamp(40px,4vw,56px)/1 Unbounded,sans-serif;letter-spacing:-.04em;color:var(--vi)}
+.grande h3{margin-top:18px}
+.grande p{color:var(--cinza);margin-top:10px;font-size:16px}
+.rotinas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rot{position:relative;padding:26px;border-radius:var(--r);background:#fff;border:1px solid var(--linha);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.rot:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(91,60,230,.55)}
+.rot svg{width:64px;height:64px}
+.rot h3{margin-top:18px}
+.rot p{color:var(--cinza);font-size:16px;margin-top:8px}
+.rot::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,.14),transparent 70%)}
+/* constelação */
+.const-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.alterna{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px;gap:4px}
+.alterna button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;font:700 14.5px Manrope,sans-serif;color:rgba(255,255,255,.75);cursor:pointer}
+.alterna button[aria-pressed=true]{background:#fff;color:var(--tinta)}
+.mapa{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:12px}
+.mapa svg.linhas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.est{position:relative;z-index:1}
+.est .astro{width:88px;height:88px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2A2780,#12114A);border:1px solid rgba(255,255,255,.18);font:600 22px Unbounded,sans-serif;color:var(--li);transition:all .4s}
+.est.on .astro{background:radial-gradient(circle at 35% 30%,#FFE59A,var(--sol));color:var(--tinta);border-color:var(--sol);box-shadow:0 0 0 8px rgba(255,200,61,.14),0 0 40px rgba(255,200,61,.55)}
+.est.alerta .astro{background:radial-gradient(circle at 35% 30%,#FFB3C7,#FF5C8A);color:#fff;border-color:#FF5C8A;box-shadow:0 0 0 8px rgba(255,92,138,.16),0 0 40px rgba(255,92,138,.5)}
+.est.off{opacity:.4}
+.est h3{margin-top:18px}
+.est p{color:rgba(232,228,255,.72);font-size:15.5px;margin-top:6px;max-width:26ch}
+.saida{margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:18px 22px;border-radius:20px;background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.35);font-weight:600}
+.saida.alerta{background:rgba(255,92,138,.12);border-color:rgba(255,92,138,.4)}
+.saida .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sol);color:var(--tinta);font:700 18px Unbounded}
+.saida.alerta .ic{background:#FF5C8A;color:#fff}
+/* integrações */
+.integ{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:34px}
+.modo h3{font-size:16px;display:flex;align-items:center;gap:10px}
+.modo h3::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}
+.modo p{color:var(--cinza);font-size:15.5px;margin-top:6px}
+.miuda{margin-top:26px;font-size:14px;color:var(--cinza)}
+.orb{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto;perspective:1000px}
+.orb .plano{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(64deg)}
+.orb .anel{position:absolute;border-radius:50%;border:1.5px solid rgba(123,92,255,.35)}
+.orb .anel.a{inset:0}
+.orb .anel.b{inset:20%;border-color:rgba(62,123,255,.35)}
+.orb .giro{position:absolute;inset:0;transform-style:preserve-3d}
+.orb .giro.b{inset:20%}
+.sat{position:absolute;transform-style:preserve-3d}
+.sat span{display:flex;align-items:center;gap:8px;transform:rotateX(-64deg) translate(-50%,-100%);transform-origin:0 0;width:max-content;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:7px 14px 7px 7px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 12px 24px -14px rgba(40,30,120,.5)}
+.sat i{width:24px;height:24px;border-radius:50%;background:var(--c);display:block;flex:none}
+.orb .nucleo{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%) rotateX(-64deg);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 38% 32%,#3B34B5,var(--n1));box-shadow:0 40px 70px -30px rgba(26,23,96,.9),0 0 0 14px rgba(123,92,255,.08)}
+.orb .nucleo svg{width:56%;height:56%}
+@keyframes gira{to{transform:rotateZ(360deg)}}
+.chips{display:none;flex-wrap:wrap;gap:10px}
+.integ-vega{display:none;width:200px;height:auto;margin:30px auto 0;filter:drop-shadow(0 20px 26px rgba(40,30,120,.3))}
+.chips span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:7px 14px 7px 7px;font-weight:700;font-size:14px}
+.chips i{width:22px;height:22px;border-radius:50%;background:var(--c)}
+/* app */
+.app{background:radial-gradient(60% 60% at 80% 40%,rgba(123,92,255,.35),transparent 70%),var(--n1);color:#fff;overflow:hidden}
+.app-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.abas{display:grid;gap:10px;margin-top:34px}
+.aba{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;text-align:left;padding:16px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font:inherit;transition:background .3s,border-color .3s}
+.aba[aria-selected=true]{background:rgba(255,255,255,.1);border-color:rgba(255,200,61,.5)}
+.aba .b{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.aba[aria-selected=true] .b{background:var(--sol);color:var(--tinta)}
+.aba .b svg{width:22px;height:22px}
+.aba h3{font-size:16px}
+.aba p{font-size:15px;color:rgba(232,228,255,.7);margin-top:4px}
+.fone-wrap{position:relative;display:grid;place-items:center}
+.fone{position:relative;width:min(340px,100%);aspect-ratio:340/700;border-radius:52px;padding:12px;background:linear-gradient(145deg,#3A3A6E,#141433);box-shadow:0 60px 100px -40px rgba(0,0,0,.8),inset 0 0 0 1.5px rgba(255,255,255,.15)}
+.tela{position:relative;height:100%;border-radius:41px;overflow:hidden;background:linear-gradient(180deg,#0F1040,#090A26);color:#fff;font-size:13.5px}
+.ilha{position:absolute;top:10px;left:50%;translate:-50% 0;width:92px;height:26px;border-radius:20px;background:#000;z-index:3}
+.status{display:flex;justify-content:space-between;padding:14px 26px 0;font-weight:700;font-size:13px}
+.vistas{position:absolute;inset:44px 0 74px;overflow:hidden}
+.vista{position:absolute;inset:0;padding:10px 18px;display:grid;align-content:start;gap:12px;opacity:0;visibility:hidden;transform:translateX(20px);transition:opacity .35s,transform .35s,visibility .35s}
+.vista.on{opacity:1;visibility:visible;transform:none}
+.v-top{display:flex;justify-content:space-between;align-items:center}
+.v-top small{color:rgba(232,228,255,.6);display:block;font-size:12.5px}
+.v-top b{font:600 19px Unbounded,sans-serif;letter-spacing:-.02em}
+.av{width:38px;height:38px;border-radius:50%;background:var(--sol) url(assets/vega-avatar.webp) 50% 30%/150% no-repeat;border:2px solid rgba(255,255,255,.3)}
+.cartao{border-radius:20px;padding:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.cartao.destaque{background:linear-gradient(145deg,#6A4CF0,#3E3BD0);border:0}
+.cartao small{color:rgba(232,228,255,.7);font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.cartao small i{width:7px;height:7px;border-radius:50%;background:#6CF0B0;box-shadow:0 0 8px #6CF0B0}
+.cartao .t{font-weight:700;font-size:15px;margin-top:6px;line-height:1.3}
+.barra{height:6px;border-radius:6px;background:rgba(255,255,255,.2);margin-top:12px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--sol);border-radius:6px}
+.lin{display:flex;justify-content:space-between;font-size:12px;color:rgba(232,228,255,.75);margin-top:6px}
+.feito{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
+.feito time{font-weight:700;color:var(--li);font-size:12.5px}
+.feito span{display:block;color:rgba(232,228,255,.6);font-size:12px}
+.fala{padding:12px 14px;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,.1);line-height:1.45}
+.valor{font:600 30px Unbounded,sans-serif;letter-spacing:-.03em;margin-top:6px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12px;color:rgba(232,228,255,.65)}
+.kv b{display:block;color:#fff;font-size:13px}
+.botoes{display:grid;gap:8px}
+.botoes button{min-height:44px;border-radius:14px;border:0;font:700 14px Manrope,sans-serif;cursor:pointer}
+.botoes .sim{background:var(--sol);color:var(--tinta)}
+.botoes .nao{background:rgba(255,255,255,.1);color:#fff}
+.aviso{display:none;padding:10px 12px;border-radius:12px;background:rgba(108,240,176,.15);color:#B9FADB;font-weight:600}
+.aviso.on{display:block}
+.grandao{font:600 46px/1 Unbounded,sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,#FFE7A3,var(--sol));-webkit-background-clip:text;background-clip:text;color:transparent}
+.barras{display:grid;gap:9px}
+.barras div{display:grid;grid-template-columns:86px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:12px}
+.barras span{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}
+.barras span i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--vi),var(--az))}
+.barras b{text-align:right;font-size:12px}
+.msg{max-width:84%;padding:10px 13px;border-radius:16px;line-height:1.45}
+.msg.eu{justify-self:end;background:var(--vi);border-radius:16px 16px 4px 16px}
+.msg.ela{background:rgba(255,255,255,.1);border-radius:16px 16px 16px 4px}
+.campo-chat{display:flex;gap:8px;align-items:center;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(232,228,255,.5);font-size:13px}
+.campo-chat i{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--sol)}
+.tabbar{position:absolute;left:12px;right:12px;bottom:12px;height:58px;border-radius:22px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar button{border:0;background:transparent;color:rgba(232,228,255,.55);font:700 11px Manrope,sans-serif;display:grid;place-items:center;align-content:center;gap:3px;cursor:pointer}
+.tabbar button svg{width:20px;height:20px}
+.tabbar button[aria-selected=true]{color:var(--sol)}
+.amostra{margin-top:16px;text-align:center;font-size:13px;color:rgba(232,228,255,.72)}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.passo{padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--linha)}
+.passo .k{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--n1);color:var(--sol)}
+.passo .k svg{width:26px;height:26px}
+.passo h3{margin-top:20px}
+.passo p{color:var(--cinza);font-size:16px;margin-top:8px}
+.passo small{display:block;font:600 13px Unbounded;color:var(--vi);margin-top:18px}
+/* perguntas */
+.perg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+details{border-top:1px solid var(--linha);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:66px;font:600 17px/1.3 Unbounded,sans-serif;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 26px Manrope;color:var(--vi);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--cinza);padding:0 0 22px;max-width:62ch}
+/* final */
+.final-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.final .lead{margin-top:20px}
+.form-w{position:relative;padding-top:clamp(120px,11vw,160px)}
+.form-w .form{position:relative;z-index:1}
+.final-vega{position:absolute;top:0;right:7%;width:clamp(180px,16vw,240px);height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45));animation:pula 3.4s ease-in-out infinite}
+@keyframes pula{0%,100%{transform:translateY(8px) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.recebe-t{margin-top:34px;font:600 16px Unbounded,sans-serif;letter-spacing:-.01em}
+.recebe{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.recebe li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;font-weight:600;color:rgba(232,228,255,.9)}
+.rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,200,61,.16);color:var(--sol)}
+.rk svg{width:16px;height:16px}
+.form{background:#fff;color:var(--tinta);border-radius:30px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:0 50px 90px -40px rgba(0,0,0,.7)}
+.form h3{font-size:22px}
+.campo{display:grid;gap:6px}
+.campo label{font-weight:700;font-size:14.5px}
+.campo input,.campo select,.campo textarea{font:16px Manrope,sans-serif;min-height:50px;padding:12px 14px;border:1.5px solid #D3CDEA;border-radius:14px;background:#fff;color:var(--tinta);width:100%}
+.campo textarea{min-height:90px;resize:vertical}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ok{display:none;border-radius:14px;padding:14px 16px;font-size:15px;background:#EEEAFF;color:var(--n2)}
+.ok.on{display:block}
+.ok.erro{background:#FFE8EE;color:#9A1B45}
+.rodape{background:var(--n0);color:rgba(232,228,255,.7);font-size:15px}
+.rodape .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.rodape .marca{color:#fff;font-size:22px}
+.rodape a{text-decoration:none}
+.rodape a:hover{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* guia de marca */
+#marca-v{display:none}
+body.ver-marca #site{display:none}
+body.ver-marca #marca-v{display:block}
+#marca-v .nav{position:sticky}
+.g-sec{border-top:1px solid var(--linha);padding-top:44px;margin-top:60px}
+.g-sec>h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+.g-sec>.lead{margin-bottom:28px}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.logo-box{border-radius:var(--r);min-height:210px;display:grid;place-items:center;padding:24px;border:1px solid var(--linha)}
+.logo-box .marca{font-size:46px}
+.logo-box .marca svg{width:64px;height:64px}
+.legenda{font-size:14px;color:var(--cinza);margin-top:10px}
+.anatomia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:20px;padding:28px;border-radius:var(--r);background:var(--claro)}
+.anatomia svg{width:100%;max-width:300px;margin-inline:auto}
+.anatomia ol{margin:0;padding-left:20px;display:grid;gap:10px}
+.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.cor{border-radius:var(--r);overflow:hidden;border:1px solid var(--linha)}
+.cor .am{height:120px;background:var(--c)}
+.cor div:last-child{padding:14px 16px}
+.cor b{display:block;font:600 16px Unbounded}
+.cor span{font-size:14px;color:var(--cinza);display:block}
+.cor code{font-size:14px}
+.prop{display:flex;height:26px;border-radius:999px;overflow:hidden;margin-top:20px}
+.tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tipo{border:1px solid var(--linha);border-radius:var(--r);padding:28px}
+.tipo .am-t{font-size:clamp(46px,6vw,72px);line-height:1;margin:12px 0}
+.poses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pose{background:radial-gradient(80% 80% at 50% 40%,#2A2780,var(--n1));color:#fff;border-radius:var(--r);padding:20px;display:grid;gap:10px}
+.pose img{height:200px;width:100%;object-fit:contain}
+.pose p{font-size:15px;color:rgba(232,228,255,.75)}
+.regras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.regra{border-radius:var(--r);padding:24px}
+.regra.sim{background:#ECFBF3}
+.regra.nao{background:#FFEFF3}
+.regra ul{margin:10px 0 0;padding-left:20px}
+.regra li{margin:6px 0}
+.voz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.voz div{border:1px solid var(--linha);border-radius:var(--r);padding:24px}
+.voz p{color:var(--cinza);font-size:16px;margin-top:8px}
+.voz q{display:block;margin-top:14px;font-weight:700;color:var(--vi);quotes:"“" "”"}
+@media (min-width:1061px){
+.noite{padding-block:0}
+.noite-g{min-height:100svh;padding-block:112px 64px;align-items:start}
+.cena-vp{position:absolute;inset:0;height:auto;max-height:none}
+}
+@media (max-width:1060px){
+.nav .wrap{position:relative}
+.links{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;gap:2px;padding:10px;border-radius:24px;background:rgba(10,11,46,.97);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.links.aberto{display:flex}
+.links a{min-height:48px;display:flex;align-items:center;font-size:16px;padding:0 16px}
+.menu-b{display:grid}
+.nav .btn{margin-left:auto}
+.rotinas,.passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.integ,.app-g,.perg,.final-g,.noite-g{grid-template-columns:minmax(0,1fr)}
+.noite-g{min-height:0}
+.noite-palco{--v:min(230px,52vw);position:relative;width:100%;margin-bottom:calc(-1 * clamp(72px,9vw,136px));margin-top:24px}
+.np-bolha{width:auto;right:0;max-width:240px}
+.relogio-box{position:sticky;top:86px;z-index:3;padding:12px 16px;gap:16px}
+}
+@media (max-width:780px){
+.hero{grid-template-columns:minmax(0,1fr);padding-top:104px;min-height:0}
+.hero .txt{display:contents}
+.hero h1{order:1}
+.hero .lead{order:2}
+.palco{order:3;max-width:360px;width:100%;margin:0 auto}
+.pedir{order:4;margin-top:0}
+.tres,.logos,.tipos,.regras,.poses,.voz,.anatomia{grid-template-columns:minmax(0,1fr)}
+.mapa{grid-template-columns:minmax(0,1fr);gap:26px}
+.mapa svg.linhas{display:none}
+.est{display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;align-items:center}
+.est h3{margin-top:0}
+.modos{grid-template-columns:minmax(0,1fr)}
+.orb{display:none}
+.chips{display:flex}
+.integ-vega{display:block}
+.cena .nuv{opacity:.55}
+.bolha{font-size:13px}
+.bolha.a{max-width:180px}
+.desce{display:none}
+}
+@media (max-width:560px){
+.rotinas,.passos,.dois{grid-template-columns:minmax(0,1fr)}
+.pedir form{flex-direction:column}
+.btn{width:100%}
+.nav .btn{width:auto;padding:0 16px}
+.cta-l{display:none}
+.cta-c{display:inline}
+.nav .wrap{padding-left:16px}
+.tarefas li{grid-template-columns:40px minmax(0,1fr)}
+.tarefas time{grid-column:2;grid-row:1;justify-self:start;font-size:13px}
+.tarefas li>div{grid-column:2}
+.tarefas .ck{grid-row:span 2;width:40px;height:40px}
+}
+.orb .nucleo:has(img){background:none;box-shadow:none}
+.orb .nucleo img{width:135%;height:auto;max-width:none;filter:drop-shadow(0 24px 30px rgba(26,23,96,.45))}
+.app-vega-w{position:absolute;left:calc(clamp(32px,5vw,80px) / -2);bottom:70px;width:clamp(170px,18vw,270px);z-index:2}
+.app-vega{width:100%;height:auto;filter:drop-shadow(0 26px 36px rgba(0,0,0,.55));animation:flutua 6.5s ease-in-out infinite}
+.app-bolha{position:absolute;bottom:calc(100% - 6px);left:6%;width:230px;display:grid;gap:10px;padding:14px 16px;border-radius:18px 18px 18px 4px;background:#fff;color:var(--tinta);box-shadow:0 24px 44px -18px rgba(0,0,0,.7)}
+.app-bolha b{font-size:15px;line-height:1.35}
+.app-bolha button{justify-self:start;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--sol);color:var(--tinta);font:700 14px Manrope,sans-serif;cursor:pointer}
+.app-bolha button:hover{background:#FFD866}
+@media (min-width:1281px){.fone-wrap{justify-items:end}.amostra{width:min(340px,100%)}}
+@media (max-width:1280px){.app-vega-w{position:relative;left:auto;bottom:auto;width:100%;max-width:520px;display:flex;align-items:center;gap:14px;margin:0 auto 22px}.app-vega{order:-1;width:clamp(120px,30vw,170px);flex:none}.app-bolha{position:relative;bottom:auto;left:auto;width:auto;flex:1}}
+@media (max-width:780px){.bolha.a{top:-4%;left:-4%}}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-rastro" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#7B5CFF" stop-opacity=".0"/><stop offset=".35" stop-color="#A48BFF"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFC83D"/></linearGradient>
+    <linearGradient id="g-rastro-e" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#7B5CFF" stop-opacity=".15"/><stop offset=".45" stop-color="#5B3FE0"/><stop offset=".7" stop-color="#3E2BB0"/><stop offset="1" stop-color="#FFB400"/></linearGradient>
+    <symbol id="simbolo" viewBox="0 0 64 64"><path d="M7 13 L28.5 52 L47 19" fill="none" stroke="url(#g-rastro)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="9" r="1.6" fill="#CBB9FF"/><circle cx="6" cy="24" r="1.2" fill="#CBB9FF"/><path d="M51 3.5 L53.6 10.4 L60.5 13 L53.6 15.6 L51 22.5 L48.4 15.6 L41.5 13 L48.4 10.4Z" fill="#FFC83D"/></symbol>
+    <symbol id="simbolo-e" viewBox="0 0 64 64"><path d="M7 13 L28.5 52 L47 19" fill="none" stroke="url(#g-rastro-e)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="9" r="1.6" fill="#7B5CFF"/><circle cx="6" cy="24" r="1.2" fill="#7B5CFF"/><path d="M51 3.5 L53.6 10.4 L60.5 13 L53.6 15.6 L51 22.5 L48.4 15.6 L41.5 13 L48.4 10.4Z" fill="#FFB400"/></symbol>
+    <symbol id="ck" viewBox="0 0 24 24"><path d="M4.5 12.5l4.8 4.8L19.5 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="site">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Vega, início"><svg aria-hidden="true"><use href="#simbolo"/></svg>vega</a>
+    <nav class="links" id="links" aria-label="Seções">
+      <a href="#noite">Como funciona</a>
+      <a href="#rotinas">Rotinas</a>
+      <a href="#constelacao">Na prática</a>
+      <a href="#app">Aplicativo</a>
+      <a href="#comecar">Como começar</a>
+    </nav>
+    <a class="btn btn-sol" href="#contato"><span class="cta-l">Agendar diagnóstico</span><span class="cta-c">Agendar</span></a>
+    <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="links" aria-label="Abrir menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+<section class="ceu" id="topo">
+  <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+  <div class="band" style="padding-block:0">
+    <div class="wrap hero">
+      <div class="txt" id="hero-txt">
+        <h1>Faça um pedido. <span class="s">A Vega realiza.</span></h1>
+        <p class="lead">A Vega é a colaboradora digital da sua empresa. Ela assume o trabalho repetitivo da operação, dia e noite, e o seu time ganha tempo para fazer a empresa crescer.</p>
+        <div class="pedir">
+          <form id="f-pedido">
+            <label for="pedido">Qual é o seu pedido para a operação?</label>
+            <input id="pedido" name="pedido" placeholder="Qual é o seu pedido para a operação?" autocomplete="off">
+            <button class="btn btn-sol" type="submit">Fazer o pedido</button>
+          </form>
+          <div class="sugest" aria-label="Pedidos de exemplo">
+            <button type="button">Notas lançadas antes das 8h</button>
+            <button type="button">Banco conciliado todo dia</button>
+            <button type="button">Pedidos do e-mail direto no ERP</button>
+          </div>
+          <div class="resposta" id="resposta" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="palco" id="palco">
+        <canvas class="modelo" id="modelo" aria-hidden="true"></canvas>
+        <div class="vega3d" id="vega3d">
+          <div class="aura"></div>
+          <img src="assets/vega-pedido.webp" width="900" height="909" alt="A Vega, uma estrela cadente amarela de capuz, segurando uma pequena estrela brilhante: o seu pedido">
+          <div class="bolha a"><small>Pedido do financeiro</small>Lançar as notas de ontem antes das 8h</div>
+          <div class="bolha b"><svg width="18" height="18" aria-hidden="true"><use href="#ck"/></svg>Feito às 06:12</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="desce" href="#noite"><i></i>Role para ver a noite da Vega</a>
+</section>
+
+<div class="fita" aria-hidden="true"><div><span>Notas fiscais</span><span>Conciliação bancária</span><span>Pedidos de clientes</span><span>Cadastros</span><span>Relatórios</span><span>Prazos e pendências</span><span>Notas fiscais</span><span>Conciliação bancária</span><span>Pedidos de clientes</span><span>Cadastros</span><span>Relatórios</span><span>Prazos e pendências</span></div></div>
+
+<section class="noite band" id="noite">
+  <div class="cena" id="cena" aria-hidden="true">
+    <div class="cena-vp">
+      <svg class="estr" id="estr" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="cad-w"><i class="cad"></i></div>
+      <svg class="lua" id="lua" viewBox="0 0 100 100"><defs><mask id="m-lua"><rect width="100" height="100" fill="#fff"/><circle cx="66" cy="38" r="33" fill="#000"/></mask></defs><circle cx="50" cy="50" r="38" fill="#FFF3D1" mask="url(#m-lua)"/><circle cx="26" cy="56" r="4" fill="#F2DFAE" mask="url(#m-lua)"/><circle cx="34" cy="74" r="3" fill="#F2DFAE" mask="url(#m-lua)"/></svg>
+      <div class="sol" id="sol"></div>
+      <div class="brilho"></div>
+      <svg class="nuv n1" id="nv1" viewBox="0 0 240 90"><circle cx="60" cy="58" r="28"/><circle cx="104" cy="42" r="38"/><circle cx="158" cy="52" r="32"/><circle cx="196" cy="66" r="20"/><rect x="34" y="60" width="182" height="28" rx="14"/></svg>
+      <svg class="nuv n2" id="nv2" viewBox="0 0 240 90"><circle cx="54" cy="62" r="24"/><circle cx="94" cy="46" r="34"/><circle cx="144" cy="38" r="36"/><circle cx="190" cy="60" r="26"/><rect x="30" y="62" width="186" height="26" rx="13"/></svg>
+      <svg class="nuv n3" id="nv3" viewBox="0 0 240 90"><circle cx="48" cy="64" r="22"/><circle cx="88" cy="50" r="32"/><circle cx="136" cy="44" r="30"/><circle cx="178" cy="56" r="28"/><circle cx="212" cy="70" r="16"/><rect x="26" y="64" width="200" height="24" rx="12"/></svg>
+      <svg class="nuv n4" id="nv4" viewBox="0 0 240 90"><circle cx="70" cy="60" r="26"/><circle cx="118" cy="44" r="36"/><circle cx="168" cy="58" r="28"/><rect x="44" y="62" width="150" height="26" rx="13"/></svg>
+      <svg class="cidade" id="cidade" viewBox="0 0 1600 150" preserveAspectRatio="xMidYMax slice"></svg>
+    </div>
+  </div>
+  <div class="wrap noite-g">
+    <div>
+      <h2>Você foi para casa. Ela continuou.</h2>
+      <p class="lead" style="margin-top:18px">Enquanto o escritório está vazio, a Vega lança as notas, concilia o banco e atualiza os cadastros. De manhã, está tudo pronto para o seu time.</p>
+    </div>
+    <div class="noite-dir">
+      <div class="relogio-box" aria-hidden="true">
+        <div class="relogio" id="relogio">08:00</div>
+        <div class="rel-info"><span>Noite de trabalho da Vega</span><div class="horizonte"><i id="horiz"></i></div><span class="rel-k"><b>18:30</b><b>08:00</b></span></div>
+      </div>
+      <ol class="tarefas" id="tarefas">
+        <li class="on" data-t="1110"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>O time sai</h3><p>As pendências do dia ficam com a Vega.</p></div><time>18:30</time></li>
+        <li class="on" data-t="1330"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>Notas fiscais</h3><p>Lê as notas do e-mail, confere e prepara os lançamentos.</p></div><time>22:10</time></li>
+        <li class="on" data-t="1540"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>Conciliação bancária</h3><p>Cruza o extrato com o financeiro e marca o que não bate.</p></div><time>01:40</time></li>
+        <li class="on" data-t="1705"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>Cadastros</h3><p>Atualiza clientes, produtos e fornecedores.</p></div><time>04:25</time></li>
+        <li class="on" data-t="1920"><span class="ck"><svg><use href="#ck"/></svg></span><div><h3>Tudo pronto</h3><p>O resumo da noite espera o time, com o que precisa de atenção.</p></div><time>08:00</time></li>
+      </ol>
+      <p class="nota-ex">Horários ilustrativos de uma noite de trabalho.</p>
+    </div>
+    <div class="noite-palco">
+      <div class="np-bolha" aria-hidden="true"><small><i></i>Vega · agora</small><span id="np-fala">Tudo pronto. Bom dia, time!</span></div>
+      <div class="np-vega"><img src="assets/vega-noite.webp" width="900" height="904" alt="A Vega sentada no telhado do escritório, trabalhando no notebook durante a noite"></div>
+      <div class="predio" aria-hidden="true"><div class="janelas"><i></i><i></i><i class="acesa"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band claro" id="porque">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Mais tempo, sem trocar de sistema.</h2>
+      <p class="lead">A Vega entra na operação como uma colega nova: aprende as regras da casa, usa as ferramentas que já existem e fica com o que se repete.</p>
+    </div>
+    <div class="tres">
+      <article class="grande"><div class="num">24/7</div><h3>Mais tempo para o seu time</h3><p>Ela fica com as tarefas repetitivas. As pessoas ficam com o que só elas sabem fazer.</p></article>
+      <article class="grande"><div class="num">0</div><h3>Sistemas para trocar</h3><p>Funciona conectada ao que a empresa já usa, sem grandes mudanças na rotina.</p></article>
+      <article class="grande"><div class="num">1</div><h3>Pessoa no controle</h3><p>Quando algo foge da regra, a Vega para, explica e pede a sua aprovação.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rotinas" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>O trabalho de sempre, sem a repetição de sempre.</h2>
+      <p class="lead">Seis rotinas por onde a Vega costuma começar.</p>
+    </div>
+    <div class="rotinas">
+      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="34" height="44" rx="8" fill="#E9E3FF"/><rect x="18" y="16" width="20" height="4" rx="2" fill="#7B5CFF"/><rect x="18" y="25" width="16" height="4" rx="2" fill="#A48BFF"/><rect x="18" y="34" width="12" height="4" rx="2" fill="#A48BFF"/><circle cx="46" cy="46" r="13" fill="#FFC83D"/><path d="M40 46l4 4 8-8" fill="none" stroke="#12133A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Notas fiscais</h3><p>Extrai, confere e prepara os lançamentos no sistema.</p></article>
+      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6L6 20h52z" fill="#7B5CFF"/><rect x="10" y="24" width="44" height="4" rx="2" fill="#A48BFF"/><rect x="14" y="30" width="7" height="18" rx="3" fill="#E9E3FF"/><rect x="28.5" y="30" width="7" height="18" rx="3" fill="#E9E3FF"/><rect x="43" y="30" width="7" height="18" rx="3" fill="#E9E3FF"/><rect x="8" y="50" width="48" height="7" rx="3.5" fill="#FFC83D"/></svg><h3>Conciliação bancária</h3><p>Cruza extratos e registros financeiros e sinaliza divergências.</p></article>
+      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="14" width="40" height="30" rx="7" fill="#E9E3FF"/><path d="M6 18l18 13 18-13" fill="none" stroke="#7B5CFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="30" width="26" height="24" rx="7" fill="#7B5CFF"/><path d="M41 42h12M48 37l5 5-5 5" fill="none" stroke="#FFC83D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Pedidos de clientes</h3><p>Leva os dados recebidos por e-mail para o sistema de gestão.</p></article>
+      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="9" fill="#E9E3FF"/><circle cx="22" cy="28" r="7" fill="#7B5CFF"/><path d="M12 44c2-6 6-8 10-8s8 2 10 8" fill="#7B5CFF"/><rect x="36" y="24" width="16" height="4" rx="2" fill="#A48BFF"/><rect x="36" y="33" width="12" height="4" rx="2" fill="#A48BFF"/><circle cx="52" cy="12" r="8" fill="#FFC83D"/></svg><h3>Cadastros</h3><p>Atualiza informações de clientes, produtos e fornecedores.</p></article>
+      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="36" width="11" height="20" rx="4" fill="#E9E3FF"/><rect x="26" y="26" width="11" height="30" rx="4" fill="#A48BFF"/><rect x="44" y="14" width="11" height="42" rx="4" fill="#7B5CFF"/><path d="M8 26L24 14l10 6L54 4" fill="none" stroke="#FFC83D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Relatórios</h3><p>Consolida dados e prepara indicadores para o time.</p></article>
+      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="44" height="42" rx="9" fill="#E9E3FF"/><rect x="6" y="10" width="44" height="12" rx="6" fill="#7B5CFF"/><rect x="14" y="5" width="5" height="11" rx="2.5" fill="#12133A"/><rect x="37" y="5" width="5" height="11" rx="2.5" fill="#12133A"/><circle cx="46" cy="46" r="13" fill="#FFC83D"/><path d="M46 39v7l5 3" fill="none" stroke="#12133A" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Prazos e pendências</h3><p>Acompanha rotinas, vencimentos e tarefas em aberto.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band ceu" id="constelacao">
+  <div class="wrap">
+    <div class="const-top">
+      <div class="sec-h" style="margin:0">
+        <h2>Da nota fiscal ao lançamento.</h2>
+        <p class="lead">A Vega cuida do caminho inteiro e só chama uma pessoa quando algo foge da regra. Escolha uma nota e veja a rota.</p>
+      </div>
+      <div class="alterna" role="group" aria-label="Tipo de nota">
+        <button type="button" id="b-ok" aria-pressed="true">Nota dentro da regra</button>
+        <button type="button" id="b-div" aria-pressed="false">Nota com divergência</button>
+      </div>
+    </div>
+    <div class="mapa" id="mapa">
+      <svg class="linhas" id="linhas" aria-hidden="true"></svg>
+      <div class="est"><div class="astro">1</div><div><h3>Recebe</h3><p>Identifica a nota que chegou no e-mail.</p></div></div>
+      <div class="est"><div class="astro">2</div><div><h3>Confere</h3><p id="p-conf">Compara com o pedido de compra e com o estoque.</p></div></div>
+      <div class="est"><div class="astro">3</div><div><h3>Prepara</h3><p id="p-prep">Organiza os dados no formato do ERP.</p></div></div>
+      <div class="est"><div class="astro">4</div><div><h3 id="h-fim">Lança</h3><p id="p-fim">Deixa o lançamento pronto e registra cada passo.</p></div></div>
+    </div>
+    <div class="saida" id="saida" aria-live="polite"><span class="ic" id="saida-ic">✓</span><span id="saida-t">Tudo dentro da regra: ninguém precisou parar o que estava fazendo.</span></div>
+  </div>
+</section>
+
+<section class="band claro" id="integracoes">
+  <div class="wrap integ">
+    <div>
+      <h2>Trabalha com o que você já usa.</h2>
+      <p class="lead" style="margin-top:18px">A Vega se conecta aos sistemas da empresa e atua entre eles, sem substituir as ferramentas que a equipe já conhece.</p>
+      <div class="modos">
+        <div class="modo" style="--c:#3E7BFF"><h3>APIs e conectores</h3><p>Integrações oficiais, sempre que disponíveis.</p></div>
+        <div class="modo" style="--c:#FF5C8A"><h3>Banco de dados</h3><p>Consulta autorizada, com acessos controlados.</p></div>
+        <div class="modo" style="--c:#FFB400"><h3>Arquivos</h3><p>Planilhas, CSV, XML e outros formatos.</p></div>
+        <div class="modo" style="--c:#7B5CFF"><h3>Operação de telas</h3><p>Usa o sistema pela tela quando não há outro caminho.</p></div>
+      </div>
+      <img class="integ-vega" src="assets/vega-conectando.webp" width="900" height="901" alt="A Vega conectando dois cabos, um roxo e um azul">
+      <div class="chips" id="chips" style="margin-top:28px"></div>
+      <p class="miuda">As integrações são avaliadas no diagnóstico, conforme as permissões, os recursos técnicos e as regras de segurança de cada sistema.</p>
+    </div>
+    <div class="orb" aria-hidden="true">
+      <div class="plano">
+        <div class="anel a"></div><div class="anel b"></div>
+        <div class="giro" id="giro-a"></div><div class="giro b" id="giro-b"></div>
+        <div class="nucleo"><img src="assets/vega-conectando.webp" width="900" height="901" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band app" id="app">
+  <div class="wrap app-g">
+    <div>
+      <h2>A Vega no seu bolso.</h2>
+      <p class="lead" style="margin-top:18px">Acompanhe o que ela está fazendo, aprove o que depende de você e veja quanto tempo voltou para o time. Toque nas abas para explorar.</p>
+      <div class="abas" role="tablist" aria-label="Telas do aplicativo" id="abas">
+        <button class="aba" role="tab" aria-selected="true" aria-controls="v0" data-v="0"><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><h3>Agora</h3><p>O que a Vega está fazendo e o que já concluiu hoje.</p></span></button>
+        <button class="aba" role="tab" aria-selected="false" aria-controls="v1" data-v="1"><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ck"/></svg></span><span><h3>Aprovar</h3><p>Quando uma decisão depende de você, ela para, explica e pergunta.</p></span></button>
+        <button class="aba" role="tab" aria-selected="false" aria-controls="v2" data-v="2"><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span><h3>Resumo</h3><p>O tempo devolvido ao time e o que precisa de atenção.</p></span></button>
+        <button class="aba" role="tab" aria-selected="false" aria-controls="v3" data-v="3"><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg></span><span><h3>Conversa</h3><p>Peça relatórios e tire dúvidas como faria com uma colega.</p></span></button>
+      </div>
+    </div>
+    <div class="fone-wrap">
+      <div class="app-vega-w">
+        <div class="app-bolha" id="app-bolha"><b id="app-bolha-t">Tem 1 pagamento esperando a sua aprovação.</b><button type="button" id="ver-aprov">Ver no app</button></div>
+        <img class="app-vega" src="assets/vega-aprovacao.webp" width="900" height="893" alt="A Vega segurando o celular, avisando que há algo para aprovar">
+      </div>
+      <div class="fone">
+        <div class="tela">
+          <div class="ilha"></div>
+          <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+          <div class="vistas">
+            <div class="vista on" id="v0" role="tabpanel">
+              <div class="v-top"><div><small>Bom dia, Ana</small><b>Agora</b></div><span class="av" role="img" aria-label="Vega"></span></div>
+              <div class="cartao destaque"><small><i></i>Trabalhando agora</small><div class="t">Conciliando o extrato do banco com o ERP</div><div class="barra"><i style="width:68%"></i></div><div class="lin"><span>214 de 312 lançamentos</span><span>~6 min</span></div></div>
+              <div class="cartao"><small>Precisa de você</small><div class="t">1 pagamento acima do limite</div></div>
+              <div><div class="feito"><time>06:12</time><div>Lançou 18 notas fiscais<span>Conferidas com os pedidos</span></div></div><div class="feito"><time>04:25</time><div>Atualizou 52 cadastros<span>Clientes e fornecedores</span></div></div><div class="feito"><time>01:40</time><div>Conciliou a conta principal<span>2 divergências marcadas</span></div></div></div>
+            </div>
+            <div class="vista" id="v1" role="tabpanel">
+              <div class="v-top"><div><small>Aprovação 1 de 1</small><b>Aprovar</b></div><span class="av" role="img" aria-label="Vega"></span></div>
+              <div class="fala">Separei tudo, mas esse valor passa do limite que vocês definiram. Posso pagar hoje?</div>
+              <div class="cartao"><small>Pagamento acima do limite</small><div class="valor">R$ 12.480</div><div class="kv"><div>Vencimento<b>Hoje</b></div><div>Pedido no ERP<b>Conferido</b></div><div>Conta<b>Principal</b></div><div>Regra<b>Acima de R$ 10 mil</b></div></div></div>
+              <div class="botoes"><button class="sim" type="button" id="aprovar">Aprovar pagamento</button><button class="nao" type="button" id="recusar">Recusar</button></div>
+              <div class="aviso" id="aviso" role="status"></div>
+            </div>
+            <div class="vista" id="v2" role="tabpanel">
+              <div class="v-top"><div><small>Hoje</small><b>Resumo</b></div><span class="av" role="img" aria-label="Vega"></span></div>
+              <div class="cartao"><small>Tempo devolvido ao time</small><div class="grandao">6h40</div><div class="lin"><span>47 tarefas concluídas</span><span>2 de atenção</span></div></div>
+              <div class="cartao barras"><div>Notas fiscais<span><i style="width:90%"></i></span><b>2h10</b></div><div>Conciliação<span><i style="width:70%"></i></span><b>1h40</b></div><div>Cadastros<span><i style="width:55%"></i></span><b>1h20</b></div><div>Relatórios<span><i style="width:40%"></i></span><b>0h55</b></div><div>Pedidos<span><i style="width:22%"></i></span><b>0h35</b></div></div>
+            </div>
+            <div class="vista" id="v3" role="tabpanel">
+              <div class="v-top"><div><small>Com a Vega</small><b>Conversa</b></div><span class="av" role="img" aria-label="Vega"></span></div>
+              <div class="msg eu">Me manda as contas a pagar desta semana?</div>
+              <div class="msg ela">Pronto: são 14 contas. A maior vence na quinta. Quer que eu envie a lista para o financeiro?</div>
+              <div class="msg eu">Pode enviar.</div>
+              <div class="msg ela">Enviado. Também deixei um lembrete para quinta às 9h.</div>
+              <div class="campo-chat">Peça algo para a Vega<i></i></div>
+            </div>
+          </div>
+          <div class="tabbar" role="tablist" aria-label="Navegação do aplicativo" id="tabbar">
+            <button role="tab" aria-selected="true" data-v="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Agora</button>
+            <button role="tab" aria-selected="false" data-v="1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ck"/></svg>Aprovar</button>
+            <button role="tab" aria-selected="false" data-v="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Resumo</button>
+            <button role="tab" aria-selected="false" data-v="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Conversa</button>
+          </div>
+        </div>
+      </div>
+      <p class="amostra">Telas ilustrativas, com dados de exemplo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band claro" id="comecar">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Em poucos passos, a Vega começa a trabalhar.</h2>
+      <p class="lead">A gente entende a sua operação, conecta aos seus sistemas e coloca as primeiras rotinas para funcionar.</p>
+    </div>
+    <div class="passos">
+      <article class="passo"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><small>Passo 1</small><h3>Diagnóstico</h3><p>Entendemos a operação e escolhemos as rotinas que mais devolvem tempo.</p></article>
+      <article class="passo"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>Passo 2</small><h3>Conexão</h3><p>Integramos a Vega aos seus sistemas, com segurança e acessos controlados.</p></article>
+      <article class="passo"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><small>Passo 3</small><h3>Configuração</h3><p>Definimos com você as regras, os limites e quem aprova o quê.</p></article>
+      <article class="passo"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z" fill="currentColor"/></svg></span><small>Passo 4</small><h3>Em operação</h3><p>A Vega assume as rotinas, e o time já sente o ganho de tempo.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="perguntas" style="background:#fff">
+  <div class="wrap perg">
+    <div><h2>Perguntas de quem está conhecendo a Vega.</h2></div>
+    <div>
+      <details open><summary>Preciso trocar de sistema?</summary><p>Não. A Vega trabalha com os sistemas que a sua empresa já usa. Quando não há integração pronta, ela troca arquivos, consulta o banco de dados ou opera as telas, como uma pessoa faria.</p></details>
+      <details><summary>E se aparecer algo fora do normal?</summary><p>A Vega para, explica o que encontrou e pede a decisão de uma pessoa do seu time.</p></details>
+      <details><summary>Quais rotinas a Vega assume?</summary><p>As repetitivas: notas fiscais, conciliação bancária, pedidos recebidos por e-mail, cadastros, relatórios e acompanhamento de prazos. No diagnóstico, escolhemos juntos por onde começar.</p></details>
+      <details><summary>Como os acessos são controlados?</summary><p>Cada integração é avaliada no diagnóstico, conforme as permissões e as regras de segurança de cada sistema. A Vega recebe só os acessos de que precisa, e cada passo fica registrado.</p></details>
+      <details><summary>Quanto tempo leva para começar?</summary><p>Depende das rotinas e dos sistemas envolvidos. O diagnóstico define o plano e o prazo da primeira rotina em operação.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band ceu final" id="contato">
+  <div class="wrap final-g">
+    <div>
+      <h2>Menos repetição. Mais tempo para o que importa.</h2>
+      <p class="lead">Conte um pouco sobre a sua operação. A gente volta com uma proposta de diagnóstico e as primeiras rotinas que a Vega pode assumir.</p>
+      <p class="recebe-t">No diagnóstico, você recebe:</p>
+      <ul class="recebe">
+        <li><span class="rk"><svg aria-hidden="true"><use href="#ck"/></svg></span>As rotinas que mais tomam tempo do seu time</li>
+        <li><span class="rk"><svg aria-hidden="true"><use href="#ck"/></svg></span>Por onde a Vega começa, e com quais sistemas</li>
+        <li><span class="rk"><svg aria-hidden="true"><use href="#ck"/></svg></span>O plano e o prazo da primeira rotina em operação</li>
+      </ul>
+    </div>
+    <div class="form-w">
+    <img class="final-vega" src="assets/vega-comemorando.webp" alt="A Vega pulando de alegria atrás do formulário" width="900" height="901">
+    <form class="form" id="form" novalidate>
+      <h3>Agende um diagnóstico</h3>
+      <div class="dois">
+        <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+        <div class="campo"><label for="f-emp">Empresa</label><input id="f-emp" name="empresa" autocomplete="organization" required></div>
+      </div>
+      <div class="dois">
+        <div class="campo"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        <div class="campo"><label for="f-tel">WhatsApp</label><input id="f-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <div class="campo"><label for="f-rot">Rotina que mais toma tempo</label>
+        <select id="f-rot" name="rotina"><option>Notas fiscais</option><option>Conciliação bancária</option><option>Pedidos de clientes</option><option>Cadastros</option><option>Relatórios</option><option>Prazos e pendências</option><option>Outra</option></select></div>
+      <div class="campo"><label for="f-msg">Conte mais (opcional)</label><textarea id="f-msg" name="mensagem"></textarea></div>
+      <button class="btn btn-tinta" type="submit">Quero conhecer a Vega</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band rodape" style="padding-block:36px">
+  <div class="wrap">
+    <a class="marca" href="#topo"><svg aria-hidden="true"><use href="#simbolo"/></svg>vega</a>
+    <span>Sua colaboradora digital</span>
+    <a href="#marca">Guia de marca</a>
+  </div>
+</footer>
+<div class="cometa" id="cometa" aria-hidden="true"></div>
+</div>
+
+<div id="marca-v" style="background:#fff">
+<header class="nav"><div class="wrap"><a class="marca" href="#topo"><svg aria-hidden="true"><use href="#simbolo"/></svg>vega</a><span style="margin-left:auto;font-weight:600;opacity:.8">Guia de marca</span><a class="btn btn-sol" href="#topo">Voltar ao site</a></div></header>
+<main class="band" style="padding-top:64px"><div class="wrap">
+  <h1 style="font-size:clamp(36px,5vw,60px)">Guia de marca da Vega</h1>
+  <p class="lead" style="margin-top:18px">A Vega nasceu da estrela cadente: a gente vê uma, faz um pedido, e ele se realiza. A marca é mágica como a noite e precisa como o trabalho que ela faz.</p>
+
+  <section class="g-sec"><h2>Símbolo e logotipo</h2><p class="lead">O símbolo é o rastro de uma estrela cadente que desenha um V. O nome vem em minúsculas, em Unbounded Bold.</p>
+    <div class="logos">
+      <div><div class="logo-box" style="background:#0A0B2E;border-color:#0A0B2E"><span class="marca" style="color:#fff"><svg aria-hidden="true"><use href="#simbolo"/></svg>vega</span></div><p class="legenda">Principal, sobre a noite</p></div>
+      <div><div class="logo-box" style="background:#fff"><span class="marca" style="color:#12133A"><svg aria-hidden="true"><use href="#simbolo-e"/></svg>vega</span></div><p class="legenda">Sobre fundo claro</p></div>
+      <div><div class="logo-box" style="background:linear-gradient(135deg,#1A1760,#7B5CFF);border:0"><svg style="width:120px;height:120px" aria-hidden="true"><use href="#simbolo"/></svg></div><p class="legenda">Símbolo sozinho: ícone do app e avatar</p></div>
+    </div>
+    <div class="anatomia">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#simbolo-e"/></svg>
+      <ol><li><b>O rastro</b> começa transparente e ganha luz, como uma estrela cruzando o céu.</li><li><b>A virada</b> forma o V de Vega no ponto mais baixo da trajetória.</li><li><b>A estrela</b> de quatro pontas marca o pedido realizado.</li></ol>
+    </div>
+  </section>
+
+  <section class="g-sec"><h2>Cores</h2><p class="lead">A noite em azul e roxo é o fundo da marca. A estrela amarela é o destaque: botões, a personagem e o que foi concluído.</p>
+    <div class="cores" id="cores"></div>
+    <div class="prop" id="prop" role="img" aria-label="Proporção de uso das cores"></div>
+    <p class="legenda">Proporção de uso em uma peça típica.</p>
+  </section>
+
+  <section class="g-sec"><h2>Tipografia</h2><p class="lead">Duas famílias gratuitas do Google Fonts.</p>
+    <div class="tipos">
+      <div class="tipo"><small>Títulos</small><div class="am-t" style="font:700 clamp(46px,6vw,72px)/1 Unbounded;letter-spacing:-.04em">Aa vega</div><p>Unbounded Semibold e Bold. Arredondada e larga, com o brilho da personagem.</p></div>
+      <div class="tipo"><small>Textos</small><div class="am-t" style="font:600 clamp(46px,6vw,72px)/1 Manrope;letter-spacing:-.02em">Aa vega</div><p>Manrope Regular, Semibold e Bold. Clara em telas pequenas e nos números.</p></div>
+    </div>
+  </section>
+
+  <section class="g-sec"><h2>A personagem</h2><p class="lead">A Vega é uma estrela cadente de capuz com zíper, sempre com um objeto de trabalho nas mãos. Ela sempre está fazendo algo útil.</p>
+    <div class="poses">
+      <div class="pose"><img src="assets/vega-padrao.webp" alt="Vega em pé, sorrindo"><h3>Padrão</h3><p>Apresentações, perfis e materiais institucionais.</p></div>
+      <div class="pose"><img src="assets/vega-pedido.webp" alt="Vega segurando uma estrela"><h3>O pedido</h3><p>Abertura, chamadas e o primeiro contato.</p></div>
+      <div class="pose"><img src="assets/vega-noite.webp" alt="Vega no notebook à noite"><h3>Trabalhando</h3><p>Rotinas, automações e o turno da noite.</p></div>
+      <div class="pose"><img src="assets/vega-aprovacao.webp" alt="Vega com o celular"><h3>Avisando</h3><p>Aplicativo, aprovações e notificações.</p></div>
+      <div class="pose"><img src="assets/vega-conectando.webp" alt="Vega conectando dois cabos"><h3>Conectando</h3><p>Integrações e sistemas.</p></div>
+      <div class="pose"><img src="assets/vega-comemorando.webp" alt="Vega pulando de alegria"><h3>Comemorando</h3><p>Resultados, conclusões e convites.</p></div>
+    </div>
+    <div class="regras">
+      <div class="regra sim"><h3>Sim</h3><ul><li>Sobre a noite, com brilho suave em volta</li><li>Flutuando, como se tivesse acabado de chegar</li><li>Segurando objetos do trabalho: notebook, celular, cabos, a estrela do pedido</li></ul></div>
+      <div class="regra nao"><h3>Não</h3><ul><li>Distorcer, recolorir ou cortar o rastro</li><li>Usar grande nas telas do produto: lá ela é só o avatar</li><li>Colocar texto por cima dela</li></ul></div>
+    </div>
+  </section>
+
+  <section class="g-sec"><h2>Voz</h2><p class="lead">A Vega fala como uma colega competente: direta, calorosa e sem jargão técnico.</p>
+    <div class="voz">
+      <div><h3>Fala de tempo, não de tecnologia</h3><p>O cliente compra horas de volta, não automação.</p><q>De manhã, está tudo pronto para o seu time.</q></div>
+      <div><h3>Mostra quem decide</h3><p>A pessoa sempre aprova o que foge da regra.</p><q>Posso pagar hoje?</q></div>
+      <div><h3>Usa as palavras do cliente</h3><p>Nota, extrato, cadastro, pedido. Nunca RPA, pipeline ou workflow.</p><q>Ela lança as notas e concilia o banco.</q></div>
+    </div>
+  </section>
+</div></main>
+</div>
+
+<script>
+/* modelo 3D da Vega (arquivo GLB gerado no Tripo3D). Vazio = usa a imagem com profundidade. */
+window.VEGA_MODELO = '';
+</script>
+<script>
+{
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+
+/* guia de marca na rota #marca */
+const rota = () => { const m = location.hash === '#marca'; document.body.classList.toggle('ver-marca', m); if (m) scrollTo(0, 0); };
+addEventListener('hashchange', rota); rota();
+
+/* pedido à estrela */
+const rotinas = [
+  {k: ['nota', 'nf', 'fiscal', 'xml', 'lanç', 'lanc'], n: 'Notas fiscais', d: 'Ela lê as notas que chegam, confere com o pedido e o estoque e deixa os lançamentos prontos no ERP.'},
+  {k: ['banco', 'concil', 'extrato', 'pagamento', 'boleto'], n: 'Conciliação bancária', d: 'Ela cruza o extrato com o financeiro todos os dias e marca só o que não bate.'},
+  {k: ['pedido', 'e-mail', 'email', 'venda', 'cliente', 'erp'], n: 'Pedidos de clientes', d: 'Ela leva os pedidos recebidos por e-mail direto para o sistema de gestão.'},
+  {k: ['cadastr', 'fornecedor', 'produto'], n: 'Cadastros', d: 'Ela mantém clientes, produtos e fornecedores atualizados no sistema.'},
+  {k: ['relat', 'indicador', 'dashboard', 'número', 'numero'], n: 'Relatórios', d: 'Ela consolida os dados e entrega os indicadores prontos para o time.'},
+  {k: ['prazo', 'venc', 'pendên', 'penden', 'lembr', 'agenda'], n: 'Prazos e pendências', d: 'Ela acompanha vencimentos e tarefas em aberto e avisa antes de virar problema.'}
+];
+const resp = $('resposta'), campo = $('pedido');
+const cometa = () => {
+  const c = $('cometa');
+  if (reduz || !window.gsap) return;
+  gsap.fromTo(c, {x: -200, y: innerHeight * .15, rotate: 18, opacity: 0}, {x: innerWidth + 200, y: innerHeight * .6, opacity: 1, duration: 1.1, ease: 'power2.in', onComplete: () => gsap.set(c, {opacity: 0})});
+};
+const pedir = texto => {
+  const t = texto.trim().toLowerCase();
+  if (!t) { campo.focus(); return; }
+  const r = rotinas.find(x => x.k.some(k => t.includes(k)));
+  resp.replaceChildren();
+  const b = document.createElement('b'), p = document.createElement('p'), a = document.createElement('a');
+  if (r) { b.textContent = 'Pedido anotado: ' + r.n; p.textContent = r.d; }
+  else { b.textContent = 'Pedido anotado'; p.textContent = 'Esse pedido a gente analisa com você no diagnóstico: a Vega começa pelas rotinas que mais devolvem tempo.'; }
+  a.href = '#contato'; a.textContent = 'Agendar um diagnóstico →';
+  resp.append(b, p, a);
+  resp.classList.remove('on'); void resp.offsetWidth; resp.classList.add('on');
+  cometa();
+};
+$('f-pedido').addEventListener('submit', e => { e.preventDefault(); pedir(campo.value); });
+document.querySelectorAll('.sugest button').forEach(b => b.addEventListener('click', () => { campo.value = b.textContent; pedir(b.textContent); }));
+
+/* céu em three.js */
+const ceu3d = () => {
+  const cv = $('gl');
+  if (!window.THREE || !cv) return;
+  let r;
+  try { r = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch (e) { return; }
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .1, 2000);
+  cam.position.z = 400;
+  let s = 7;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const n = 2600, pos = new Float32Array(n * 3), cor = new Float32Array(n * 3);
+  const paleta = [[1, 1, 1], [.8, .73, 1], [.6, .72, 1], [1, .85, .5]];
+  for (let i = 0; i < n; i++) {
+    pos[i * 3] = (rnd() - .5) * 1600; pos[i * 3 + 1] = (rnd() - .5) * 1000; pos[i * 3 + 2] = (rnd() - .5) * 900;
+    const c = paleta[Math.floor(rnd() * (rnd() < .85 ? 2 : 4))]; cor.set(c, i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(cor, 3));
+  const tx = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const estrelas = new THREE.Points(g, new THREE.PointsMaterial({size: 5, map: tx, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}));
+  cena.add(estrelas);
+  const nevoa = (cor1, x, y, esc) => { const c = document.createElement('canvas'); c.width = c.height = 256; const k = c.getContext('2d'); const gr = k.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, cor1); gr.addColorStop(1, 'rgba(0,0,0,0)'); k.fillStyle = gr; k.fillRect(0, 0, 256, 256); const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); sp.position.set(x, y, -300); sp.scale.set(esc, esc, 1); cena.add(sp); return sp; };
+  const n1 = nevoa('rgba(123,92,255,.55)', 260, 60, 900), n2 = nevoa('rgba(62,123,255,.45)', -380, -200, 800), n3 = nevoa('rgba(255,155,61,.18)', 120, -260, 600);
+  const cadentes = [];
+  const nova = () => {
+    const gg = new THREE.BufferGeometry(), p = new Float32Array(6), c = new Float32Array([1, .95, .8, .48, .36, 1]);
+    gg.setAttribute('position', new THREE.BufferAttribute(p, 3)); gg.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    const l = new THREE.Line(gg, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, opacity: 1, blending: THREE.AdditiveBlending}));
+    cena.add(l);
+    cadentes.push({l, x: (Math.random() - .7) * 900, y: 380 + Math.random() * 120, z: -100 + Math.random() * 200, vx: 10 + Math.random() * 6, vy: -(5 + Math.random() * 3), vida: 0});
+  };
+  let mx = 0, my = 0, tx2 = 0, ty2 = 0, visivel = true, ult = 0, prox = 800;
+  const tam = () => { const w = cv.clientWidth, h = cv.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const roGl = new ResizeObserver(tam); roGl.observe(cv);
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
+  const ioGl = new IntersectionObserver(e => { visivel = e[0].isIntersecting; }); ioGl.observe(cv);
+  const quadro = t => {
+    requestAnimationFrame(quadro);
+    if (!visivel || document.hidden) return;
+    tx2 += (mx - tx2) * .04; ty2 += (my - ty2) * .04;
+    cam.position.x = tx2 * 60; cam.position.y = -ty2 * 40 - scrollY * .08; cam.lookAt(0, -scrollY * .08, 0);
+    estrelas.rotation.y = t * .00002; estrelas.rotation.x = t * .00001;
+    n1.material.opacity = .85 + Math.sin(t / 2400) * .15;
+    if (!reduz && t - ult > prox) { nova(); ult = t; prox = 1800 + Math.random() * 2600; }
+    for (const c of cadentes) {
+      c.x += c.vx; c.y += c.vy; c.vida++;
+      const p = c.l.geometry.attributes.position.array;
+      p[0] = c.x; p[1] = c.y; p[2] = c.z; p[3] = c.x - c.vx * 14; p[4] = c.y - c.vy * 14; p[5] = c.z;
+      c.l.geometry.attributes.position.needsUpdate = true;
+      c.l.material.opacity = Math.max(0, 1 - c.vida / 90);
+    }
+    for (let i = cadentes.length - 1; i >= 0; i--) if (cadentes[i].vida > 90) { cena.remove(cadentes[i].l); cadentes[i].l.geometry.dispose(); cadentes.splice(i, 1); }
+    r.render(cena, cam);
+  };
+  if (reduz) { tam(); r.render(cena, cam); } else requestAnimationFrame(quadro);
+};
+
+/* Vega: modelo 3D (se houver) ou imagem com profundidade */
+const vega = () => {
+  const palco = $('palco'), v3 = $('vega3d');
+  if (window.VEGA_MODELO && window.THREE && THREE.GLTFLoader) {
+    const cv = $('modelo');
+    let r;
+    try { r = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch (e) { r = null; }
+    if (r) {
+      r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputEncoding = THREE.sRGBEncoding;
+      const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 100);
+      cam.position.set(0, 0, 4.2);
+      cena.add(new THREE.HemisphereLight(0xfff3d6, 0x3a2b8f, 1.4));
+      const luz = new THREE.DirectionalLight(0xffffff, 1.6); luz.position.set(2, 3, 4); cena.add(luz);
+      const contra = new THREE.DirectionalLight(0x8a6cff, 1.2); contra.position.set(-3, 1, -2); cena.add(contra);
+      const grupo = new THREE.Group(); cena.add(grupo);
+      let mixer = null, antes = 0;
+      new THREE.GLTFLoader().load(window.VEGA_MODELO, gl => {
+        const m = gl.scene, caixa = new THREE.Box3().setFromObject(m), tam = caixa.getSize(new THREE.Vector3()), centro = caixa.getCenter(new THREE.Vector3());
+        m.position.sub(centro); m.scale.setScalar(2.2 / Math.max(tam.x, tam.y, tam.z));
+        grupo.add(m); palco.classList.add('com-modelo');
+        if (gl.animations && gl.animations.length && !reduz) { mixer = new THREE.AnimationMixer(m); mixer.clipAction(gl.animations[0]).play(); }
+      }, undefined, () => palco.classList.remove('com-modelo'));
+      const tam = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+      const roM = new ResizeObserver(tam); roM.observe(cv);
+      let mx = 0, my = 0;
+      addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
+      const q = t => { requestAnimationFrame(q); if (mixer) mixer.update(Math.min(.05, (t - antes) / 1000)); antes = t; grupo.rotation.y += ((mx * .9 + Math.sin(t / 3000) * .25) - grupo.rotation.y) * .05; grupo.rotation.x += (my * .35 - grupo.rotation.x) * .05; grupo.position.y = reduz ? 0 : Math.sin(t / 950) * .06; r.render(cena, cam); };
+      requestAnimationFrame(q);
+    }
+  }
+  if (reduz || !v3) return;
+  let rx = 0, ry = 0;
+  const aplica = () => { v3.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; };
+  $('topo').addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const b = palco.getBoundingClientRect();
+    ry = Math.max(-1, Math.min(1, (e.clientX - (b.left + b.width / 2)) / b.width)) * 18;
+    rx = Math.max(-1, Math.min(1, (e.clientY - (b.top + b.height / 2)) / b.height)) * -12;
+    aplica();
+  });
+  $('topo').addEventListener('pointerleave', () => { rx = 0; ry = 0; aplica(); });
+};
+
+/* céu da noite: estrelas, lua se pondo, sol nascendo, nuvens e a cidade */
+const semente = n => () => (n = n * 16807 % 2147483647) / 2147483647;
+{
+  const rnd = semente(11);
+  let h = '';
+  for (let i = 0; i < 130; i++) h += `<circle cx="${(rnd() * 1600).toFixed(0)}" cy="${(rnd() * 620).toFixed(0)}" r="${(rnd() < .9 ? .8 + rnd() * 1.1 : 2.2).toFixed(1)}" style="animation-delay:${(-rnd() * 3.2).toFixed(2)}s"/>`;
+  $('estr').innerHTML = h;
+  const rc = semente(5);
+  let x = -10, c = '', jan = '', i = 0;
+  while (x < 1610) {
+    const w = 46 + rc() * 70, a = 40 + rc() * (rc() < .25 ? 100 : 60);
+    c += `<rect x="${x.toFixed(0)}" y="${(150 - a).toFixed(0)}" width="${w.toFixed(0)}" height="${a.toFixed(0)}"/>`;
+    for (let yy = 150 - a + 12; yy < 140; yy += 16) for (let xx = x + 8; xx < x + w - 10; xx += 14) {
+      i++;
+      if (i === 61) jan += `<rect class="vg" x="${xx.toFixed(0)}" y="${yy.toFixed(0)}" width="7" height="9" rx="1"/>`;
+      else if (rc() < .34) jan += `<rect class="j" data-ate="${(.04 + rc() * .32).toFixed(2)}" x="${xx.toFixed(0)}" y="${yy.toFixed(0)}" width="7" height="9" rx="1"/>`;
+    }
+    x += w + 2 + rc() * 10;
+  }
+  $('cidade').innerHTML = c + jan;
+}
+const janelas = [...document.querySelectorAll('#cidade .j')];
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mistura = (a, b, t) => { const x = hex(a), y = hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const faixa = (pts, p) => { for (let i = 1; i < pts.length; i++) if (p <= pts[i][0]) { const [p0, ...a] = pts[i - 1], [p1, ...b] = pts[i], t = (p - p0) / (p1 - p0); return a.map((c, k) => mistura(c, b[k], t)); } return pts[pts.length - 1].slice(1); };
+const suave = (a, b, p) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
+const ceuCores = [[0, '#05061C', '#0E0F3A', '#1A1760', '#1B1A55', '#06061E'], [.45, '#080A2A', '#17165A', '#2E1F6E', '#262265', '#08082A'], [.7, '#141650', '#3B2A86', '#C2558E', '#5B3F8F', '#160F3D'], [.86, '#1E2470', '#5A3A9E', '#FF8A5C', '#C9789A', '#24184F'], [1, '#2A3590', '#6E4DB8', '#FFB36B', '#FFC2A8', '#2E1F5C']];
+const cenaEl = $('noite'), lua = $('lua'), sol = $('sol'), nuvens = [[$('nv1'), 3], [$('nv2'), 8], [$('nv3'), 9], [$('nv4'), 6]];
+const ceuNoite = p => {
+  const [c0, c1, c2, nv, cd] = faixa(ceuCores, p), st = cenaEl.style;
+  st.setProperty('--c0', c0); st.setProperty('--c1', c1); st.setProperty('--c2', c2); st.setProperty('--nuvem', nv); st.setProperty('--cidade', cd);
+  st.setProperty('--ceu-e', (1 - suave(.5, .9, p)).toFixed(3)); st.setProperty('--brilho', suave(.42, 1, p).toFixed(3));
+  const l = Math.min(1, p / .62);
+  lua.style.left = (50 + l * 36) + '%'; lua.style.top = (9 + Math.pow(l, 1.7) * 96) + '%';
+  const s = suave(.5, 1, p);
+  sol.style.left = (40 + s * 5) + '%'; sol.style.top = (112 - s * 32) + '%';
+  nuvens.forEach(([n, v]) => { n.style.transform = `translateX(${(p * v).toFixed(2)}vw)`; });
+  janelas.forEach(j => { j.style.opacity = p < +j.dataset.ate ? 1 : 0; });
+};
+
+/* noite: o relógio anda com a rolagem */
+const minutos = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0'); };
+const itens = [...document.querySelectorAll('#tarefas li')], fala = $('np-fala'), bolhaN = document.querySelector('.np-bolha');
+const noite = p => {
+  const m = 1110 + p * 810;
+  $('relogio').textContent = minutos(m);
+  $('horiz').style.width = (p * 100) + '%';
+  itens.forEach(li => li.classList.toggle('on', m >= +li.dataset.t));
+  ceuNoite(p);
+  const f = m < 1330 ? 'Separando as pendências do dia.' : m < 1540 ? 'Lançando as notas fiscais.' : m < 1705 ? 'Conciliando o banco.' : m < 1920 ? 'Atualizando os cadastros.' : 'Tudo pronto. Bom dia, time!';
+  if (fala.textContent !== f) { fala.textContent = f; bolhaN.classList.remove('troca'); void bolhaN.offsetWidth; bolhaN.classList.add('troca'); }
+};
+
+noite(1);
+
+/* menu no celular e seção atual */
+const menuB = $('menu-b'), links = $('links');
+const menu = abre => { menuB.setAttribute('aria-expanded', abre); menuB.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu'); links.classList.toggle('aberto', abre); };
+menuB.addEventListener('click', () => menu(menuB.getAttribute('aria-expanded') !== 'true'));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('aberto')) { menu(false); menuB.focus(); } });
+document.addEventListener('click', e => { if (!e.target.closest('.nav')) menu(false); });
+const navLinks = [...links.querySelectorAll('a')];
+const ioNav = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; navLinks.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin: '-45% 0px -50% 0px'});
+navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) ioNav.observe(s); });
+
+/* GSAP: parallax e cenas de rolagem */
+const animar = () => {
+  if (!window.gsap || !window.ScrollTrigger || reduz) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('#hero-txt > *', {y: 30, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out'});
+  gsap.from('#palco', {y: 60, scale: .9, opacity: 0, duration: 1.3, ease: 'power3.out', delay: .2});
+  gsap.to('#palco', {yPercent: -18, ease: 'none', scrollTrigger: {trigger: '#topo', start: 'top top', end: 'bottom top', scrub: true}});
+  gsap.to('#hero-txt', {yPercent: -8, ease: 'none', scrollTrigger: {trigger: '#topo', start: 'top top', end: 'bottom top', scrub: true}});
+  noite(0);
+  ScrollTrigger.matchMedia({
+    '(min-width: 1061px)': () => { ScrollTrigger.create({trigger: '#noite', start: 'top top', end: '+=1400', pin: true, scrub: true, onUpdate: s => noite(s.progress), onLeave: () => noite(1)}); },
+    '(max-width: 1060px)': () => { ScrollTrigger.create({trigger: '#tarefas', start: 'top 85%', end: 'bottom 45%', scrub: true, onUpdate: s => noite(s.progress)}); }
+  });
+  gsap.utils.toArray('.rot, .grande, .passo').forEach((el, i) => gsap.from(el, {y: 40, duration: .8, ease: 'power3.out', delay: (i % 3) * .08, scrollTrigger: {trigger: el, start: 'top 92%'}}));
+  gsap.from('.fone', {y: 80, rotate: 4, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '#app', start: 'top 75%'}});
+};
+
+/* constelação da nota fiscal */
+const ests = [...document.querySelectorAll('.est')], linhas = $('linhas'), bOk = $('b-ok'), bDiv = $('b-div');
+const textos = {
+  ok: {conf: 'Compara com o pedido de compra e com o estoque.', prep: 'Organiza os dados no formato do ERP.', h: 'Lança', fim: 'Deixa o lançamento pronto e registra cada passo.', ic: '✓', s: 'Tudo dentro da regra: ninguém precisou parar o que estava fazendo.'},
+  div: {conf: 'O valor da nota é diferente do pedido de compra.', prep: 'Fica em espera até alguém decidir.', h: 'Sinaliza', fim: 'Envia a exceção para uma pessoa revisar, com o motivo.', ic: '!', s: 'Divergência encontrada: a Vega pausou e pediu a sua aprovação no aplicativo.'}
+};
+let modo = 'ok', passo = 3, timer = 0;
+const desenhaLinhas = () => {
+  const b = $('mapa').getBoundingClientRect();
+  const pts = ests.map(e => { const a = e.querySelector('.astro').getBoundingClientRect(); return [a.left - b.left + a.width / 2, a.top - b.top + a.height / 2]; });
+  let svg = '';
+  for (let i = 0; i < 3; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], aceso = i < passo && (modo === 'ok' || i === 0 || (i === 2 && passo === 3));
+    const c = modo === 'div' && i > 0 ? '#FF5C8A' : '#FFC83D';
+    svg += `<line x1="${x1 + 48}" y1="${y1}" x2="${x2 - 48}" y2="${y2}" stroke="${aceso ? c : 'rgba(203,185,255,.3)'}" stroke-width="2" stroke-dasharray="${aceso ? '0' : '4 6'}" stroke-linecap="round"/>`;
+  }
+  linhas.innerHTML = svg;
+};
+const mostra = () => {
+  ests.forEach((e, i) => {
+    const chegou = i <= passo;
+    e.classList.toggle('on', chegou && (modo === 'ok' || i === 0));
+    e.classList.toggle('alerta', chegou && modo === 'div' && (i === 1 || i === 3));
+    e.classList.toggle('off', modo === 'div' && i === 2 && chegou);
+  });
+  desenhaLinhas();
+};
+const roda = m => {
+  modo = m; bOk.setAttribute('aria-pressed', m === 'ok'); bDiv.setAttribute('aria-pressed', m === 'div');
+  const t = textos[m];
+  $('p-conf').textContent = t.conf; $('p-prep').textContent = t.prep; $('h-fim').textContent = t.h; $('p-fim').textContent = t.fim;
+  $('saida').classList.toggle('alerta', m === 'div'); $('saida-ic').textContent = t.ic; $('saida-t').textContent = t.s;
+  clearInterval(timer);
+  if (reduz) { passo = 3; mostra(); return; }
+  passo = 0; mostra();
+  timer = setInterval(() => { passo++; mostra(); if (passo >= 3) clearInterval(timer); }, 800);
+};
+bOk.addEventListener('click', () => roda('ok')); bDiv.addEventListener('click', () => roda('div'));
+const roMapa = new ResizeObserver(desenhaLinhas); roMapa.observe($('mapa'));
+const ioMapa = new IntersectionObserver(e => { if (e[0].isIntersecting) { roda(modo); ioMapa.disconnect(); } }, {threshold: .5});
+ioMapa.observe($('mapa'));
+mostra();
+
+/* órbita de sistemas */
+const sist = [['ERP', '#3E7BFF'], ['CRM', '#FF5C8A'], ['Financeiro', '#FFB400'], ['Contábil', '#7B5CFF'], ['Logística', '#FF8A3D'], ['RH', '#20C997'], ['Estoque', '#9B7BFF'], ['Compras', '#3EA8FF'], ['Fiscal', '#20C997'], ['Bancos', '#FFB400'], ['Atendimento', '#FF5C8A'], ['Outros sistemas', '#7B5CFF']];
+const sat = (lista, off) => lista.map(([n, c], i) => { const a = i / lista.length * 6.283 + off; return `<div class="sat" style="left:${50 + Math.cos(a) * 50}%;top:${50 + Math.sin(a) * 50}%;--c:${c}"><span><i></i>${n}</span></div>`; }).join('');
+$('giro-a').innerHTML = sat(sist.slice(0, 7), 0);
+$('giro-b').innerHTML = sat(sist.slice(7), .4);
+$('chips').innerHTML = sist.map(([n, c]) => `<span style="--c:${c}"><i></i>${n}</span>`).join('');
+/* os rótulos giram junto com o anel; este passo mantém cada um de frente para quem lê */
+if (!reduz) {
+  const giros = [[$('giro-a'), 50000, 1], [$('giro-b'), 36000, -1]];
+  let orbVis = true;
+  const ioOrb = new IntersectionObserver(e => { orbVis = e[0].isIntersecting; }); ioOrb.observe(document.querySelector('.orb'));
+  const ajusta = t => { requestAnimationFrame(ajusta); if (!orbVis) return; for (const [g, d, s] of giros) { const ang = (t % d) / d * 360 * s; g.style.transform = `rotateZ(${ang}deg)`; g.querySelectorAll('.sat span').forEach(sp => { sp.style.transform = `rotateZ(${-ang}deg) rotateX(-64deg) translate(-50%,-100%)`; }); } };
+  requestAnimationFrame(ajusta);
+}
+
+/* aplicativo */
+const abas = [...document.querySelectorAll('#abas .aba')], tabs = [...document.querySelectorAll('#tabbar button')], vistas = [...document.querySelectorAll('.vista')];
+const abre = v => {
+  abas.forEach(a => a.setAttribute('aria-selected', a.dataset.v == v));
+  tabs.forEach(a => a.setAttribute('aria-selected', a.dataset.v == v));
+  vistas.forEach((x, i) => x.classList.toggle('on', i == v));
+};
+[...abas, ...tabs].forEach(b => b.addEventListener('click', () => abre(b.dataset.v)));
+const aviso = $('aviso');
+$('ver-aprov').addEventListener('click', () => { abre(1); $('aprovar').focus({preventScroll: true}); });
+const bolhaApp = t => { $('app-bolha-t').textContent = t; $('ver-aprov').hidden = true; };
+$('aprovar').addEventListener('click', () => { bolhaApp('Obrigada! Já sigo daqui.'); aviso.textContent = 'Aprovado. A Vega seguiu com o pagamento e registrou quem aprovou.'; aviso.classList.add('on'); });
+$('recusar').addEventListener('click', () => { bolhaApp('Combinado. Já avisei o financeiro.'); aviso.textContent = 'Recusado. A Vega avisou o financeiro e guardou o motivo.'; aviso.classList.add('on'); });
+
+/* cores do guia */
+const cores = [['Noite', '#0A0B2E', 'Fundo principal da marca.', 34], ['Índigo', '#1A1760', 'Profundidade, cartões e o céu.', 14], ['Violeta', '#7B5CFF', 'O rastro do símbolo e os destaques.', 12], ['Azul', '#3E7BFF', 'Brilho do céu e gráficos.', 6], ['Estrela', '#FFC83D', 'Botões, a personagem e o que foi concluído.', 10], ['Lavanda', '#F4F1FF', 'Fundo das seções claras.', 14], ['Tinta', '#12133A', 'Textos sobre fundo claro.', 10]];
+$('cores').innerHTML = cores.map(([n, h, u]) => `<div class="cor" style="--c:${h}"><div class="am"></div><div><b>${n}</b><code>${h}</code><span>${u}</span></div></div>`).join('');
+$('prop').innerHTML = cores.map(([n, h, , p]) => `<span title="${n}" style="flex:${p};background:${h}"></span>`).join('');
+
+/* formulário: ainda sem destino */
+const form = $('form'), ok = $('ok');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const falta = [...form.querySelectorAll('[required]')].find(c => !c.value.trim() || !c.checkValidity());
+  if (falta) { ok.className = 'ok on erro'; ok.textContent = 'Preencha nome, empresa e um e-mail válido.'; falta.focus(); return; }
+  ok.className = 'ok on';
+  ok.textContent = 'Versão de demonstração: o formulário ainda não envia. Ele será ligado ao WhatsApp ou ao CRM na publicação oficial.';
+});
+
+/* as bibliotecas chegam depois do conteúdo */
+const libs = ['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js'];
+const carrega = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.head.append(s); });
+libs.reduce((p, src) => p.then(() => carrega(src)), Promise.resolve()).then(() => {
+  try { ceu3d(); } catch (e) { console.warn(e); }
+  try { vega(); } catch (e) { console.warn(e); }
+  try { animar(); } catch (e) { console.warn(e); }
+});
+}
+</script>
+</body>
+</html>
