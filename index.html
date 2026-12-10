@@ -172,8 +172,10 @@ a{color:inherit}
 .rotinas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .rot{position:relative;padding:26px;border-radius:var(--r);background:#fff;border:1px solid var(--linha);overflow:hidden;transition:transform .3s,box-shadow .3s}
 .rot:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(91,60,230,.55)}
-.rot svg{width:64px;height:64px}
-.rot h3{margin-top:18px}
+.rot .ilu{display:grid;place-items:center;height:190px;margin:-26px -26px 0;background:radial-gradient(70% 80% at 50% 60%,#EFE9FF,#F8F6FF 70%);border-bottom:1px solid var(--linha)}
+.rot .ilu img{height:170px;width:auto;margin-top:12px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.rot:hover .ilu img{transform:translateY(-6px) rotate(-3deg) scale(1.04)}
+.rot h3{margin-top:22px}
 .rot p{color:var(--cinza);font-size:16px;margin-top:8px}
 .rot::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,.14),transparent 70%)}
 /* constelação */
@@ -298,6 +300,14 @@ details p{color:var(--cinza);padding:0 0 22px;max-width:62ch}
 /* final */
 .final-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .final .lead{margin-top:20px}
+.com-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(40px,5vw,72px)}
+.com-top .sec-h{margin-bottom:0}
+.com-vega{width:clamp(130px,14vw,210px);height:auto;flex:none;margin-bottom:-24px;animation:flutua 6s ease-in-out infinite}
+@media (max-width:780px){.com-top{flex-direction:column-reverse;align-items:start}.com-vega{width:120px;margin:0}.perg-vega{width:150px}}
+.perg-vega{width:clamp(180px,20vw,280px);height:auto;margin-top:28px;animation:flutua 7s ease-in-out infinite}
+.tchau{display:flex;align-items:center;gap:10px}
+.tchau img{width:54px;height:auto;transform-origin:50% 90%;animation:tchau 2.8s ease-in-out infinite}
+@keyframes tchau{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-10deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-6deg)}}
 .form-w{position:relative;padding-top:clamp(120px,11vw,160px)}
 .form-w .form{position:relative;z-index:1}
 .final-vega{position:absolute;top:0;right:7%;width:clamp(180px,16vw,240px);height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45));animation:pula 3.4s ease-in-out infinite}
@@ -350,9 +360,9 @@ body.ver-marca #marca-v{display:block}
 .tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .tipo{border:1px solid var(--linha);border-radius:var(--r);padding:28px}
 .tipo .am-t{font-size:clamp(46px,6vw,72px);line-height:1;margin:12px 0}
-.poses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .pose{background:radial-gradient(80% 80% at 50% 40%,#2A2780,var(--n1));color:#fff;border-radius:var(--r);padding:20px;display:grid;gap:10px}
-.pose img{height:200px;width:100%;object-fit:contain}
+.pose img{height:170px;width:100%;object-fit:contain;object-position:50% 100%}
 .pose p{font-size:15px;color:rgba(232,228,255,.75)}
 .regras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .regra{border-radius:var(--r);padding:24px}
@@ -410,6 +420,7 @@ body.ver-marca #marca-v{display:block}
 .btn{width:100%}
 .nav .btn{width:auto;padding:0 16px}
 .cta-l{display:none}
+.g-tit{display:none}
 .cta-c{display:inline}
 .nav .wrap{padding-left:16px}
 .tarefas li{grid-template-columns:40px minmax(0,1fr)}
@@ -563,12 +574,12 @@ html{scroll-behavior:auto}
       <p class="lead">Seis rotinas por onde a Vega costuma começar.</p>
     </div>
     <div class="rotinas">
-      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="34" height="44" rx="8" fill="#E9E3FF"/><rect x="18" y="16" width="20" height="4" rx="2" fill="#7B5CFF"/><rect x="18" y="25" width="16" height="4" rx="2" fill="#A48BFF"/><rect x="18" y="34" width="12" height="4" rx="2" fill="#A48BFF"/><circle cx="46" cy="46" r="13" fill="#FFC83D"/><path d="M40 46l4 4 8-8" fill="none" stroke="#12133A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Notas fiscais</h3><p>Extrai, confere e prepara os lançamentos no sistema.</p></article>
-      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6L6 20h52z" fill="#7B5CFF"/><rect x="10" y="24" width="44" height="4" rx="2" fill="#A48BFF"/><rect x="14" y="30" width="7" height="18" rx="3" fill="#E9E3FF"/><rect x="28.5" y="30" width="7" height="18" rx="3" fill="#E9E3FF"/><rect x="43" y="30" width="7" height="18" rx="3" fill="#E9E3FF"/><rect x="8" y="50" width="48" height="7" rx="3.5" fill="#FFC83D"/></svg><h3>Conciliação bancária</h3><p>Cruza extratos e registros financeiros e sinaliza divergências.</p></article>
-      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="14" width="40" height="30" rx="7" fill="#E9E3FF"/><path d="M6 18l18 13 18-13" fill="none" stroke="#7B5CFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="30" width="26" height="24" rx="7" fill="#7B5CFF"/><path d="M41 42h12M48 37l5 5-5 5" fill="none" stroke="#FFC83D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Pedidos de clientes</h3><p>Leva os dados recebidos por e-mail para o sistema de gestão.</p></article>
-      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="9" fill="#E9E3FF"/><circle cx="22" cy="28" r="7" fill="#7B5CFF"/><path d="M12 44c2-6 6-8 10-8s8 2 10 8" fill="#7B5CFF"/><rect x="36" y="24" width="16" height="4" rx="2" fill="#A48BFF"/><rect x="36" y="33" width="12" height="4" rx="2" fill="#A48BFF"/><circle cx="52" cy="12" r="8" fill="#FFC83D"/></svg><h3>Cadastros</h3><p>Atualiza informações de clientes, produtos e fornecedores.</p></article>
-      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="36" width="11" height="20" rx="4" fill="#E9E3FF"/><rect x="26" y="26" width="11" height="30" rx="4" fill="#A48BFF"/><rect x="44" y="14" width="11" height="42" rx="4" fill="#7B5CFF"/><path d="M8 26L24 14l10 6L54 4" fill="none" stroke="#FFC83D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Relatórios</h3><p>Consolida dados e prepara indicadores para o time.</p></article>
-      <article class="rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="44" height="42" rx="9" fill="#E9E3FF"/><rect x="6" y="10" width="44" height="12" rx="6" fill="#7B5CFF"/><rect x="14" y="5" width="5" height="11" rx="2.5" fill="#12133A"/><rect x="37" y="5" width="5" height="11" rx="2.5" fill="#12133A"/><circle cx="46" cy="46" r="13" fill="#FFC83D"/><path d="M46 39v7l5 3" fill="none" stroke="#12133A" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Prazos e pendências</h3><p>Acompanha rotinas, vencimentos e tarefas em aberto.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-notas.webp" width="600" height="600" alt="A Vega conferindo um documento com uma lupa"></div><h3>Notas fiscais</h3><p>Extrai, confere e prepara os lançamentos no sistema.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-conciliacao.webp" width="600" height="600" alt="A Vega segurando documentos com um selo de conferido"></div><h3>Conciliação bancária</h3><p>Cruza extratos e registros financeiros e sinaliza divergências.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-pedidos.webp" width="600" height="600" alt="A Vega carregando uma caixa e um envelope"></div><h3>Pedidos de clientes</h3><p>Leva os dados recebidos por e-mail para o sistema de gestão.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-cadastros.webp" width="600" height="600" alt="A Vega segurando um cartão de cadastro"></div><h3>Cadastros</h3><p>Atualiza informações de clientes, produtos e fornecedores.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-relatorios.webp" width="600" height="600" alt="A Vega apontando para um gráfico de barras"></div><h3>Relatórios</h3><p>Consolida dados e prepara indicadores para o time.</p></article>
+      <article class="rot"><div class="ilu"><img src="assets/vega-prazos.webp" width="600" height="600" alt="A Vega segurando um relógio e um calendário"></div><h3>Prazos e pendências</h3><p>Acompanha rotinas, vencimentos e tarefas em aberto.</p></article>
     </div>
   </div>
 </section>
@@ -685,9 +696,12 @@ html{scroll-behavior:auto}
 
 <section class="band claro" id="comecar">
   <div class="wrap">
+<div class="com-top">
     <div class="sec-h">
       <h2>Em poucos passos, a Vega começa a trabalhar.</h2>
       <p class="lead">A gente entende a sua operação, conecta aos seus sistemas e coloca as primeiras rotinas para funcionar.</p>
+    </div>
+    <img class="com-vega" src="assets/vega-joinha.webp" width="700" height="730" alt="A Vega piscando e fazendo joinha">
     </div>
     <div class="passos">
       <article class="passo"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><small>Passo 1</small><h3>Diagnóstico</h3><p>Entendemos a operação e escolhemos as rotinas que mais devolvem tempo.</p></article>
@@ -700,7 +714,7 @@ html{scroll-behavior:auto}
 
 <section class="band" id="perguntas" style="background:#fff">
   <div class="wrap perg">
-    <div><h2>Perguntas de quem está conhecendo a Vega.</h2></div>
+    <div><h2>Perguntas de quem está conhecendo a Vega.</h2><img class="perg-vega" src="assets/vega-pensando.webp" width="900" height="878" alt="A Vega pensando, com a mão no queixo"></div>
     <div>
       <details open><summary>Preciso trocar de sistema?</summary><p>Não. A Vega trabalha com os sistemas que a sua empresa já usa. Quando não há integração pronta, ela troca arquivos, consulta o banco de dados ou opera as telas, como uma pessoa faria.</p></details>
       <details><summary>E se aparecer algo fora do normal?</summary><p>A Vega para, explica o que encontrou e pede a decisão de uma pessoa do seu time.</p></details>
@@ -749,7 +763,7 @@ html{scroll-behavior:auto}
 <footer class="band rodape" style="padding-block:36px">
   <div class="wrap">
     <a class="marca" href="#topo"><svg aria-hidden="true"><use href="#simbolo"/></svg>vega</a>
-    <span>Sua colaboradora digital</span>
+    <span class="tchau"><img src="assets/vega-acenando.webp" width="600" height="603" alt="">Sua colaboradora digital</span>
     <a href="#marca">Guia de marca</a>
   </div>
 </footer>
@@ -757,7 +771,7 @@ html{scroll-behavior:auto}
 </div>
 
 <div id="marca-v" style="background:#fff">
-<header class="nav"><div class="wrap"><a class="marca" href="#topo"><svg aria-hidden="true"><use href="#simbolo"/></svg>vega</a><span style="margin-left:auto;font-weight:600;opacity:.8">Guia de marca</span><a class="btn btn-sol" href="#topo">Voltar ao site</a></div></header>
+<header class="nav"><div class="wrap"><a class="marca" href="#topo"><svg aria-hidden="true"><use href="#simbolo"/></svg>vega</a><span class="g-tit" style="margin-left:auto;font-weight:600;opacity:.8">Guia de marca</span><a class="btn btn-sol" href="#topo">Voltar ao site</a></div></header>
 <main class="band" style="padding-top:64px"><div class="wrap">
   <h1 style="font-size:clamp(36px,5vw,60px)">Guia de marca da Vega</h1>
   <p class="lead" style="margin-top:18px">A Vega nasceu da estrela cadente: a gente vê uma, faz um pedido, e ele se realiza. A marca é mágica como a noite e precisa como o trabalho que ela faz.</p>
@@ -795,6 +809,16 @@ html{scroll-behavior:auto}
       <div class="pose"><img src="assets/vega-aprovacao.webp" alt="Vega com o celular"><h3>Avisando</h3><p>Aplicativo, aprovações e notificações.</p></div>
       <div class="pose"><img src="assets/vega-conectando.webp" alt="Vega conectando dois cabos"><h3>Conectando</h3><p>Integrações e sistemas.</p></div>
       <div class="pose"><img src="assets/vega-comemorando.webp" alt="Vega pulando de alegria"><h3>Comemorando</h3><p>Resultados, conclusões e convites.</p></div>
+      <div class="pose"><img src="assets/vega-acenando.webp" alt="Vega acenando"><h3>Acenando</h3><p>Boas-vindas, despedidas e rodapés.</p></div>
+      <div class="pose"><img src="assets/vega-pensando.webp" alt="Vega pensando"><h3>Pensando</h3><p>Perguntas frequentes e dúvidas.</p></div>
+      <div class="pose"><img src="assets/vega-joinha.webp" alt="Vega piscando e fazendo joinha"><h3>Combinado</h3><p>Confirmações, próximos passos e tudo certo.</p></div>
+      <div class="pose"><img src="assets/vega-notas.webp" alt="Vega com lupa e documento"><h3>Conferindo</h3><p>Notas fiscais, revisão e auditoria.</p></div>
+      <div class="pose"><img src="assets/vega-conciliacao.webp" alt="Vega com documentos aprovados"><h3>Conferido</h3><p>Conciliação e documentos validados.</p></div>
+      <div class="pose"><img src="assets/vega-pedidos.webp" alt="Vega carregando caixa e envelope"><h3>Entregando</h3><p>Pedidos, envios e e-mails.</p></div>
+      <div class="pose"><img src="assets/vega-cadastros.webp" alt="Vega com um cartão de cadastro"><h3>Cadastrando</h3><p>Clientes, produtos e fornecedores.</p></div>
+      <div class="pose"><img src="assets/vega-relatorios.webp" alt="Vega apontando para um gráfico"><h3>Analisando</h3><p>Relatórios e indicadores.</p></div>
+      <div class="pose"><img src="assets/vega-prazos.webp" alt="Vega com relógio e calendário"><h3>No prazo</h3><p>Vencimentos, agenda e pendências.</p></div>
+      <div class="pose"><img src="assets/vega-avatar.webp" alt="Rosto da Vega"><h3>Avatar</h3><p>Aplicativo, perfis e mensagens.</p></div>
     </div>
     <div class="regras">
       <div class="regra sim"><h3>Sim</h3><ul><li>Sobre a noite, com brilho suave em volta</li><li>Flutuando, como se tivesse acabado de chegar</li><li>Segurando objetos do trabalho: notebook, celular, cabos, a estrela do pedido</li></ul></div>
