@@ -84,17 +84,22 @@ a{color:inherit}
 .hero h1 .s{display:block;background:linear-gradient(90deg,var(--sol),#FFE7A3 60%,var(--sol));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{margin-top:20px}
 .hero .txt{align-self:start;padding-top:clamp(0px,6vh,64px)}
-.pedir{margin-top:28px;max-width:560px;padding:10px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.pedir form{display:grid;gap:8px}
-.pedir .linha-p{display:flex;gap:8px}
-.sim-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 8px 0}
-.tag-sim{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(255,200,61,.16);border:1px solid rgba(255,200,61,.45);color:#FFE7A3;font:700 12px/1.4 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.sim-dica{font-size:13.5px;color:rgba(232,228,255,.78)}
-.pedir label{display:block;padding:4px 8px 2px;font-weight:700;font-size:16px;color:#fff}
-.pedir input{flex:1;min-height:52px;border:0;border-radius:18px;padding:0 18px;font:500 16px Manrope,sans-serif;background:rgba(5,6,28,.55);color:#fff}
-.pedir input::placeholder{color:rgba(232,228,255,.55)}
-.sugest{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 4px}
-.sugest button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.85);font:600 13.5px Manrope,sans-serif;cursor:pointer}
+.pedir{margin-top:32px;max-width:580px}
+.pedir form{display:grid}
+/* uma linha só: ícone, campo e botão dentro da mesma cápsula */
+.pedir .linha-p{display:flex;align-items:center;gap:8px;padding:7px 7px 7px 18px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s,background .2s}
+.pedir .linha-p:focus-within{border-color:rgba(255,200,61,.75);background:rgba(255,255,255,.1)}
+.ic-p{width:24px;height:24px;flex:none;color:rgba(255,255,255,.9)}
+.pedir input{flex:1;min-width:0;min-height:48px;border:0;border-radius:14px;padding:0 6px;font:600 16px Manrope,sans-serif;background:transparent;color:#fff}
+.pedir input:focus{outline:none}
+.pedir input::placeholder{color:rgba(255,255,255,.88)}
+.pedir .linha-p .btn{flex:none;min-height:48px;padding:0 22px;border-radius:16px;font-size:15px}
+.sim-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 12px 0}
+.tag-sim{display:inline-flex;align-items:center;padding:3px 12px;border-radius:8px;background:#CFC5FF;color:#2A2160;font:700 13.5px/1.5 Manrope,sans-serif}
+.sim-dica{padding-left:14px;border-left:1px solid rgba(255,255,255,.3);font-size:14.5px;color:rgba(232,228,255,.85)}
+.sugest{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px}
+.sugest button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:rgba(255,255,255,.92);font:600 14.5px Manrope,sans-serif;cursor:pointer}
+.sugest button svg{width:20px;height:20px;flex:none}
 .sugest button:hover{background:rgba(255,255,255,.1);color:#fff}
 .resposta{display:none;scroll-margin:96px 0 24px;margin:8px 4px 4px;padding:16px 18px;border-radius:18px;background:#fff;color:var(--tinta)}
 .resposta.on{display:block;animation:sobe .5s cubic-bezier(.2,.8,.2,1)}
@@ -205,7 +210,9 @@ a{color:inherit}
 .rot p{color:var(--cinza);font-size:16px;margin-top:8px}
 .rot::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,.14),transparent 70%)}
 /* constelação */
-.const-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.const-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.const-txt{display:grid;gap:26px;justify-items:start}
+.const-vega{width:clamp(150px,15vw,230px);height:auto;flex:none;margin-bottom:-12px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45)) var(--brilho);animation:flutua 6.5s ease-in-out infinite}
 .alterna{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px;gap:4px}
 .alterna label{position:relative;display:block;cursor:pointer}
 .alterna input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
@@ -354,7 +361,7 @@ details p{color:var(--cinza);padding:0 0 22px;max-width:62ch}
 .com-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(40px,5vw,72px)}
 .com-top .sec-h{margin-bottom:0}
 .com-vega{width:clamp(130px,14vw,210px);height:auto;flex:none;filter:var(--brilho-claro);margin-bottom:-24px;animation:flutua 6s ease-in-out infinite}
-@media (max-width:780px){.com-top{flex-direction:column;align-items:start;gap:16px}.com-vega{width:112px;margin:0}}
+@media (max-width:780px){.com-top,.const-top{flex-direction:column;align-items:start;gap:16px}.com-vega,.const-vega{width:112px;margin:0}}
 .perg-vega{width:clamp(180px,20vw,280px);height:auto;filter:var(--brilho-claro);margin-top:28px;animation:flutua 7s ease-in-out infinite}
 .tchau{display:flex;align-items:center;gap:10px}
 .tchau img{width:44px;height:auto;filter:drop-shadow(0 0 6px rgba(255,204,92,.6)) drop-shadow(0 0 16px rgba(255,168,60,.3));transform-origin:50% 90%;animation:tchau 2.8s ease-in-out 1s 3}
@@ -486,7 +493,8 @@ body.ver-marca #marca-v{display:block}
 }
 @media (max-width:560px){
 .rotinas,.passos,.dois{grid-template-columns:minmax(0,1fr)}
-.pedir .linha-p{flex-direction:column}
+.pedir .linha-p{flex-wrap:wrap;padding:6px 6px 6px 16px}
+.pedir .linha-p .btn{flex:1 1 100%;margin-left:-10px}
 .caso{grid-template-columns:minmax(0,1fr)}
 .caso dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 .btn{width:100%}
@@ -553,18 +561,19 @@ html{scroll-behavior:auto}
         <h1>Faça um pedido. <span class="s">A Vega realiza.</span></h1>
         <p class="lead">A Vega confere notas fiscais, concilia extratos e leva pedidos do e-mail para o ERP. Seu time define as regras e aprova o que foge delas.</p>
         <div class="pedir">
-          <div class="sim-top"><span class="tag-sim">Simulação</span><span class="sim-dica" id="sim-dica">Nada é enviado: é só para ver como a Vega trabalharia.</span></div>
           <form id="f-pedido">
-            <label for="pedido">Simule uma rotina da sua empresa</label>
+            <label class="sr" for="pedido">Simule uma rotina da sua empresa</label>
             <div class="linha-p">
-              <input id="pedido" name="pedido" placeholder="Ex.: conciliar o extrato do banco todo dia" autocomplete="off" aria-describedby="sim-dica">
+              <svg class="ic-p" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 19h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="pedido" name="pedido" placeholder="Simule uma rotina da sua empresa" autocomplete="off" aria-describedby="sim-dica">
               <button class="btn btn-sol" type="submit">Ver como a Vega faria</button>
             </div>
           </form>
+          <div class="sim-top"><span class="tag-sim">Simulação</span><span class="sim-dica" id="sim-dica">Nada é enviado.</span></div>
           <div class="sugest" role="group" aria-label="Exemplos para simular">
-            <button type="button">Notas lançadas antes das 8h</button>
-            <button type="button">Banco conciliado todo dia</button>
-            <button type="button">Pedidos do e-mail direto no ERP</button>
+            <button type="button" data-pedido="Notas lançadas antes das 8h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 12h6M10 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Notas fiscais</button>
+            <button type="button" data-pedido="Banco conciliado todo dia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Conciliação</button>
+            <button type="button" data-pedido="Pedidos do e-mail direto no ERP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Pedidos no ERP</button>
           </div>
           <div class="resposta" id="resposta" aria-live="polite"></div>
         </div>
@@ -631,9 +640,12 @@ html{scroll-behavior:auto}
 
 <section class="band claro" id="porque">
   <div class="wrap">
-    <div class="sec-h">
-      <h2>Mais tempo, sem trocar de sistema.</h2>
-      <p class="lead">A Vega entra na operação como uma colega nova: aprende as regras da casa, usa as ferramentas que já existem e fica com o que se repete.</p>
+    <div class="com-top">
+      <div class="sec-h">
+        <h2>Mais tempo, sem trocar de sistema.</h2>
+        <p class="lead">A Vega entra na operação como uma colega nova: aprende as regras da casa, usa as ferramentas que já existem e fica com o que se repete.</p>
+      </div>
+      <img class="com-vega porque-vega" src="assets/vega-padrao.webp" width="900" height="876" loading="lazy" decoding="async" alt="">
     </div>
     <div class="tres">
       <article class="grande"><div class="num">24/7</div><h3>Mais tempo para o seu time</h3><p>Ela fica com as tarefas repetitivas. As pessoas ficam com o que só elas sabem fazer.</p></article>
@@ -663,14 +675,17 @@ html{scroll-behavior:auto}
 <section class="band ceu" id="constelacao">
   <div class="wrap">
     <div class="const-top">
-      <div class="sec-h" style="margin:0">
-        <h2>Da nota fiscal ao lançamento.</h2>
-        <p class="lead">A Vega cuida do caminho inteiro e só chama uma pessoa quando algo foge da regra. Escolha uma nota de exemplo e veja a rota.</p>
+      <div class="const-txt">
+        <div class="sec-h" style="margin:0">
+          <h2>Da nota fiscal ao lançamento.</h2>
+          <p class="lead">A Vega cuida do caminho inteiro e só chama uma pessoa quando algo foge da regra. Escolha uma nota de exemplo e veja a rota.</p>
+        </div>
+        <div class="alterna" role="radiogroup" aria-label="Nota de exemplo">
+          <label><input type="radio" name="nota" value="ok" id="b-ok" checked><span>Nota dentro da regra</span></label>
+          <label><input type="radio" name="nota" value="div" id="b-div"><span>Nota com divergência</span></label>
+        </div>
       </div>
-      <div class="alterna" role="radiogroup" aria-label="Nota de exemplo">
-        <label><input type="radio" name="nota" value="ok" id="b-ok" checked><span>Nota dentro da regra</span></label>
-        <label><input type="radio" name="nota" value="div" id="b-div"><span>Nota com divergência</span></label>
-      </div>
+      <img class="const-vega" src="assets/vega-notas.webp" width="600" height="600" loading="lazy" decoding="async" alt="">
     </div>
     <div class="mapa" id="mapa">
       <svg class="linhas" id="linhas" aria-hidden="true"></svg>
@@ -982,7 +997,7 @@ const pedir = texto => {
   cometa();
 };
 $('f-pedido').addEventListener('submit', e => { e.preventDefault(); pedir(campo.value); });
-document.querySelectorAll('.sugest button').forEach(b => b.addEventListener('click', () => { campo.value = b.textContent; pedir(b.textContent); }));
+document.querySelectorAll('.sugest button').forEach(b => b.addEventListener('click', () => { const t = b.dataset.pedido || b.textContent.trim(); campo.value = t; pedir(t); }));
 
 /* leva a simulação para o formulário sem apagar o que a pessoa já escreveu */
 let rotManual = false, msgAuto = '';
@@ -1178,20 +1193,24 @@ const navLinks = [...links.querySelectorAll('a')];
 const ioNav = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; navLinks.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin: '-45% 0px -50% 0px'});
 navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) ioNav.observe(s); });
 
-/* transições guiadas pela rolagem: uma pose da Vega vira uma estrela, que cruza o céu
-   e pousa onde a próxima pose aparece, revelando-a com um pulso de luz.
-   Só decorativas: um canvas fixo por transição, sem foco e sem cliques.
+/* estrela guia: guiada pela rolagem, ela atravessa o site de Vega em Vega.
+   Trechos "revela": a pose de origem vira a estrela, que pousa onde a próxima pose aparece (topo → noite, perguntas → contato).
+   Trechos "visita": a estrela sai de uma Vega, desvia de todo texto e controle e pousa na próxima com um pulso de luz; as poses continuam visíveis.
+   Só decorativa: uma camada fixa compartilhada, sem foco e sem cliques.
    Sem GSAP ou com movimento reduzido, nada disto roda e as poses ficam nas seções. */
 const lerp = (a, b, t) => a + (b - a) * t, cl = t => Math.max(0, Math.min(1, t));
 const ease = t => t * t * (3 - 2 * t);
 /* some antes de passar por baixo do menu fixo */
 const sobMenu = y => cl((y - 90) / 70);
-/* retângulo no documento, mesmo dentro de uma seção fixada pelo ScrollTrigger */
-const noDoc = el => {
-  const r = el.getBoundingClientRect(), sp = el.closest('.pin-spacer');
-  if (!sp) return {left: r.left + scrollX, right: r.right + scrollX, top: r.top + scrollY, bottom: r.bottom + scrollY, w: r.width, h: r.height};
-  const base = sp.getBoundingClientRect().top + scrollY, sec = sp.firstElementChild.getBoundingClientRect();
-  return {left: r.left + scrollX, right: r.right + scrollX, top: base + r.top - sec.top, bottom: base + r.bottom - sec.top, w: r.width, h: r.height};
+/* conversão para o documento, mesmo dentro de uma seção fixada pelo ScrollTrigger: dy leva à posição do começo da fixação; extra, à do fim */
+const fixa = el => {
+  const sp = el.closest('.pin-spacer');
+  if (!sp) return {dy: scrollY, extra: 0};
+  return {dy: sp.getBoundingClientRect().top + scrollY - sp.firstElementChild.getBoundingClientRect().top, extra: sp.offsetHeight - sp.firstElementChild.offsetHeight};
+};
+const noDoc = (el, depois) => {
+  const r = el.getBoundingClientRect(), f = fixa(el), dy = f.dy + (depois ? f.extra : 0);
+  return {left: r.left + scrollX, right: r.right + scrollX, top: r.top + dy, bottom: r.bottom + dy, w: r.width, h: r.height};
 };
 /* ponto de uma arte dentro da caixa da imagem (object-fit contain), em coordenadas da tela */
 const pontoArte = (img, f) => {
@@ -1200,192 +1219,430 @@ const pontoArte = (img, f) => {
   return {x: r.left + r.width / 2 + (f.x - .5) * cw, y: r.top + r.height / 2 + (f.y - .5) * ch};
 };
 
-const criaTransicao = cfg => {
+/* camada única: cada trecho guarda o seu estado e é pintado no mesmo quadro */
+const camada = (() => {
   const cv = document.createElement('canvas');
   cv.className = 'transicao'; cv.setAttribute('aria-hidden', 'true');
   $('site').append(cv);
-  const ctx = cv.getContext('2d'), O = cfg.origem, D = cfg.destino;
-  let curva = [], total = 0, W0 = {x: 0, y: 0}, L = {x: 0, y: 0}, v = 200, raio = 160, w = 0, h = 0, esc = 1;
-  const mao = () => pontoArte(O.img, O.ponto);
-  const monta = pts => {
-    const P = [pts[0], ...pts, pts[pts.length - 1]];
-    curva = [];
-    for (let i = 1; i < P.length - 2; i++) for (let k = 0; k < 40; k++) {
-      const t = k / 40, t2 = t * t, t3 = t2 * t, [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
-      const f = c => .5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3);
-      curva.push({x: f('x'), y: f('y')});
-    }
-    curva.push({...pts[pts.length - 1]});
-    total = 0; curva[0].s = 0;
-    for (let i = 1; i < curva.length; i++) { total += Math.hypot(curva[i].x - curva[i - 1].x, curva[i].y - curva[i - 1].y); curva[i].s = total; }
+  const c = {ctx: cv.getContext('2d'), w: 0, h: 0, esc: 1}, trechos = new Set();
+  let quadro = 0;
+  c.mede = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    if (c.w === innerWidth && c.h === innerHeight && cv.width === Math.round(innerWidth * d)) return;
+    c.w = innerWidth; c.h = innerHeight; cv.width = Math.round(c.w * d); cv.height = Math.round(c.h * d);
+    c.ctx.setTransform(d, 0, 0, d, 0, 0); c.esc = cl(c.w / 1440) * .32 + .78;
   };
-  const ponto = u => {
-    const alvo = cl(u) * total; let a = 0, b = curva.length - 1;
-    while (b - a > 1) { const m = (a + b) >> 1; if (curva[m].s < alvo) a = m; else b = m; }
-    const p = curva[a], q = curva[b], t = (alvo - p.s) / ((q.s - p.s) || 1);
+  const pinta = () => {
+    quadro = 0; c.ctx.clearRect(0, 0, c.w, c.h);
+    let algo = false;
+    trechos.forEach(t => { if (t.pinta()) algo = true; });
+    cv.classList.toggle('on', algo);
+  };
+  c.pede = () => { if (!quadro) quadro = requestAnimationFrame(pinta); };
+  c.entra = t => { trechos.add(t); c.pede(); };
+  c.sai = t => { trechos.delete(t); c.pede(); };
+  return c;
+})();
+
+/* desenho */
+const estrela = (x, y, a, R) => {
+  if (a <= 0) return;
+  const ctx = camada.ctx, esc = camada.esc;
+  R *= esc;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+  g.addColorStop(0, `rgba(255,248,220,${a})`); g.addColorStop(.16, `rgba(255,220,120,${.85 * a})`); g.addColorStop(.45, `rgba(255,170,64,${.32 * a})`); g.addColorStop(1, 'rgba(255,140,60,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill();
+  /* reflexo em cruz, fino e longo */
+  const fl = R * 1.25;
+  for (const [dx, dy] of [[1, 0], [0, 1]]) {
+    const l = ctx.createLinearGradient(x - dx * fl, y - dy * fl, x + dx * fl, y + dy * fl);
+    l.addColorStop(0, 'rgba(255,236,170,0)'); l.addColorStop(.5, `rgba(255,250,228,${.9 * a})`); l.addColorStop(1, 'rgba(255,236,170,0)');
+    ctx.strokeStyle = l; ctx.lineWidth = 1.6 * esc; ctx.beginPath(); ctx.moveTo(x - dx * fl, y - dy * fl); ctx.lineTo(x + dx * fl, y + dy * fl); ctx.stroke();
+  }
+  /* estrela de quatro pontas */
+  const r1 = 17 * esc, r2 = 3.6 * esc;
+  ctx.fillStyle = `rgba(255,253,240,${a})`; ctx.beginPath();
+  for (let i = 0; i < 8; i++) { const ang = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r2 : r1; ctx.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); }
+  ctx.closePath(); ctx.fill();
+};
+/* traço luminoso por uma lista de pontos da tela (da cauda à cabeça): halo largo, faixa quente e fio claro */
+const traco = (pts, a, u) => {
+  if (a <= 0 || pts.length < 2) return;
+  const ctx = camada.ctx, esc = camada.esc, n = pts.length - 1, c = pts[n], t0 = pts[0];
+  for (const [lw, al] of [[18, .07], [8, .2], [3, 1]]) {
+    const g = ctx.createLinearGradient(t0.x, t0.y, c.x, c.y);
+    g.addColorStop(0, 'rgba(164,139,255,0)'); g.addColorStop(.4, `rgba(255,150,60,${al * .45 * a})`); g.addColorStop(1, `rgba(255,232,160,${al * a})`);
+    ctx.strokeStyle = g; ctx.lineWidth = lw * esc; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
+  }
+  for (const [f, d] of [[.25, 8], [.45, -7], [.62, 10], [.78, -6], [.9, 7]]) {
+    const p = pts[Math.round(f * n)], br = (.5 + .5 * Math.sin(u * 40 + f * 13)) * a * f;
+    ctx.fillStyle = `rgba(255,236,170,${br})`; ctx.beginPath(); ctx.arc(p.x + d * .6 * esc, p.y + d * esc, 1.8 * esc, 0, 6.283); ctx.fill();
+  }
+};
+const pulso = (x, y, c, v) => {
+  if (c <= 0 || c >= 1) return;
+  const ctx = camada.ctx, R = v * (.3 + .85 * ease(c)), a = (1 - c) * (1 - c);
+  const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+  g.addColorStop(0, `rgba(255,240,200,${.75 * a})`); g.addColorStop(.45, `rgba(255,190,90,${.35 * a})`); g.addColorStop(1, 'rgba(255,170,80,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = `rgba(255,226,140,${.6 * a})`; ctx.lineWidth = 2.4 * camada.esc; ctx.beginPath(); ctx.arc(x, y, R * .8, 0, 6.283); ctx.stroke();
+};
+/* curva suave (Catmull-Rom) pelos pontos, percorrida por comprimento: devolve u ∈ [0,1] → ponto do documento */
+const curva = (pts, passos = 40) => {
+  const P = [pts[0], ...pts, pts[pts.length - 1]], c = [];
+  for (let i = 1; i < P.length - 2; i++) for (let k = 0; k < passos; k++) {
+    const t = k / passos, t2 = t * t, t3 = t2 * t, [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+    const f = q => .5 * (2 * p1[q] + (-p0[q] + p2[q]) * t + (2 * p0[q] - 5 * p1[q] + 4 * p2[q] - p3[q]) * t2 + (-p0[q] + 3 * p1[q] - 3 * p2[q] + p3[q]) * t3);
+    c.push({x: f('x'), y: f('y')});
+  }
+  c.push({...pts[pts.length - 1]});
+  let total = 0; c[0].s = 0;
+  for (let i = 1; i < c.length; i++) { total += Math.hypot(c[i].x - c[i - 1].x, c[i].y - c[i - 1].y); c[i].s = total; }
+  return u => {
+    const alvo = cl(u) * total; let a = 0, b = c.length - 1;
+    while (b - a > 1) { const m = (a + b) >> 1; if (c[m].s < alvo) a = m; else b = m; }
+    const p = c[a], q = c[b], t = (alvo - p.s) / ((q.s - p.s) || 1);
     return {x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t)};
   };
-  const tela = () => { const d = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; esc = cl(w / 1440) * .32 + .78; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-  const base = () => {
-    D.caixa.style.scale = '1';
-    const m = mao(), r = noDoc(D.img), k = D.img.getAttribute('height') / D.img.getAttribute('width');
-    W0 = {x: m.x + scrollX, y: m.y + scrollY};
-    v = D.img.offsetWidth;
-    /* pouso no ponto da arte de destino (contain) */
-    const [cw, ch] = r.h / r.w > k ? [r.w, r.w * k] : [r.h / k, r.h];
-    L = {x: r.left + r.w / 2 + (D.ponto.x - .5) * cw, y: r.top + r.h / 2 + (D.ponto.y - .5) * ch};
-    raio = (O.halo || O.img).offsetWidth * .32;
-    if (O.halo) gsap.set(O.halo, {transformOrigin: O.origemHalo});
-    D.caixa.style.transformOrigin = `${D.ponto.x * 100}% ${D.ponto.y * 100}%`;
-  };
-  /* camadas reais: pose de origem (+ halo) e pose de destino */
-  const poses = (sai, haloE, chega) => {
-    gsap.set([O.img, ...(O.somem || [])], {opacity: 1 - sai});
-    if (O.halo) gsap.set(O.halo, {scale: 1 - .82 * haloE, opacity: 1 - haloE});
-    if (O.extra) O.extra(haloE);
-    D.caixa.style.opacity = chega; D.caixa.style.scale = .82 + .18 * chega;
-    (D.aparecem || []).forEach(el => { el.style.opacity = cl((chega - .5) * 2); });
-  };
-  const limpa = () => { ctx.clearRect(0, 0, w, h); cv.classList.remove('on'); };
-  const estrela = (x, y, a, R) => {
-    if (a <= 0) return;
-    R *= esc;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, R);
-    g.addColorStop(0, `rgba(255,248,220,${a})`); g.addColorStop(.16, `rgba(255,220,120,${.85 * a})`); g.addColorStop(.45, `rgba(255,170,64,${.32 * a})`); g.addColorStop(1, 'rgba(255,140,60,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill();
-    /* reflexo em cruz, fino e longo */
-    const fl = R * 1.25;
-    for (const [dx, dy] of [[1, 0], [0, 1]]) {
-      const l = ctx.createLinearGradient(x - dx * fl, y - dy * fl, x + dx * fl, y + dy * fl);
-      l.addColorStop(0, 'rgba(255,236,170,0)'); l.addColorStop(.5, `rgba(255,250,228,${.9 * a})`); l.addColorStop(1, 'rgba(255,236,170,0)');
-      ctx.strokeStyle = l; ctx.lineWidth = 1.6 * esc; ctx.beginPath(); ctx.moveTo(x - dx * fl, y - dy * fl); ctx.lineTo(x + dx * fl, y + dy * fl); ctx.stroke();
-    }
-    /* estrela de quatro pontas */
-    const r1 = 17 * esc, r2 = 3.6 * esc;
-    ctx.fillStyle = `rgba(255,253,240,${a})`; ctx.beginPath();
-    for (let i = 0; i < 8; i++) { const ang = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r2 : r1; ctx.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); }
-    ctx.closePath(); ctx.fill();
-  };
-  /* traço luminoso por uma lista de pontos (da cauda à cabeça): halo largo, faixa quente e fio claro */
-  const traco = (pts, a, u) => {
-    const n = pts.length - 1, c = pts[n], t0 = pts[0];
-    for (const [lw, al] of [[18, .07], [8, .2], [3, 1]]) {
-      const g = ctx.createLinearGradient(t0.x, t0.y, c.x, c.y);
-      g.addColorStop(0, 'rgba(164,139,255,0)'); g.addColorStop(.4, `rgba(255,150,60,${al * .45 * a})`); g.addColorStop(1, `rgba(255,232,160,${al * a})`);
-      ctx.strokeStyle = g; ctx.lineWidth = lw * esc; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
-    }
-    for (const [f, d] of [[.25, 8], [.45, -7], [.62, 10], [.78, -6], [.9, 7]]) {
-      const p = pts[Math.round(f * n)], br = (.5 + .5 * Math.sin(u * 40 + f * 13)) * a * f;
-      ctx.fillStyle = `rgba(255,236,170,${br})`; ctx.beginPath(); ctx.arc(p.x + d * .6 * esc, p.y + d * esc, 1.8 * esc, 0, 6.283); ctx.fill();
-    }
-  };
-  /* rastro: trecho da curva atrás da estrela */
-  const rastro = (u, comp, a, desvio) => {
-    if (a <= 0 || u <= 0) return;
-    const n = 48, pts = [];
-    for (let i = 0; i <= n; i++) { const uu = Math.max(0, u - comp * (1 - i / n)), p = ponto(uu), fd = 1 - ease(cl(uu * 3)); pts.push({x: p.x - scrollX + desvio.x * fd, y: p.y - scrollY + desvio.y * fd}); }
-    traco(pts, a, u);
-  };
-  const pulso = (x, y, c) => {
-    if (c <= 0 || c >= 1) return;
-    const R = v * (.3 + .85 * ease(c)), a = (1 - c) * (1 - c);
-    const g = ctx.createRadialGradient(x, y, 0, x, y, R);
-    g.addColorStop(0, `rgba(255,240,200,${.75 * a})`); g.addColorStop(.45, `rgba(255,190,90,${.35 * a})`); g.addColorStop(1, 'rgba(255,170,80,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = `rgba(255,226,140,${.6 * a})`; ctx.lineWidth = 2.4 * esc; ctx.beginPath(); ctx.arc(x, y, R * .8, 0, 6.283); ctx.stroke();
-  };
-  /* o gatilho mede a pose de destino: no recálculo ela volta ao tamanho real (a encolhida, à espera da estrela, mudaria as posições) */
-  let ouvindo = false;
-  const escuta = () => { if (!ouvindo) { ouvindo = true; ScrollTrigger.addEventListener('refreshInit', () => { D.caixa.style.scale = ''; }); } };
-  const desfaz = () => { limpa(); gsap.set([O.img, ...(O.somem || []), ...(O.halo ? [O.halo] : [])], {clearProps: 'opacity,visibility,transform'}); if (O.extra) O.extra(0, true); [D.caixa, ...(D.aparecem || [])].forEach(el => { el.style.opacity = ''; el.style.scale = ''; el.style.transformOrigin = ''; }); };
-
-  /* desktop: um percurso contínuo da pose de origem até a de destino */
-  const largo = () => {
-    escuta();
-    const A = .2, B = .9;
-    const calc = () => { tela(); base(); monta(cfg.largo.caminho(W0, L, v)); };
-    const desenha = p => {
-      ctx.clearRect(0, 0, w, h);
-      if (p <= 0) { poses(0, 0, 0); cv.classList.remove('on'); return; }
-      if (p >= 1) { poses(1, 1, 1); limpa(); return; }
-      cv.classList.add('on');
-      if (p < A) {
-        const k = p / A, m = mao();
-        poses(ease(cl((k - .15) / .85)), ease(k), 0);
-        estrela(m.x, m.y, ease(cl(k * 1.6)) * sobMenu(m.y), lerp(raio / esc, 46, ease(k)));
-        return;
-      }
-      poses(1, 1, p < B ? 0 : ease(cl((p - B) / (1 - B) * 1.6 - .25)));
-      const m = mao(), desvio = {x: m.x + scrollX - W0.x, y: m.y + scrollY - W0.y};
-      if (p < B) {
-        const u = ease((p - A) / (B - A)), q = ponto(u), fd = 1 - ease(cl(u * 3));
-        rastro(u, .42, 1, desvio);
-        estrela(q.x - scrollX + desvio.x * fd, q.y - scrollY + desvio.y * fd, 1, 46);
-      } else {
-        const c = (p - B) / (1 - B);
-        rastro(1, .42 * (1 - c), 1 - ease(c), desvio);
-        estrela(L.x - scrollX, L.y - scrollY, 1 - ease(cl(c * 1.4)), 46 + c * 24);
-        pulso(L.x - scrollX, L.y - scrollY, c);
-      }
-    };
-    const st = ScrollTrigger.create({...cfg.largo.trecho, onUpdate: s => desenha(s.progress), onRefresh: s => { calc(); desenha(s.progress); }});
-    calc(); desenha(st.progress);
-    return () => { st.kill(); desfaz(); };
-  };
-
-  /* telas estreitas: percurso curto. A estrela nasce na pose de origem e some com ela; perto do destino, cai e revela a pose */
-  const estreito = () => {
-    escuta();
-    let s1, s2;
-    const calc = () => { tela(); base(); monta(cfg.estreito.caminho(L, v)); };
-    const desenha = () => {
-      if (!s1 || !s2) return;
-      ctx.clearRect(0, 0, w, h);
-      const p1 = s1.progress, p2 = s2.progress, k = cl(p1 / .5);
-      gsap.set([O.img, ...(O.somem || [])], {opacity: 1 - ease(cl((p1 - .05) / .45))});
-      if (O.halo) gsap.set(O.halo, {scale: 1 - .82 * ease(k), opacity: 1 - ease(k)});
-      const chega = p2 >= 1 ? 1 : p2 < .7 ? 0 : ease(cl((p2 - .7) / .3 * 1.5 - .2));
-      D.caixa.style.opacity = chega; D.caixa.style.scale = .82 + .18 * chega;
-      (D.aparecem || []).forEach(el => { el.style.opacity = p2 >= 1 ? 1 : cl((chega - .5) * 2); });
-      let algo = false;
-      if (p1 > 0 && p1 < 1) {
-        /* sai da pose e risca para fora da tela (direção definida em cada transição) */
-        const m = mao(), [fim, ctl] = cfg.estreito.saida(m, v, w + 80 * esc);
-        const bz = t => ({x: (1 - t) * (1 - t) * m.x + 2 * t * (1 - t) * ctl.x + t * t * fim.x, y: (1 - t) * (1 - t) * m.y + 2 * t * (1 - t) * ctl.y + t * t * fim.y});
-        const u = ease(cl((p1 - .12) / .78)), a = ease(cl(p1 / .1)), q = bz(u);
-        if (u > 0) { const pts = []; for (let i = 0; i <= 32; i++) pts.push(bz(Math.max(0, u - .55 * (1 - i / 32)))); traco(pts, a, u); }
-        estrela(q.x, q.y, a * sobMenu(q.y), u > 0 ? 38 : lerp(raio / esc, 38, ease(k)));
-        algo = true;
-      }
-      if (p2 > 0 && p2 < 1) {
-        algo = true;
-        const zero = {x: 0, y: 0};
-        if (p2 < .7) { const u = ease(p2 / .7), q = ponto(u); rastro(u, .75, 1, zero); estrela(q.x - scrollX, q.y - scrollY, 1, 38); }
-        else { const c = (p2 - .7) / .3; rastro(1, .75 * (1 - c), 1 - ease(c), zero); estrela(L.x - scrollX, L.y - scrollY, 1 - ease(cl(c * 1.4)), 38 + c * 20); pulso(L.x - scrollX, L.y - scrollY, c); }
-      }
-      cv.classList.toggle('on', algo);
-    };
-    s1 = ScrollTrigger.create({...cfg.estreito.sai, onUpdate: desenha});
-    s2 = ScrollTrigger.create({...cfg.estreito.chega, onUpdate: desenha, onRefresh: () => { calc(); desenha(); }});
-    calc(); desenha();
-    return () => { s1.kill(); s2.kill(); desfaz(); };
-  };
-  return {largo, estreito};
+};
+/* rastro atrás da estrela; desl(uu) corrige a curva pelo movimento real das poses (flutuar, cartões que sobem) */
+const rastro = (ponto, u, comp, a, desl) => {
+  if (a <= 0 || u <= 0) return;
+  const n = 48, pts = [];
+  for (let i = 0; i <= n; i++) { const uu = Math.max(0, u - comp * (1 - i / n)), p = ponto(uu), d = desl(uu); pts.push({x: p.x - scrollX + d.x, y: p.y - scrollY + d.y}); }
+  traco(pts, a, u);
 };
 
-/* 1. topo → noite: a estrelinha das mãos da Vega pousa no telhado, com o relógio em 18:30 */
+/* obstáculos: todo texto e controle visível, no documento; refeitos a cada recálculo */
+let obstCache = null, ouveObst = false;
+const animados = '.rot, .grande, .passo, .fone';
+const obstaculos = () => {
+  if (!ouveObst && window.ScrollTrigger) { ouveObst = true; ScrollTrigger.addEventListener('refreshInit', () => { obstCache = null; }); }
+  if (obstCache) return obstCache;
+  const lista = [], rg = document.createRange(), cache = new Map();
+  const add = (q, el) => {
+    if (q.width < 1 || q.height < 1) return;
+    let f = cache.get(el.closest('.pin-spacer') || document);
+    if (!f) { f = fixa(el); cache.set(el.closest('.pin-spacer') || document, f); }
+    /* cartões que ainda vão subir na entrada: conta a posição final */
+    const an = el.closest(animados), ty = an && window.gsap ? +gsap.getProperty(an, 'y') || 0 : 0;
+    lista.push({l: q.left + scrollX, r: q.right + scrollX, t: q.top + f.dy - ty, b: q.bottom + f.dy - ty, extra: f.extra});
+  };
+  const tw = document.createTreeWalker($('site'), NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    if (!n.data.trim()) continue;
+    const el = n.parentElement;
+    if (!el || el.closest('.fita, .sr, script, style, svg')) continue;
+    rg.selectNodeContents(n);
+    for (const q of rg.getClientRects()) add(q, el);
+  }
+  document.querySelectorAll('#site input, #site select, #site textarea, #site button, #site .btn').forEach(el => { for (const q of el.getClientRects()) add(q, el); });
+  return (obstCache = lista);
+};
+
+/* rota no documento de A até B: busca A* numa grade em que passar perto de texto custa caro e passar por cima custa muito mais;
+   linha de visada e pontos a cada ~48 px. Sempre acha um caminho; devolve os pontos e o custo */
+const rotaLivre = (A, B, depois) => {
+  const cel = 16, folga = 32 * camada.esc, W = document.documentElement.clientWidth;
+  const y0 = Math.min(A.y, B.y) - 260, y1 = Math.max(A.y, B.y) + 260;
+  const nx = Math.ceil(W / cel), ny = Math.ceil((y1 - y0) / cel), N = nx * ny, bloq = new Uint8Array(N);
+  /* 1: perto de texto ou controle; 2: em cima dele */
+  const marca = (l, r, t, b, val) => {
+    const i0 = Math.max(0, Math.floor(l / cel)), i1 = Math.min(nx - 1, Math.floor(r / cel)), j0 = Math.max(0, Math.floor((t - y0) / cel)), j1 = Math.min(ny - 1, Math.floor((b - y0) / cel));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) if (bloq[j * nx + i] < val) bloq[j * nx + i] = val;
+  };
+  for (const o of obstaculos()) {
+    const t = o.t + (depois ? o.extra : 0), b = o.b + (depois ? o.extra : 0);
+    if (b + folga < y0 || t - folga > y1) continue;
+    marca(o.l - folga, o.r + folga, t - folga, b + folga, 1);
+    const f2 = 14 * camada.esc;
+    marca(o.l - f2, o.r + f2, t - f2, b + f2, 2);
+  }
+  /* longe das bordas da janela */
+  const borda = Math.ceil(20 / cel);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if ((i < borda || i >= nx - borda) && !bloq[j * nx + i]) bloq[j * nx + i] = 1;
+  const peso = [0, 14, 260];
+  const cel0 = p => [Math.min(nx - 1, Math.max(0, Math.floor(p.x / cel))), Math.min(ny - 1, Math.max(0, Math.floor((p.y - y0) / cel)))];
+  /* a estrela nasce e pousa nas poses: libera um pequeno raio em volta delas */
+  const libera = p => { const [ci, cj] = cel0(p), r = Math.ceil(folga / cel) + 1; for (let j = cj - r; j <= cj + r; j++) for (let i = ci - r; i <= ci + r; i++) if (i >= 0 && j >= 0 && i < nx && j < ny && Math.hypot(i - ci, j - cj) <= r) bloq[j * nx + i] = 0; };
+  libera(A); libera(B);
+  const [ai, aj] = cel0(A), [bi, bj] = cel0(B), ini = aj * nx + ai, alvo = bj * nx + bi;
+  const g = new Float32Array(N).fill(Infinity), de = new Int32Array(N).fill(-1), fechado = new Uint8Array(N);
+  const heap = [], hf = [];
+  const poe = (i, f) => { heap.push(i); hf.push(f); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (hf[p] <= hf[k]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; [hf[p], hf[k]] = [hf[k], hf[p]]; k = p; } };
+  const tira = () => {
+    const top = heap[0], li = heap.pop(), lf = hf.pop();
+    if (heap.length) { heap[0] = li; hf[0] = lf; let k = 0; for (;;) { const a = 2 * k + 1, b = a + 1; let m = k; if (a < heap.length && hf[a] < hf[m]) m = a; if (b < heap.length && hf[b] < hf[m]) m = b; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; [hf[m], hf[k]] = [hf[k], hf[m]]; k = m; } }
+    return top;
+  };
+  const hh = i => Math.hypot(i % nx - bi, ((i / nx) | 0) - bj);
+  g[ini] = 0; poe(ini, hh(ini));
+  while (heap.length) {
+    const i = tira();
+    if (i === alvo) break;
+    if (fechado[i]) continue;
+    fechado[i] = 1;
+    const ci = i % nx, cj = (i / nx) | 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      if (!di && !dj) continue;
+      const x = ci + di, y = cj + dj;
+      if (x < 0 || y < 0 || x >= nx || y >= ny) continue;
+      const k = y * nx + x;
+      if (fechado[k]) continue;
+      const ng = g[i] + (di && dj ? 1.414 : 1) + peso[bloq[k]];
+      if (ng < g[k]) { g[k] = ng; de[k] = i; poe(k, ng + hh(k)); }
+    }
+  }
+  const custo = g[alvo];
+  const cam = [];
+  for (let i = alvo; i !== -1; i = de[i]) cam.push({x: (i % nx + .5) * cel, y: ((i / nx) | 0) * cel + y0 + cel / 2});
+  cam.reverse(); cam[0] = {...A}; cam[cam.length - 1] = {...B};
+  /* linha de visada: guarda só os pontos onde o caminho precisa virar */
+  /* um atalho vale se não passa por células piores que as do trecho do caminho que ele substitui */
+  const nivel = cam.map(p => { const [i, j] = cel0(p); return bloq[j * nx + i]; });
+  const livre = (k, m) => {
+    let lim = 0; for (let t = k; t <= m; t++) lim = Math.max(lim, nivel[t]);
+    const p = cam[k], q = cam[m], n = Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 5);
+    for (let s = 1; s < n; s++) { const [i, j] = cel0({x: lerp(p.x, q.x, s / n), y: lerp(p.y, q.y, s / n)}); if (bloq[j * nx + i] > lim) return false; }
+    return true;
+  };
+  const simples = [cam[0]];
+  let k = 0;
+  while (k < cam.length - 1) { let m = cam.length - 1; while (m > k + 1 && !livre(k, m)) m--; simples.push(cam[m]); k = m; }
+  /* cantos arredondados (Chaikin, cortes de até 40 px) */
+  let lisa = simples;
+  for (let r = 0; r < 2; r++) {
+    const nova = [lisa[0]];
+    for (let i = 0; i < lisa.length - 1; i++) {
+      const p = lisa[i], q = lisa[i + 1], c = Math.min(.25, 40 / (Math.hypot(q.x - p.x, q.y - p.y) || 1));
+      if (i > 0) nova.push({x: lerp(p.x, q.x, c), y: lerp(p.y, q.y, c)});
+      if (i < lisa.length - 2) nova.push({x: lerp(q.x, p.x, c), y: lerp(q.y, p.y, c)});
+    }
+    nova.push(lisa[lisa.length - 1]); lisa = nova;
+  }
+  /* pontos a cada ~48 px: a curva suave passa por eles sem se afastar da rota */
+  const pts = [lisa[0]];
+  for (let i = 1; i < lisa.length; i++) {
+    const p = lisa[i - 1], q = lisa[i], n = Math.max(1, Math.round(Math.hypot(q.x - p.x, q.y - p.y) / 48));
+    for (let s = 1; s <= n; s++) pts.push({x: lerp(p.x, q.x, s / n), y: lerp(p.y, q.y, s / n)});
+  }
+  /* passa por cima de texto: melhor sair e chegar em partes */
+  return custo >= peso[2] ? null : pts;
+};
+/* lado com espaço livre ao lado de uma pose (1 direita, -1 esquerda), na faixa da altura dela */
+const ladoLivre = (p, v, depois) => {
+  const W = document.documentElement.clientWidth, t = p.y - v * .4, b = p.y + v * .4;
+  const conta = (l, r) => obstaculos().filter(o => { const ot = o.t + (depois ? o.extra : 0), ob = o.b + (depois ? o.extra : 0); return o.r > l && o.l < r && ob > t && ot < b; }).length;
+  const d = conta(p.x + v * .35, W), e = conta(0, p.x - v * .35);
+  return d === e ? (p.x < W / 2 ? 1 : -1) : d < e ? 1 : -1;
+};
+
+const resolve = x => typeof x === 'function' ? x() : x;
+
+const criaTrecho = cfg => {
+  const revela = cfg.tipo === 'revela', O = cfg.origem, D = cfg.destino;
+  let oImg, dImg, caixa, ponto = null, chegaC = null, W0 = {x: 0, y: 0}, L = {x: 0, y: 0}, v = 200, vo = 200, raio = 160;
+  const est = {modo: '', p: 0, p1: 0, p2: 0};
+  const mao = () => pontoArte(oImg, O.ponto);
+  const alvoTela = () => pontoArte(dImg, D.ponto);
+  const trecho = {};
+
+  /* camadas reais da revelação: pose de origem (+ halo) e pose de destino */
+  const poses = (sai, haloE, chega) => {
+    gsap.set([oImg, ...(O.somem || [])], {opacity: 1 - sai});
+    if (O.halo) gsap.set(O.halo, {scale: 1 - .82 * haloE, opacity: 1 - haloE});
+    if (O.extra) O.extra(haloE);
+    caixa.style.opacity = chega; caixa.style.scale = .82 + .18 * chega;
+    (D.aparecem || []).forEach(el => { el.style.opacity = cl((chega - .5) * 2); });
+  };
+  const desfaz = () => {
+    camada.sai(trecho);
+    if (!revela) return;
+    gsap.set([oImg, ...(O.somem || []), ...(O.halo ? [O.halo] : [])], {clearProps: 'opacity,visibility,transform'});
+    if (O.extra) O.extra(0, true);
+    [caixa, ...(D.aparecem || [])].forEach(el => { el.style.opacity = ''; el.style.scale = ''; el.style.transformOrigin = ''; });
+  };
+  /* medidas no documento, depois de cada recálculo */
+  const base = () => {
+    camada.mede();
+    if (caixa) caixa.style.scale = '1';
+    const depois = !revela, r = noDoc(dImg, false), k = dImg.getAttribute('height') / dImg.getAttribute('width');
+    const m = mao(), fo = fixa(oImg);
+    W0 = {x: m.x + scrollX, y: m.y + fo.dy + (depois ? fo.extra : 0)};
+    v = dImg.offsetWidth; vo = oImg.offsetWidth;
+    const [cw, ch] = r.h / r.w > k ? [r.w, r.w * k] : [r.h / k, r.h];
+    L = {x: r.left + r.w / 2 + (D.ponto.x - .5) * cw, y: r.top + r.h / 2 + (D.ponto.y - .5) * ch};
+    raio = (O.halo || oImg).offsetWidth * .32;
+    if (O.halo) gsap.set(O.halo, {transformOrigin: O.origemHalo});
+    if (caixa) caixa.style.transformOrigin = `${D.ponto.x * 100}% ${D.ponto.y * 100}%`;
+  };
+  /* chegada vinda da borda da tela, do lado livre da pose de destino */
+  const montaChega = () => {
+    if (cfg.estreito && cfg.estreito.caminho) { chegaC = curva(cfg.estreito.caminho(L, v)); return; }
+    const d = ladoLivre(L, v, false), W = innerWidth, f = 34 * camada.esc;
+    /* altura da chegada: a mais alta, perto da pose, em que a faixa da borda até ela e a descida final não cruzam texto */
+    const vazio = (l, r, t, b) => !obstaculos().some(o => o.r > l && o.l < r && o.b + f > t && o.t - f < b);
+    const faixaLivre = k => {
+      const y = L.y + v * k, x1 = L.x + d * v * .3;
+      return vazio(d > 0 ? x1 : 0, d > 0 ? W : x1, y - f, y + f) && vazio(L.x - v * .3, L.x + v * .3, Math.min(y, L.y - v * .3), Math.max(y, L.y - v * .3));
+    };
+    const k = [-.35, -.2, -.05, .1, .22, -.6, -.9, -1.3, -1.8, -2.5].find(faixaLivre) ?? .3;
+    chegaC = curva(k > -.4
+      ? [{x: d > 0 ? W + 60 : -60, y: L.y + v * k}, {x: L.x + d * v * .95, y: L.y + v * k * .8}, {x: L.x + d * v * .45, y: L.y + v * k * .35}, L]
+      : [{x: d > 0 ? W + 60 : -60, y: L.y + v * k}, {x: L.x + d * v * .5, y: L.y + v * k}, {x: L.x + d * v * .12, y: L.y + v * k * .45}, L]);
+  };
+  /* saída pela borda: direção da configuração ou do lado livre da pose de origem */
+  const saida = m => {
+    if (cfg.estreito && cfg.estreito.saida) return cfg.estreito.saida(m, vo, camada.w + 80 * camada.esc);
+    const d = ladoLivre({x: m.x + scrollX, y: m.y + scrollY}, vo, true);
+    return [{x: d > 0 ? camada.w + 80 * camada.esc : -80 * camada.esc, y: m.y + vo * .5}, {x: m.x + d * vo * .4, y: m.y + vo * .02}];
+  };
+  /* desvio entre a curva calculada e as poses de agora (a origem some no começo, o destino entra no fim) */
+  const desl = () => {
+    const m = mao(), n = alvoTela();
+    const a = {x: m.x + scrollX - W0.x, y: m.y + scrollY - W0.y}, b = {x: n.x + scrollX - L.x, y: n.y + scrollY - L.y};
+    return uu => { const fa = 1 - ease(cl(uu * 3)), fb = ease(cl((uu - .7) / .3)); return {x: a.x * fa + b.x * fb, y: a.y * fa + b.y * fb}; };
+  };
+
+  /* percurso contínuo (desktop): da pose de origem até a de destino */
+  const pintaContinuo = p => {
+    const A = revela ? .2 : .1, B = .9;
+    if (p <= 0 || p >= 1) return false;
+    if (p < A) {
+      const k = p / A, m = mao();
+      estrela(m.x, m.y, ease(cl(k * 1.6)) * sobMenu(m.y), revela ? lerp(raio / camada.esc, 46, ease(k)) : lerp(18, 46, ease(k)));
+      return true;
+    }
+    const dd = desl();
+    if (p < B) {
+      const u = ease((p - A) / (B - A)), q = ponto(u), d = dd(u);
+      rastro(ponto, u, .42, 1, dd);
+      const x = q.x - scrollX + d.x, y = q.y - scrollY + d.y;
+      estrela(x, y, revela ? 1 : sobMenu(y), 46);
+    } else {
+      const c = (p - B) / (1 - B), n = alvoTela();
+      rastro(ponto, 1, .42 * (1 - c), 1 - ease(c), dd);
+      estrela(n.x, n.y, 1 - ease(cl(c * 1.4)), 46 + c * 24);
+      pulso(n.x, n.y, c, v);
+    }
+    return true;
+  };
+  /* percurso em dois tempos: sai da pose pela borda; perto do destino, entra pela borda e pousa */
+  const pintaPartes = (p1, p2) => {
+    let algo = false;
+    if (p1 > 0 && p1 < 1) {
+      const m = mao(), [fim, ctl] = saida(m);
+      const bz = t => ({x: (1 - t) * (1 - t) * m.x + 2 * t * (1 - t) * ctl.x + t * t * fim.x, y: (1 - t) * (1 - t) * m.y + 2 * t * (1 - t) * ctl.y + t * t * fim.y});
+      const k = cl(p1 / .5), u = ease(cl((p1 - .12) / .78)), a = ease(cl(p1 / .1)), q = bz(u);
+      if (u > 0) { const pts = []; for (let i = 0; i <= 32; i++) pts.push(bz(Math.max(0, u - .55 * (1 - i / 32)))); traco(pts, a, u); }
+      estrela(q.x, q.y, a * sobMenu(q.y), u > 0 ? 38 : (revela ? lerp(raio / camada.esc, 38, ease(k)) : 30));
+      algo = true;
+    }
+    if (p2 > 0 && p2 < 1) {
+      algo = true;
+      const n = alvoTela(), dn = {x: n.x + scrollX - L.x, y: n.y + scrollY - L.y}, d = uu => ({x: dn.x * ease(cl((uu - .6) / .4)), y: dn.y * ease(cl((uu - .6) / .4))});
+      if (p2 < .7) { const u = ease(p2 / .7), q = chegaC(u), dq = d(u); rastro(chegaC, u, .75, 1, d); estrela(q.x - scrollX + dq.x, q.y - scrollY + dq.y, sobMenu(q.y - scrollY), 38); }
+      else { const c = (p2 - .7) / .3; rastro(chegaC, 1, .75 * (1 - c), 1 - ease(c), d); estrela(n.x, n.y, 1 - ease(cl(c * 1.4)), 38 + c * 20); pulso(n.x, n.y, c, v); }
+    }
+    return algo;
+  };
+  trecho.pinta = () => est.modo === 'continuo' ? pintaContinuo(est.p) : est.modo === 'partes' ? pintaPartes(est.p1, est.p2) : false;
+
+  /* o gatilho mede a pose de destino: no recálculo ela volta ao tamanho real */
+  let ouvindo = false;
+  const escuta = () => { if (!ouvindo && revela) { ouvindo = true; ScrollTrigger.addEventListener('refreshInit', () => { if (caixa) caixa.style.scale = ''; }); } };
+  const prepara = () => { oImg = resolve(O.img); dImg = resolve(D.img); caixa = revela ? (D.caixa || dImg) : null; escuta(); };
+  /* gatilhos de pose dentro da noite fixada (desktop) */
+  const naNoite = (el, largo) => largo && el.closest('#noite') ? {pinnedContainer: '#noite'} : {};
+  const partes = largo => {
+    const e = cfg.estreito || {};
+    const sai = e.sai || {trigger: oImg, start: 'center 42%', end: () => '+=' + Math.round(innerHeight * .22), ...naNoite(oImg, largo)};
+    const chega = e.chega || {trigger: dImg, start: 'center 98%', end: cfg.fimChega || 'center 58%'};
+    return [sai, chega];
+  };
+
+  /* desktop: revelação com caminho próprio; visita com rota automática (ou em dois tempos, se não houver passagem) */
+  const largo = () => {
+    prepara();
+    const sts = [];
+    const atualizaRev = p => {
+      const A = .2, B = .9;
+      if (p <= 0) poses(0, 0, 0);
+      else if (p >= 1) poses(1, 1, 1);
+      else if (p < A) { const k = p / A; poses(ease(cl((k - .15) / .85)), ease(k), 0); }
+      else poses(1, 1, p < B ? 0 : ease(cl((p - B) / (1 - B) * 1.6 - .25)));
+    };
+    const calc = () => {
+      base();
+      if (revela) { ponto = curva(cfg.largo.caminho(W0, L, v)); est.modo = 'continuo'; return; }
+      const pts = rotaLivre(W0, L, true);
+      ponto = pts ? curva(pts, 16) : null; est.modo = pts ? 'continuo' : 'partes';
+      montaChega();
+    };
+    const cont = ScrollTrigger.create({
+      ...(revela ? cfg.largo.trecho : {trigger: oImg, start: 'center 40%', endTrigger: dImg, end: cfg.fim || 'center 55%', ...naNoite(oImg, true)}),
+      onUpdate: s => { est.p = s.progress; if (revela) atualizaRev(s.progress); camada.pede(); },
+      onRefresh: s => { calc(); est.p = s.progress; if (revela) atualizaRev(s.progress); camada.pede(); }
+    });
+    sts.push(cont);
+    if (!revela) {
+      const [sai, chega] = partes(true);
+      const s1 = ScrollTrigger.create({...sai, onUpdate: s => { est.p1 = s.progress; camada.pede(); }, onRefresh: s => { est.p1 = s.progress; }});
+      const s2 = ScrollTrigger.create({...chega, onUpdate: s => { est.p2 = s.progress; camada.pede(); }, onRefresh: s => { est.p2 = s.progress; }});
+      sts.push(s1, s2);
+    }
+    calc(); est.p = cont.progress; if (revela) atualizaRev(cont.progress);
+    camada.entra(trecho);
+    return () => { sts.forEach(s => s.kill()); desfaz(); };
+  };
+
+  /* telas estreitas: sempre em dois tempos */
+  const estreito = () => {
+    prepara();
+    est.modo = 'partes';
+    const [sai, chega] = partes(false);
+    const atualiza = () => {
+      if (revela) {
+        const p1 = est.p1, p2 = est.p2, k = cl(p1 / .5);
+        gsap.set([oImg, ...(O.somem || [])], {opacity: 1 - ease(cl((p1 - .05) / .45))});
+        if (O.halo) gsap.set(O.halo, {scale: 1 - .82 * ease(k), opacity: 1 - ease(k)});
+        const ch = p2 >= 1 ? 1 : p2 < .7 ? 0 : ease(cl((p2 - .7) / .3 * 1.5 - .2));
+        caixa.style.opacity = ch; caixa.style.scale = .82 + .18 * ch;
+        (D.aparecem || []).forEach(el => { el.style.opacity = p2 >= 1 ? 1 : cl((ch - .5) * 2); });
+      }
+      camada.pede();
+    };
+    const s1 = ScrollTrigger.create({...sai, onUpdate: s => { est.p1 = s.progress; atualiza(); }, onRefresh: s => { est.p1 = s.progress; }});
+    const s2 = ScrollTrigger.create({...chega, onUpdate: s => { est.p2 = s.progress; atualiza(); }, onRefresh: s => { base(); montaChega(); est.p2 = s.progress; atualiza(); }});
+    base(); montaChega(); est.p1 = s1.progress; est.p2 = s2.progress; atualiza();
+    camada.entra(trecho);
+    return () => { s1.kill(); s2.kill(); desfaz(); };
+  };
+  trecho.largo = largo; trecho.estreito = estreito;
+  return trecho;
+};
+
+/* o percurso: topo → noite → porquê → rotinas → nota fiscal → integrações → aplicativo → como começar → perguntas → contato → rodapé */
 const desce = document.querySelector('.desce');
+const npVega = document.querySelector('.np-vega'), npImg = npVega.querySelector('img');
+const finalVega = document.querySelector('.final-vega');
+const peito = {x: .5, y: .45};
+const visivel = (...els) => () => els.map(s => document.querySelector(s)).find(e => e && e.offsetParent) || document.querySelector(els[0]);
+/* cartão de rotina mais à direita na primeira linha da grade */
+const cartaoRotina = () => { const imgs = [...document.querySelectorAll('.rot .ilu img')], t = Math.min(...imgs.map(i => i.getBoundingClientRect().top)); return imgs.filter(i => i.getBoundingClientRect().top - t < 20).pop(); };
 const transicoes = [];
-const npVega = document.querySelector('.np-vega');
-transicoes.push(criaTransicao({
+
+/* 1. topo → noite: a estrelinha das mãos da Vega pousa no telhado, com o relógio em 18:30 */
+transicoes.push(criaTrecho({
+  tipo: 'revela',
   origem: {
     img: document.querySelector('#vega3d img'), ponto: {x: .524, y: .589}, halo: document.querySelector('#vega3d .halo'), somem: [...document.querySelectorAll('#vega3d .bolha')],
     /* o halo vai de -14% a 114% na largura e de -10% a 108% na altura da pose */
     origemHalo: `${(50 + .024 * 85 + 14) / 1.28}% ${(58.9 + 10) / 1.18}%`,
     extra: (e, limpar) => limpar ? gsap.set(desce, {clearProps: 'opacity,visibility'}) : gsap.set(desce, {autoAlpha: 1 - e})
   },
-  destino: {img: npVega.querySelector('img'), caixa: npVega, ponto: {x: .5, y: .5}, aparecem: [document.querySelector('.np-bolha')]},
+  destino: {img: npImg, caixa: npVega, ponto: {x: .5, y: .5}, aparecem: [document.querySelector('.np-bolha')]},
   largo: {
     /* termina exatamente no começo da cena fixa da noite */
     trecho: {trigger: '#topo', start: 'top top', endTrigger: '#noite', end: 'top top'},
@@ -1406,16 +1663,30 @@ transicoes.push(criaTransicao({
   }
 }));
 
-/* 2. perguntas → contato: a cintilação da ideia da Vega pensando vira o pedido e pousa na Vega comemorando, atrás do formulário */
-const finalVega = document.querySelector('.final-vega');
-transicoes.push(criaTransicao({
+/* 2 a 7. visitas: a estrela passa de seção em seção, de Vega em Vega */
+const visitas = [
+  [npImg, '.porque-vega'],
+  ['.porque-vega', cartaoRotina],
+  [cartaoRotina, '.const-vega'],
+  ['.const-vega', visivel('.orb .nucleo img', '.integ-vega')],
+  [visivel('.orb .nucleo img', '.integ-vega'), '.app-vega'],
+  ['.app-vega', '#comecar .com-vega'],
+  /* pousa na cintilação da ideia: é dela que sai o pedido do contato */
+  ['#comecar .com-vega', '.perg-vega', {x: .73, y: .07}]
+];
+const porSel = s => typeof s === 'string' ? () => document.querySelector(s) : s;
+visitas.forEach(([o, d, pd]) => transicoes.push(criaTrecho({tipo: 'visita', origem: {img: porSel(o), ponto: peito}, destino: {img: porSel(d), ponto: pd || peito}})));
+
+/* 8. perguntas → contato: a cintilação da ideia da Vega pensando vira o pedido e pousa na Vega comemorando, atrás do formulário */
+transicoes.push(criaTrecho({
+  tipo: 'revela',
   origem: {img: document.querySelector('.perg-vega'), ponto: {x: .73, y: .07}},
   destino: {img: finalVega, caixa: finalVega, ponto: {x: .5, y: .45}},
   largo: {
     trecho: {trigger: '.perg-vega', start: 'top 22%', endTrigger: '.final-vega', end: 'top 26%'},
     /* desce ao lado da pose, abaixo das perguntas, e cruza a margem de cima do contato até o formulário */
     caminho: (W0, L) => {
-      const pv = noDoc(document.querySelector('.perg-vega')), det = noDoc(document.querySelector('.perg > div:last-child')), perg = noDoc($('perguntas')), cont = noDoc($('contato')), fv = noDoc(finalVega);
+      const pv = noDoc(document.querySelector('.perg-vega')), det = noDoc(document.querySelector('.perg > div:last-child')), cont = noDoc($('contato')), fv = noDoc(finalVega);
       const x = lerp(pv.right, det.left, .5);
       return [W0, {x, y: lerp(W0.y, pv.bottom, .55)}, {x: x + 10, y: Math.max(det.bottom, pv.bottom) + 30}, {x: lerp(x, L.x, .55), y: lerp(cont.top, fv.top, .5) + 10}, L];
     }
@@ -1428,6 +1699,9 @@ transicoes.push(criaTransicao({
     caminho: (L, v) => [{x: innerWidth + 60, y: L.y - v * .95}, {x: L.x + v * .7, y: L.y - v * .62}, {x: L.x + v * .3, y: L.y - v * .3}, L]
   }
 }));
+
+/* 9. contato → rodapé: despede-se na Vega acenando; termina no fim da página */
+transicoes.push(criaTrecho({tipo: 'visita', origem: {img: finalVega, ponto: peito}, destino: {img: document.querySelector('.tchau img'), ponto: peito}, fim: 'max', fimChega: 'max'}));
 
 /* blocos que mudam de altura (resultado da simulação, perguntas abertas, mensagens do formulário) recalculam as transições */
 const recalcula = (() => {
